@@ -68,21 +68,6 @@ Menyimpan state pencarian dan paginasi menggunakan prefix khusus aplikasi MyTani
 | 3 | **Efisiensi Debounce (`400ms`)** | Buka tab **Network (Fetch/XHR)**, ketik kata kunci pencarian secara cepat dalam satu tarikan ketikan. | Hanya terkirim **1 request `HTTP GET`** (`?search=...`) setelah jeda $400\text{ ms}$ berhenti mengetik. |
 | 4 | **Reset Filter & Storage** | Klik tombol **Reset Filter**, lalu tekan **Refresh (`F5`)**. | Key pencarian di `localStorage` dikosongkan (`""`) dan seluruh data kembali tampil utuh. |
 
-### 📸 Dokumentasi Tangkapan Layar (DevTools)
-
-1. **Validasi Input Client-Side (Pesan Error Per Kolom & 0 Request POST)**
-   > *(Sisipkan tangkapan layar form Lahan/Tanaman yang menampilkan pesan galat validasi dan tab Network kosong)*
-   > `![Bukti Validasi Form](assets/img/bukti-validasi-form.png)`
-
-2. **Inspeksi `Application -> Local Storage` (Persistensi State Setelah Refresh)**
-   > *(Sisipkan tangkapan layar DevTools tab Application -> Local Storage yang menampilkan key `mytani_*`)*
-   > `![Bukti Local Storage](assets/img/bukti-local-storage.png)`
-
-3. **Inspeksi Tab `Network` (Single Request dengan Debounce 400ms)**
-   > *(Sisipkan tangkapan layar DevTools tab Network Fetch/XHR yang menunjukkan efisiensi 1 request pencarian)*
-   > `![Bukti Network Debounce](assets/img/bukti-network-debounce.png)`
-
----
 
 ## 🚀 Cara Menjalankan Proyek
 
