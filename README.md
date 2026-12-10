@@ -1,4 +1,4 @@
-# 🌱 MyTani — Aplikasi Manajemen Lahan & Tanaman Pertanian (Pertemuan 12)
+#  MyTani — Aplikasi Manajemen Lahan & Tanaman Pertanian (Pertemuan 12)
 
 Aplikasi web manajemen lahan dan tanaman pertanian berbasis arsitektur **ES6+ Modular JavaScript**, **HTML5 Semantik**, dan **CSS3 Modular** yang terintegrasi dengan layanan REST API Python Flask (`http://127.0.0.1:5000/api/v1`).
 
@@ -9,7 +9,7 @@ Pada **Pertemuan 12 (Dasar Pemrograman Frontend — KK112104)**, proyek ini diti
 
 ---
 
-## 📁 Struktur Direktori Proyek
+##  Struktur Direktori Proyek
 
 ```text
 tugas-pertemuan-12/
@@ -39,7 +39,7 @@ tugas-pertemuan-12/
 
 ---
 
-## ⚙️ Rincian Fitur Pertemuan 12 (`assets/js/modules/storage_validator.js`)
+##  Rincian Fitur Pertemuan 12 (`assets/js/modules/storage_validator.js`)
 
 ### 1. Validasi Input Client-Side
 * **Formulir Kelola Lahan (`validateLandFormClient`)**: Memvalidasi nama lahan minimal 3 karakter (setelah `.trim()`), luas lahan berupa angka valid $> 0\text{ Ha}$, serta lokasi lahan minimal 3 karakter.
@@ -59,7 +59,7 @@ Menyimpan state pencarian dan paginasi menggunakan prefix khusus aplikasi MyTani
 
 ---
 
-## 🧪 Prosedur Pengujian & Bukti Inspeksi Browser DevTools
+##  Prosedur Pengujian & Bukti Inspeksi Browser DevTools
 
 | No | Skenario Uji | Langkah Pengujian | Hasil yang Diharapkan |
 | :-: | :--- | :--- | :--- |
@@ -69,7 +69,7 @@ Menyimpan state pencarian dan paginasi menggunakan prefix khusus aplikasi MyTani
 | 4 | **Reset Filter & Storage** | Klik tombol **Reset Filter**, lalu tekan **Refresh (`F5`)**. | Key pencarian di `localStorage` dikosongkan (`""`) dan seluruh data kembali tampil utuh. |
 
 
-## 🚀 Cara Menjalankan Proyek
+##  Cara Menjalankan Proyek
 
 1. Pastikan server **Backend Flask MyTani** sudah berjalan pada `http://127.0.0.1:5000` dengan konfigurasi `ALLOWED_ORIGINS=http://127.0.0.1:5500,http://localhost:5500`.
 2. Buka folder `tugas-pertemuan-12/` menggunakan Visual Studio Code.
