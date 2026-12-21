@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Investor - MyTani</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="investor-page" class="investor-shell">
+    <!-- NAVBAR -->
+    <header class="landing-header">
+        <div class="landing-container landing-header-inner">
+            <a href="investor.html" class="brand landing-brand">
+                <div class="brand-icon">🌱</div>
+                <h2>MyTani</h2>
+            </a>
+
+            <nav class="landing-nav investor-nav">
+                <a href="#portfolio-section" class="landing-nav-link active">Portofolio Saya</a>
+                <a href="#lands-section" class="landing-nav-link">Lahan Terbuka</a>
+                <a href="profile.html" class="landing-nav-link">profile</a>
+            </nav>
+
+            <div class="investor-user-bar">
+                <span id="realtime-date-badge" class="investor-date-chip">-</span>
+                <a href="profile.html" id="user-display-name" class="investor-user-chip">Investor</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="landing-container investor-main">
+        <!-- PORTOFOLIO INVESTASI SAYA -->
+        <section id="portfolio-section" class="investor-section">
+            <div class="investor-card-surface">
+                <div class="section-header">
+                    <div>
+                        <h2>Portofolio Investasi Saya</h2>
+                        <p>Pantau status persetujuan admin dan komoditas yang mulai ditanam.</p>
+                    </div>
+                </div>
+
+                <div class="investor-summary-strip">
+                    <div class="inv-summary-item">
+                        <span class="inv-summary-label">Total Investasi</span>
+                        <strong id="investor-total-amount">Rp 0</strong>
+                    </div>
+                    <div class="inv-summary-divider"></div>
+                    <div class="inv-summary-item">
+                        <span class="inv-summary-label">Total Transaksi</span>
+                        <strong id="investor-total-count">0 Transaksi</strong>
+                    </div>
+                    <div class="inv-summary-divider"></div>
+                    <div class="inv-summary-item">
+                        <span class="inv-summary-label">Lahan Disetujui</span>
+                        <strong id="investor-planting-count">0 Lahan</strong>
+                    </div>
+                </div>
+
+                <div class="table-wrap investor-table-wrap">
+                    <table class="m3-table">
+                        <thead>
+                            <tr>
+                                <th>Lahan</th>
+                                <th>Nominal</th>
+                                <th>Tanggal</th>
+                                <th>Status</th>
+                                <th>Komoditas Ditanam</th>
+                            </tr>
+                        </thead>
+                        <tbody id="investor-portfolio-tbody">
+                            <tr>
+                                <td colspan="5" class="table-empty-cell">
+                                    Belum ada investasi. Pilih lahan di bawah untuk mulai mendanai.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAHAN SIAP DIDANAI -->
+        <section id="lands-section" class="investor-section">
+            <div class="section-header">
+                <div>
+                    <h2>Lahan Siap Didanai</h2>
+                    <p>Pilih lahan potensial untuk mulai bermitra dengan pemilik lahan.</p>
+                </div>
+
+                <div class="filter-buttons">
+                    <button type="button" class="btn-filter btn-inv-filter active" data-filter="Semua">Semua</button>
+                    <button type="button" class="btn-filter btn-inv-filter" data-filter="Aktif">Aktif</button>
+                    <button type="button" class="btn-filter btn-inv-filter" data-filter="Nonaktif">Nonaktif</button>
+                </div>
+            </div>
+
+            <div class="investor-toolbar">
+                <input
+                    type="text"
+                    id="investor-search-input"
+                    class="investor-control-input"
+                    placeholder="Cari nama/lokasi lahan..."
+                >
+                <select id="investor-per-page-select" class="investor-control-select">
+                    <option value="5">5 Item</option>
+                    <option value="10">10 Item</option>
+                    <option value="20">20 Item</option>
+                </select>
+                <button type="button" id="btn-inv-reset" class="btn-filter">Reset</button>
+            </div>
+
+            <div id="investor-lands-container" class="investor-lands-grid"></div>
+
+            <div class="investor-pagination">
+                <span id="investor-pagination-info" class="investor-pagination-info">Halaman 1 dari 1 (Total: 0 item)</span>
+                <div class="investor-pagination-actions">
+                    <button type="button" id="btn-inv-prev" class="btn-filter" disabled>&laquo; Sebelumnya</button>
+                    <button type="button" id="btn-inv-next" class="btn-filter" disabled>Berikutnya &raquo;</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL PENGAJUAN INVESTASI -->
+    <div id="invest-modal" class="modal-backdrop">
+        <div class="modal-card">
+            <h3>Ajukan Investasi Lahan</h3>
+            <p id="invest-modal-land" class="modal-subtitle">Lahan tujuan: -</p>
+
+            <form id="invest-form">
+                <input type="hidden" id="invest-land-id">
+
+                <div class="form-group">
+                    <label for="invest-amount">Nominal Investasi (Rp)</label>
+                    <input
+                        type="number"
+                        id="invest-amount"
+                        min="100000"
+                        step="50000"
+                        placeholder="Contoh: 1000000"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="invest-notes">Catatan untuk Pemilik Lahan (Opsional)</label>
+                    <textarea
+                        id="invest-notes"
+                        rows="3"
+                        placeholder="Contoh: Titip tanam padi organik..."
+                    ></textarea>
+                </div>
+
+                <div id="invest-form-feedback" class="feedback-msg"></div>
+
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-invest" class="btn btn-tonal">Batal</button>
+                    <button type="submit" class="btn btn-success">Kirim Pengajuan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

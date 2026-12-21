@@ -7,49 +7,57 @@
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="auth-body">
-    <div class="auth-container">
-        <div class="brand auth-brand">
-            <span class="brand-icon">🌱</span>
-            <h2>MyTani</h2>
+    <main class="auth-container">
+        <div class="auth-card">
+            <a href="index.html" class="brand auth-brand">
+                <span class="brand-icon">🌱</span>
+                <h2>MyTani</h2>
+            </a>
+
+            <!-- Segmented Button Role (Client vs Admin) -->
+            <div class="role-segmented" role="group" aria-label="Pilih peran akun">
+                <button type="button" class="role-seg-btn active" data-role="user">Client</button>
+                <button type="button" class="role-seg-btn" data-role="admin">Admin</button>
+            </div>
+            <p class="role-hint" id="role-hint">Daftar sebagai <strong>Client / Investor</strong> untuk mendanai lahan.</p>
+
+            <form id="register-form" novalidate>
+                <input type="hidden" id="reg-role" value="user">
+
+                <div class="form-group">
+                    <label for="reg-username">Username *</label>
+                    <input type="text" id="reg-username" placeholder="4–30 karakter (huruf, angka, underscore)" required>
+                    <small id="username-error" class="error-text" style="display:none;"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-email">Alamat Email *</label>
+                    <input type="email" id="reg-email" placeholder="Masukkan alamat email aktif" required>
+                    <small id="email-error" class="error-text" style="display:none;"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-phone">Nomor WhatsApp / Telepon *</label>
+                    <input type="tel" id="reg-phone" placeholder="Contoh: 081234567890" required>
+                    <small id="phone-error" class="error-text" style="display:none;"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-password">Kata Sandi *</label>
+                    <input type="password" id="reg-password" placeholder="Minimal 8 karakter" required>
+                    <small id="password-error" class="error-text" style="display:none;"></small>
+                </div>
+
+                <div id="form-feedback" class="feedback-msg" style="display:none;"></div>
+
+                <button type="submit" class="btn btn-success btn-block">Daftar Sekarang</button>
+            </form>
+
+            <p class="auth-footer">
+                Sudah memiliki akun? <a href="login.html">Masuk Ke Sistem</a>
+            </p>
         </div>
-
-        <form id="register-form" novalidate autocomplete="off">
-            <div class="form-group">
-                <label for="reg-username">Username *</label>
-                <input type="text" id="reg-username" placeholder="4-30 karakter (huruf, angka, underscore)" autocomplete="off">
-                <small class="error-text"></small>
-            </div>
-
-            <div class="form-group">
-                <label for="reg-email">Alamat Email *</label>
-                <input type="email" id="reg-email" placeholder="Masukkan alamat email aktif" autocomplete="off">
-                <small class="error-text"></small>
-            </div>
-
-            <div class="form-group">
-                <label for="reg-password">Kata Sandi *</label>
-                <input type="password" id="reg-password" placeholder="Minimal 8 karakter" autocomplete="off">
-                <small class="error-text"></small>
-            </div>
-
-            <div class="form-group">
-                <label for="reg-role">Peran Akun (Role) *</label>
-                <select id="reg-role">
-                    <option value="user">User (Lihat Data Lahan & Tanaman)</option>
-                    <option value="admin">Admin (Kelola Penuh CRUD Lahan & Tanaman)</option>
-                </select>
-                <small class="error-text"></small>
-            </div>
-
-            <button type="submit" class="btn btn-success btn-block" style="margin-top: 10px;">Daftar Sekarang</button>
-
-            <div id="form-feedback" class="feedback-msg"></div>
-        </form>
-
-        <div class="auth-footer">
-            Sudah memiliki akun? <a href="index.html">Masuk Ke Sistem</a>
-        </div>
-    </div>
+    </main>
 
     <script type="module" src="assets/js/main.js"></script>
 </body>

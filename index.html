@@ -3,38 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk - MyTani</title>
+    <title>MyTani — Kemitraan & Investasi Lahan Pertanian</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="auth-body">
-    <div class="auth-container">
-        <div class="brand auth-brand">
-            <span class="brand-icon">🌱</span>
-            <h2>MyTani</h2>
-        </div>
-
-        <form id="login-form" novalidate autocomplete="off">
-            <div class="form-group">
-                <label for="login-username">Username *</label>
-                <input type="text" id="login-username" placeholder="Masukkan username akun Anda" autocomplete="off">
-                <small class="error-text"></small>
+<body id="landing-page">
+    <!-- Top App Bar (MD3) -->
+    <header class="landing-header">
+        <div class="landing-container landing-header-inner">
+            <a href="index.html" class="brand landing-brand">
+                <span class="brand-icon">🌱</span>
+                <h2>MyTani</h2>
+            </a>
+            <nav class="landing-nav">
+                <a href="#cara-kerja" class="landing-nav-link">Cara Kerja</a>
+                <a href="#katalog-lahan" class="landing-nav-link">Lahan Terbuka</a>
+            </nav>
+            <div class="landing-actions">
+                <a href="login.html" class="btn btn-outline">Masuk</a>
+                <a href="register.html" class="btn btn-success">Daftar Investor</a>
             </div>
-
-            <div class="form-group">
-                <label for="login-password">Kata Sandi *</label>
-                <input type="password" id="login-password" placeholder="Masukkan kata sandi" autocomplete="off">
-                <small class="error-text"></small>
-            </div>
-
-            <button type="submit" class="btn btn-success btn-block" style="margin-top: 10px;">Masuk Ke Sistem</button>
-
-            <div id="form-feedback" class="feedback-msg"></div>
-        </form>
-
-        <div class="auth-footer">
-            Belum memiliki akun? <a href="register.html">Daftar Akun Baru</a>
         </div>
-    </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="landing-hero">
+            <div class="landing-container">
+                <div class="hero-card">
+                    <div class="hero-copy">
+                        <span class="hero-eyebrow">Kemitraan Pertanian Transparan</span>
+                        <h1>Danai Lahan Produktif, Pantau Penanaman Secara Langsung.</h1>
+                        <p>
+                            MyTani menghubungkan <strong>Investor</strong> dengan <strong>Pemilik Lahan</strong>.
+                            Pilih lahan potensial yang dibuka admin, salurkan investasi Anda, dan pantau saat pemilik lahan mulai menanami komoditas pilihan.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="register.html" class="btn btn-success btn-lg">Mulai Investasi</a>
+                            <a href="#katalog-lahan" class="btn btn-tonal btn-lg">Lihat Katalog Lahan</a>
+                        </div>
+                    </div>
+                    <div class="hero-stats" id="landing-hero-stats">
+                        <div class="hero-stat-card">
+                            <strong id="stat-total-lands">3 Lahan</strong>
+                            <span>Lahan terdaftar siap kemitraan</span>
+                        </div>
+                        <div class="hero-stat-card">
+                            <strong id="stat-total-area">10.5 Ha</strong>
+                            <span>Total luas lahan dikelola</span>
+                        </div>
+                        <div class="hero-stat-card">
+                            <strong id="stat-active-planting">1 Aktif Ditanam</strong>
+                            <span>Progres penanaman terpantau</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cara Kerja -->
+        <section class="landing-section" id="cara-kerja">
+            <div class="landing-container">
+                <div class="landing-section-head">
+                    <h2>Alur Kemitraan MyTani</h2>
+                    <p>Tiga langkah sederhana dari pemilihan lahan hingga komoditas mulai ditanam.</p>
+                </div>
+                <div class="steps-grid">
+                    <article class="step-card">
+                        <span class="step-number">1</span>
+                        <h3>Pilih Lahan Potensial</h3>
+                        <p>Jelajahi daftar lahan milik admin lengkap dengan informasi luas, jenis tanah, lokasi, dan target pendanaan.</p>
+                    </article>
+                    <article class="step-card">
+                        <span class="step-number">2</span>
+                        <h3>Salurkan Investasi</h3>
+                        <p>Masuk sebagai Investor, tentukan nominal dana, dan kirimkan pengajuan investasi melalui dashboard investor.</p>
+                    </article>
+                    <article class="step-card">
+                        <span class="step-number">3</span>
+                        <h3>Pemilik Mulai Menanam</h3>
+                        <p>Admin menyetujui investasi yang masuk dan langsung memulai penanaman komoditas yang statusnya dapat Anda pantau.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Katalog Lahan Publik -->
+        <section class="landing-section" id="katalog-lahan">
+            <div class="landing-container">
+                <div class="landing-section-head landing-head-row">
+                    <div>
+                        <h2>Lahan Tersedia untuk Pendanaan</h2>
+                        <p>Daftar lahan yang dibuka oleh pemilik lahan untuk kemitraan investasi.</p>
+                    </div>
+                    <a href="login.html" class="btn btn-outline">Masuk untuk Investasi</a>
+                </div>
+                <div class="cards-grid" id="public-lands-container"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="landing-footer">
+        <div class="landing-container landing-footer-inner">
+            <span>© 2026 MyTani — Platform Kemitraan & Investasi Pertanian</span>
+            <!-- <a href="login.html" class="landing-footer-link">Masuk Portal</a> -->
+        </div>
+    </footer>
 
     <script type="module" src="assets/js/main.js"></script>
 </body>

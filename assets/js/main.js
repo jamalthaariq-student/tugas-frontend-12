@@ -18,26 +18,33 @@ import {
     debounce
 } from './modules/storage_validator.js';
 import { getRealtimeDate } from './modules/dateTime_service.js';
+import { initLandingPage } from './modules/landing_service.js';
+import { initInvestorPage, initAdminInvestmentsPage } from './modules/investment_service.js';
 import { apiRequest, getToken, getCurrentUser, isAdmin, saveSession, clearSession } from './modules/api_service.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
+    const isLandingPage = Boolean(document.querySelector('#landing-page'));
     const isAuthPage = Boolean(document.querySelector('#login-form') || document.querySelector('#register-form'));
 
-    if (!isAuthPage && !getToken()) {
-        window.location.href = 'index.html';
+    if (isLandingPage) {
+        await initLandingPage();
         return;
     }
 
-    // ==========================================
+    if (!isAuthPage && !getToken()) {
+        window.location.href = 'login.html';
+        return;
+    }
+
     // PROTEKSI HALAMAN ADMIN-ONLY (RBAC GUARD)
-    // ==========================================
     const isAdminOnlyPage = Boolean(
         document.querySelector('#land-crud-container') ||
-        document.querySelector('#plant-crud-container')
+        document.querySelector('#plant-crud-container') ||
+        document.querySelector('#admin-investments-page')
     );
 
     if (!isAuthPage && isAdminOnlyPage && !isAdmin()) {
-        window.location.href = 'dashboard.html';
+        window.location.href = 'investor.html';
         return;
     }
 
@@ -46,23 +53,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         element.textContent = message;
         element.className = isSuccess ? 'feedback-msg success' : 'feedback-msg error';
         element.style.display = 'block';
-        element.style.marginTop = '12px';
-        element.style.padding = '10px 12px';
-        element.style.borderRadius = '8px';
-        element.style.fontWeight = '600';
-        element.style.backgroundColor = isSuccess ? '#DCFCE7' : '#FEE2E2';
-        element.style.color = isSuccess ? '#166534' : '#991B1B';
-        element.style.border = isSuccess ? '1px solid #86EFAC' : '1px solid #FCA5A5';
     };
 
-    // ==========================================
     // SINKRONISASI AKUN & MENU SIDEBAR SESUAI ROLE
-    // ==========================================
     const updateUIUserDisplay = () => {
         const currentUser = getCurrentUser();
         if (!currentUser) return;
 
-        const roleLabel = currentUser.role === 'admin' ? 'Administrator' : 'User';
+        const roleLabel = currentUser.role === 'admin' ? 'Pemilik Lahan' : 'Investor';
         const displayNameElem = document.querySelector('#user-display-name');
         const sidebarNameElem = document.querySelector('#sidebar-user-name');
 
@@ -75,10 +73,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         if (profileNameElem) profileNameElem.textContent = currentUser.username;
         if (profileEmailElem) profileEmailElem.textContent = currentUser.email;
-        if (profileInfoSubElem) profileInfoSubElem.textContent = `Email: ${currentUser.email} • Role: ${roleLabel}`;
+        if (profileInfoSubElem) {
+            const phoneText = currentUser.phone ? ` • WA: ${currentUser.phone}` : '';
+            profileInfoSubElem.textContent = `Email: ${currentUser.email}${phoneText} • Role: ${roleLabel}`;
+        }
 
         if (!isAdmin()) {
-            document.querySelectorAll('a[href="lands.html"], a[href="plants.html"]').forEach(link => {
+            document.querySelectorAll('a[href="lands.html"], a[href="plants.html"], a[href="investments.html"]').forEach(link => {
                 const parentLi = link.closest('li');
                 if (parentLi) {
                     parentLi.style.display = 'none';
@@ -91,29 +92,36 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     updateUIUserDisplay();
 
-    document.querySelectorAll('a[href="index.html"], #btn-logout').forEach(el => {
-        if (!isAuthPage) {
-            el.addEventListener('click', () => clearSession());
-        }
+    // Logout: ikuti href (mis. index.html di profile.html) atau fallback ke login.html
+    document.querySelectorAll('#btn-logout, .btn-logout, a[data-logout="true"]').forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.preventDefault();
+            clearSession();
+            const target = el.getAttribute('href') || 'login.html';
+            window.location.href = target;
+        });
     });
 
     // ==========================================
-    // FITUR EDIT PROFIL (profile.html)
+    // FITUR EDIT PROFIL (profile.html) - ADMIN & USER
     // ==========================================
+    const btnBackProfile = document.querySelector('#btn-back-profile');
+    if (btnBackProfile) {
+        btnBackProfile.setAttribute('href', isAdmin() ? 'dashboard.html' : 'investor.html');
+    }
+
     const btnToggleEdit = document.querySelector('#btn-toggle-edit');
     const btnCancelEdit = document.querySelector('#btn-cancel-profile-edit');
     const profileDisplayMode = document.querySelector('#profile-display-mode');
     const profileEditForm = document.querySelector('#profile-edit-form');
-
-    if (btnToggleEdit && !isAdmin()) {
-        btnToggleEdit.style.display = 'none';
-    }
 
     if (btnToggleEdit && profileEditForm) {
         btnToggleEdit.addEventListener('click', () => {
             const currentUser = getCurrentUser() || {};
             document.querySelector('#edit-username').value = currentUser.username || '';
             document.querySelector('#edit-user-email').value = currentUser.email || '';
+            const phoneInput = document.querySelector('#edit-user-phone');
+            if (phoneInput) phoneInput.value = currentUser.phone || '';
             profileDisplayMode.style.display = 'none';
             profileEditForm.style.display = 'block';
         });
@@ -133,6 +141,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             const submitBtn = profileEditForm.querySelector('button[type="submit"]');
             const newUsername = document.querySelector('#edit-username').value.trim();
             const newEmail = document.querySelector('#edit-user-email').value.trim();
+            const phoneInput = document.querySelector('#edit-user-phone');
+            const newPhone = phoneInput ? phoneInput.value.trim() : '';
             const currentUser = getCurrentUser();
 
             if (!newUsername || !newEmail) {
@@ -144,11 +154,22 @@ document.addEventListener('DOMContentLoaded', async () => {
             try {
                 const res = await apiRequest(`/users/${currentUser.id}`, {
                     method: 'PUT',
-                    body: JSON.stringify({ username: newUsername, email: newEmail })
+                    body: JSON.stringify({
+                        username: newUsername,
+                        email: newEmail,
+                        phone: newPhone
+                    })
                 });
-                saveSession(null, res.data);
+                const updatedUser = {
+                    ...currentUser,
+                    ...(res.data || {}),
+                    username: res.data?.username ?? newUsername,
+                    email: res.data?.email ?? newEmail,
+                    phone: res.data?.phone ?? newPhone
+                };
+                saveSession(null, updatedUser);
                 updateUIUserDisplay();
-                showBannerFeedback(feedback, "Profil berhasil diperbarui! ✨", true);
+                showBannerFeedback(feedback, "Profil berhasil diperbarui!", true);
 
                 setTimeout(() => {
                     if (feedback) {
@@ -166,12 +187,26 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
-    // ==========================================
     // TANGGAL REAL-TIME
-    // ==========================================
     const dateBadge = document.querySelector('#realtime-date-badge');
     if (dateBadge) {
         dateBadge.textContent = getRealtimeDate();
+    }
+
+    // ==========================================
+    // HALAMAN INVESTOR (investor.html)
+    // ==========================================
+    if (document.querySelector('#investor-page')) {
+        await initInvestorPage();
+        return;
+    }
+
+    // ==========================================
+    // HALAMAN ADMIN INVESTASI (investments.html)
+    // ==========================================
+    if (document.querySelector('#admin-investments-page')) {
+        await initAdminInvestmentsPage();
+        return;
     }
 
     // ==========================================
@@ -179,6 +214,25 @@ document.addEventListener('DOMContentLoaded', async () => {
     // ==========================================
     const registerForm = document.querySelector('#register-form');
     if (registerForm) {
+        const roleInput = document.querySelector('#reg-role');
+        const roleHint = document.querySelector('#role-hint');
+        const roleButtons = document.querySelectorAll('.role-seg-btn');
+
+        roleButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                roleButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const selectedRole = btn.dataset.role;
+                if (roleInput) roleInput.value = selectedRole;
+                if (roleHint) {
+                    roleHint.innerHTML = selectedRole === 'admin'
+                        ? 'Daftar sebagai <strong>Admin / Pemilik Lahan</strong> untuk mengelola lahan & investasi.'
+                        : 'Daftar sebagai <strong>Client / Investor</strong> untuk mendanai lahan.';
+                }
+            });
+        });
+
         registerForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const feedback = document.querySelector('#form-feedback');
@@ -190,9 +244,18 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             const roleElem = document.querySelector('#reg-role');
+            const phoneElem = document.querySelector('#reg-phone');
+            const phoneVal = phoneElem ? phoneElem.value.trim() : '';
+
+            if (!phoneVal) {
+                showBannerFeedback(feedback, "Nomor WhatsApp / Telepon wajib diisi!", false);
+                return;
+            }
+
             const payload = {
                 username: document.querySelector('#reg-username').value.trim(),
                 email: document.querySelector('#reg-email').value.trim(),
+                phone: phoneVal,
                 password: document.querySelector('#reg-password').value,
                 role: roleElem ? roleElem.value : 'user'
             };
@@ -207,9 +270,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                     method: 'POST',
                     body: JSON.stringify(payload)
                 });
-                showBannerFeedback(feedback, "Registrasi akun berhasil! Mengalihkan ke Halaman Login...", true);
+                showBannerFeedback(feedback, "Registrasi berhasil! Mengalihkan ke Halaman Login...", true);
                 setTimeout(() => {
-                    window.location.href = "index.html";
+                    window.location.href = "login.html";
                 }, 1200);
             } catch (err) {
                 showBannerFeedback(feedback, err.message, false);
@@ -254,14 +317,15 @@ document.addEventListener('DOMContentLoaded', async () => {
                 });
 
                 saveSession(res.access_token, res.user);
+                const targetPage = res.user.role === 'admin' ? 'dashboard.html' : 'investor.html';
                 showBannerFeedback(
                     feedback,
-                    `Login berhasil sebagai ${res.user.role.toUpperCase()}! Mengalihkan ke Dashboard...`,
+                    `Login berhasil sebagai ${res.user.role.toUpperCase()}! Mengalihkan...`,
                     true
                 );
                 setTimeout(() => {
-                    window.location.href = "dashboard.html";
-                }, 1000);
+                    window.location.href = targetPage;
+                }, 900);
             } catch (err) {
                 showBannerFeedback(feedback, err.message || "Username atau password salah!", false);
             } finally {
@@ -274,7 +338,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // ==========================================
-    // 1. DASHBOARD: PERSISTENSI LOCALSTORAGE, DEBOUNCE 400ms & PAGINASI
+    // 1. DASHBOARD ADMIN: PERSISTENSI LOCALSTORAGE, DEBOUNCE 400ms & PAGINASI
     // ==========================================
     const landCardContainer = document.querySelector('#land-card-container');
     const plantDashContainer = document.querySelector('#plant-dashboard-container');
@@ -375,7 +439,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         };
 
-        // Muat referensi semua lahan terlebih dahulu agar nama lahan pada kartu tanaman & metrik selalu sinkron
         await fetchAllLandsReference().catch(() => {});
         await Promise.all([fetchAndRenderLands(), fetchAndRenderPlants()]);
 
@@ -449,7 +512,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // ==========================================
-    // 2. KELOLA LAHAN (lands.html - VALIDASI CLIENT-SIDE)
+    // 2. KELOLA LAHAN (lands.html)
     // ==========================================
     const landCrudContainer = document.querySelector('#land-crud-container');
     if (landCrudContainer) {
@@ -465,6 +528,110 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         await loadLandsPageAsync();
 
+        const soilTypeSelect = document.querySelector('#soil-type');
+        const soilModal = document.querySelector('#soil-type-modal');
+        const btnOpenSoilModal = document.querySelector('#btn-open-soil-modal');
+        const btnCloseSoilModal = document.querySelector('#btn-close-soil-modal');
+        const btnCancelSoilModal = document.querySelector('#btn-cancel-soil-modal');
+        const soilTypeForm = document.querySelector('#soil-type-form');
+        const newSoilNameInput = document.querySelector('#new-soil-type-name');
+        const soilTypeFeedback = document.querySelector('#soil-type-feedback');
+        const soilTypeError = document.querySelector('#soil-type-error');
+        const btnSaveSoilType = document.querySelector('#btn-save-soil-type');
+
+        const loadSoilTypes = async (selectedValue = '') => {
+            if (!soilTypeSelect) return;
+            try {
+                const res = await apiRequest('/soil-types');
+                const items = Array.isArray(res.data) ? res.data : [];
+
+                if (!items.length) {
+                    soilTypeSelect.innerHTML = '<option value="">-- Belum ada jenis tanah --</option>';
+                    return;
+                }
+
+                soilTypeSelect.innerHTML = items.map(item =>
+                    `<option value="${item.name}">${item.name}</option>`
+                ).join('');
+
+                if (selectedValue) {
+                    soilTypeSelect.value = selectedValue;
+                }
+            } catch (err) {
+                console.error('Gagal memuat jenis tanah:', err);
+                soilTypeSelect.innerHTML = '<option value="">Gagal memuat jenis tanah</option>';
+            }
+        };
+
+        const openSoilModal = () => {
+            if (!soilModal) return;
+            soilModal.classList.add('open');
+            soilModal.setAttribute('aria-hidden', 'false');
+            if (soilTypeError) soilTypeError.textContent = '';
+            if (soilTypeFeedback) {
+                soilTypeFeedback.textContent = '';
+                soilTypeFeedback.style.display = 'none';
+            }
+            if (newSoilNameInput) {
+                newSoilNameInput.value = '';
+                setTimeout(() => newSoilNameInput.focus(), 50);
+            }
+        };
+
+        const closeSoilModal = () => {
+            if (!soilModal) return;
+            soilModal.classList.remove('open');
+            soilModal.setAttribute('aria-hidden', 'true');
+            if (soilTypeForm) soilTypeForm.reset();
+        };
+
+        if (btnOpenSoilModal) btnOpenSoilModal.addEventListener('click', openSoilModal);
+        if (btnCloseSoilModal) btnCloseSoilModal.addEventListener('click', closeSoilModal);
+        if (btnCancelSoilModal) btnCancelSoilModal.addEventListener('click', closeSoilModal);
+        if (soilModal) {
+            soilModal.addEventListener('click', (e) => {
+                if (e.target === soilModal) closeSoilModal();
+            });
+        }
+
+        if (soilTypeForm) {
+            soilTypeForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = newSoilNameInput ? newSoilNameInput.value.trim() : '';
+
+                if (name.length < 2) {
+                    if (soilTypeError) soilTypeError.textContent = 'Nama jenis tanah minimal 2 karakter.';
+                    return;
+                }
+                if (soilTypeError) soilTypeError.textContent = '';
+
+                if (btnSaveSoilType) {
+                    btnSaveSoilType.disabled = true;
+                    btnSaveSoilType.textContent = 'Menyimpan...';
+                }
+
+                try {
+                    const res = await apiRequest('/soil-types', {
+                        method: 'POST',
+                        body: JSON.stringify({ name })
+                    });
+                    const savedName = res.data?.name || name;
+                    await loadSoilTypes(savedName);
+                    showBannerFeedback(soilTypeFeedback, `Jenis tanah "${savedName}" ditambahkan!`, true);
+                    setTimeout(closeSoilModal, 700);
+                } catch (err) {
+                    showBannerFeedback(soilTypeFeedback, err.message || 'Gagal menambah jenis tanah.', false);
+                } finally {
+                    if (btnSaveSoilType) {
+                        btnSaveSoilType.disabled = false;
+                        btnSaveSoilType.textContent = 'Simpan';
+                    }
+                }
+            });
+        }
+
+        await loadSoilTypes();
+
         const landForm = document.querySelector('#land-form');
         const cancelEditBtn = document.querySelector('#btn-cancel-edit');
         const submitLandBtn = document.querySelector('#btn-submit-land');
@@ -474,7 +641,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             landForm.reset();
             document.querySelector('#edit-land-id').value = '';
             document.querySelector('#form-title').textContent = 'Tambah Lahan Baru';
-            if (submitLandBtn) submitLandBtn.textContent = 'Simpan Data Lahan ✨';
+            if (submitLandBtn) submitLandBtn.textContent = 'Simpan Data Lahan';
             if (cancelEditBtn) cancelEditBtn.style.display = 'none';
         };
 
@@ -529,8 +696,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                     if (submitLandBtn) {
                         submitLandBtn.disabled = false;
                         submitLandBtn.textContent = document.querySelector('#edit-land-id').value
-                            ? 'Perbarui Lahan ✨'
-                            : 'Simpan Data Lahan ✨';
+                            ? 'Perbarui Lahan'
+                            : 'Simpan Data Lahan';
                     }
                 }
             });
@@ -538,7 +705,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // ==========================================
-    // 3. KELOLA TANAMAN (plants.html - VALIDASI CLIENT-SIDE REGULER & ATOMIK)
+    // 3. KELOLA TANAMAN (plants.html)
     // ==========================================
     const plantCrudContainer = document.querySelector('#plant-crud-container');
     if (plantCrudContainer) {
@@ -596,7 +763,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             plantForm.reset();
             document.querySelector('#edit-plant-id').value = '';
             document.querySelector('#plant-form-title').textContent = 'Tambah Tanaman Baru';
-            if (submitPlantBtn) submitPlantBtn.textContent = 'Simpan Data Tanaman ✨';
+            if (submitPlantBtn) submitPlantBtn.textContent = 'Simpan Data Tanaman';
             if (cancelPlantEditBtn) cancelPlantEditBtn.style.display = 'none';
         };
 
@@ -651,8 +818,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                     if (submitPlantBtn) {
                         submitPlantBtn.disabled = false;
                         submitPlantBtn.textContent = document.querySelector('#edit-plant-id').value
-                            ? 'Perbarui Tanaman ✨'
-                            : 'Simpan Data Tanaman ✨';
+                            ? 'Perbarui Tanaman'
+                            : 'Simpan Data Tanaman';
                     }
                 }
             });
@@ -691,7 +858,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     await addPlantAtomic(atomicData);
                     showBannerFeedback(
                         feedback,
-                        "⚡ Transaksi Atomik Sukses! Lahan Baru & Tanaman Pertama Berhasil Disimpan.",
+                        "Transaksi Atomik Sukses! Lahan Baru & Tanaman Pertama Berhasil Disimpan.",
                         true
                     );
                     await fetchAllLandsReference().catch(() => {});
@@ -705,7 +872,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         }
                     }, 3000);
                 } catch (err) {
-                    showBannerFeedback(feedback, err.message || "⚠️ Gagal melakukan transaksi atomik!", false);
+                    showBannerFeedback(feedback, err.message || "Gagal melakukan transaksi atomik!", false);
                 } finally {
                     if (submitAtomicBtn) submitAtomicBtn.disabled = false;
                 }

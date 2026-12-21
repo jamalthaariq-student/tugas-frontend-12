@@ -44,10 +44,10 @@ export async function apiRequest(endpoint, options = {}) {
 
     const result = await response.json().catch(() => ({}));
 
-    // Jangan redirect jika request berasal dari halaman login/register (/auth/)
-    if (response.status === 401 && !endpoint.includes('/auth/')) {
+    // Jangan redirect jika request berasal dari halaman login/register (/auth/) atau endpoint publik
+    if (response.status === 401 && !endpoint.includes('/auth/') && !endpoint.includes('/public/')) {
         clearSession();
-        window.location.href = 'index.html';
+        window.location.href = 'login.html';
         throw new Error(result.message || 'Sesi berakhir. Silakan login kembali.');
     }
 

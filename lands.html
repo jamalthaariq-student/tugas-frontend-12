@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelola Lahan - TaniKuy</title>
+    <title>Kelola Lahan - MyTani</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -18,8 +18,9 @@
                 <a href="dashboard.html" class="nav-item"><span class="icon">📊</span> Dashboard</a>
                 <a href="lands.html" class="nav-item active"><span class="icon">🌾</span> Kelola Lahan</a>
                 <a href="plants.html" class="nav-item"><span class="icon">🌿</span> Kelola Tanaman</a>
+                <a href="investments.html" class="nav-item"><span class="icon">💰</span> Pengajuan Investasi</a>
             </nav>
-            
+
             <div class="sidebar-user" style="display: flex; align-items: center; justify-content: space-between;">
                 <div style="display: flex; align-items: center; gap: 10px;">
                     <div class="user-avatar">👤</div>
@@ -48,7 +49,7 @@
                 </div>
                 <form id="land-form" novalidate autocomplete="off" class="max-width-form">
                     <input type="hidden" id="edit-land-id" value="">
-                    
+
                     <div class="form-group">
                         <label for="land-name">Nama Lahan</label>
                         <input type="text" id="land-name" placeholder="Masukkan nama lahan" autocomplete="off">
@@ -58,13 +59,14 @@
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                         <div class="form-group">
                             <label for="soil-type">Jenis Tanah</label>
-                            <select id="soil-type">
-                                <option value="Alluvial">Alluvial / Tanah endapan sungai (subur)</option>
-                                <option value="Latosol">Latosol / Tanah merah (kurang subur)</option>
-                                <option value="Regosol">Regosol / Tanah muda/berpasir (kasar)</option>
-                                <option value="Andosol">Andosol / Tanah vulkanik/gunung berapi (subur)</option>
-                                <option value="Grumosol">Grumosol / Tanah lempung (liat, mengembang)</option>
-                            </select>
+                            <div class="select-with-action">
+                                <select id="soil-type">
+                                    <option value="">Memuat jenis tanah...</option>
+                                </select>
+                                <button type="button" id="btn-open-soil-modal" class="btn btn-outline btn-add-option" title="Tambah Jenis Tanah Baru">
+                                    + Tambah
+                                </button>
+                            </div>
                             <small class="error-text"></small>
                         </div>
 
@@ -110,6 +112,28 @@
                 </div>
             </section>
         </main>
+    </div>
+
+        <!-- Modal Tambah Jenis Tanah -->
+    <div id="soil-type-modal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Tambah Jenis Tanah Baru</h3>
+                <button type="button" id="btn-close-soil-modal" class="btn-icon-close" aria-label="Tutup">&times;</button>
+            </div>
+            <form id="soil-type-form" novalidate autocomplete="off">
+                <div class="form-group">
+                    <label for="new-soil-type-name">Nama Jenis Tanah</label>
+                    <input type="text" id="new-soil-type-name" placeholder="Contoh: Gambut / Tanah Rawa" maxlength="50">
+                    <small class="error-text" id="soil-type-error"></small>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-soil-modal" class="btn btn-outline">Batal</button>
+                    <button type="submit" id="btn-save-soil-type" class="btn btn-success">Simpan</button>
+                </div>
+            </form>
+            <div id="soil-type-feedback" class="feedback-msg"></div>
+        </div>
     </div>
 
     <script type="module" src="assets/js/main.js"></script>
