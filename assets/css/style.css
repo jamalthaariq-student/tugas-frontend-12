@@ -901,7 +901,7 @@ select.input-invalid {
 }
 
 .investor-nav .landing-nav-link.active {
-    background: var(--md-secondary-container);
+    /* background: var(--md-secondary-container); */
     color: var(--md-on-secondary-container);
     font-weight: 600;
 }
