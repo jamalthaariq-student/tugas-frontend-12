@@ -3,38 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Halaman masuk sistem MyTani untuk mengelola lahan pertanian dan investasi.">
     <title>Masuk - MyTani</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="auth-body">
-    <div class="auth-container">
+    <a href="#main-content" class="skip-link">Langsung ke Konten Utama</a>
+
+    <main id="main-content" class="auth-container">
         <div class="brand auth-brand">
-            <span class="brand-icon">🌱</span>
-            <h2>MyTani</h2>
+            <span class="brand-icon" aria-hidden="true">🌱</span>
+            <h1>MyTani</h1>
         </div>
 
         <form id="login-form" novalidate autocomplete="off">
             <div class="form-group">
                 <label for="login-username">Username *</label>
-                <input type="text" id="login-username" placeholder="Masukkan username akun Anda" autocomplete="off">
-                <small class="error-text"></small>
+                <input
+                    type="text"
+                    id="login-username"
+                    placeholder="Masukkan username akun Anda"
+                    autocomplete="off"
+                    aria-required="true"
+                    aria-describedby="login-username-error"
+                    required
+                >
+                <small id="login-username-error" class="error-text" role="alert" aria-live="polite"></small>
             </div>
 
             <div class="form-group">
                 <label for="login-password">Kata Sandi *</label>
-                <input type="password" id="login-password" placeholder="Masukkan kata sandi" autocomplete="off">
-                <small class="error-text"></small>
+                <input
+                    type="password"
+                    id="login-password"
+                    placeholder="Masukkan kata sandi"
+                    autocomplete="off"
+                    aria-required="true"
+                    aria-describedby="login-password-error"
+                    required
+                >
+                <small id="login-password-error" class="error-text" role="alert" aria-live="polite"></small>
             </div>
 
             <button type="submit" class="btn btn-success btn-block" style="margin-top: 10px;">Masuk Ke Sistem</button>
 
-            <div id="form-feedback" class="feedback-msg"></div>
+            <div id="form-feedback" class="feedback-msg" role="alert" aria-live="polite"></div>
         </form>
 
         <div class="auth-footer">
             Belum memiliki akun? <a href="register.html">Daftar Akun Baru</a>
         </div>
-    </div>
+    </main>
 
     <script type="module" src="assets/js/main.js"></script>
 </body>

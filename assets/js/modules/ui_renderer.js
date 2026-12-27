@@ -26,11 +26,14 @@ export const renderMetrics = () => {
             healthElem.textContent = '0%';
             if (healthSubElem) healthSubElem.textContent = 'Kondisi: Belum Ada Data';
         } else {
-            const healthyPlants = plants.filter(p => p.status === 'Baik' || p.status === 'Baik & Subur').length;
+            const healthyPlants = plants.filter(
+                (p) => p.status === 'Baik' || p.status === 'Baik & Subur'
+            ).length;
             const healthPercentage = Math.round((healthyPlants / plants.length) * 100);
             healthElem.textContent = `${healthPercentage}%`;
             if (healthSubElem) {
-                healthSubElem.textContent = healthPercentage >= 80 ? 'Kondisi: Baik' : 'Kondisi: Perlu Perhatian';
+                healthSubElem.textContent =
+                    healthPercentage >= 80 ? 'Kondisi: Baik' : 'Kondisi: Perlu Perhatian';
             }
         }
     }
@@ -41,7 +44,7 @@ export const renderMetrics = () => {
             if (locationsSubElem) locationsSubElem.textContent = 'Tersebar di 0 Wilayah';
         } else {
             const uniqueLocations = new Set(
-                lands.map(l => (l.location || '').trim()).filter(Boolean)
+                lands.map((l) => (l.location || '').trim()).filter(Boolean)
             );
             locationsElem.textContent = `${uniqueLocations.size} Lokasi`;
             if (locationsSubElem) {
@@ -51,7 +54,11 @@ export const renderMetrics = () => {
     }
 };
 
-export const renderLandCards = (dataList = getLands(), searchQuery = '', onResetCallback = null) => {
+export const renderLandCards = (
+    dataList = getLands(),
+    searchQuery = '',
+    onResetCallback = null
+) => {
     const container = document.querySelector('#land-card-container');
     if (!container) return;
 
@@ -62,7 +69,7 @@ export const renderLandCards = (dataList = getLands(), searchQuery = '', onReset
         return;
     }
 
-    dataList.forEach(land => {
+    dataList.forEach((land) => {
         const card = document.createElement('article');
         card.className = 'land-card';
         const badgeClass = land.status === 'Aktif' ? 'badge-aktif' : 'badge-perhatian';
@@ -73,16 +80,20 @@ export const renderLandCards = (dataList = getLands(), searchQuery = '', onReset
                     <h3>${land.landName}</h3>
                     <span class="badge ${badgeClass}">${land.status}</span>
                 </div>
-                <p style="font-size:0.9rem; color:#6C757D;">Jenis Tanah: <strong>${land.soilType}</strong></p>
-                <p style="font-size:0.9rem; color:#6C757D;">Luas: <strong>${land.areaSize} Ha</strong></p>
-                <p style="font-size:0.9rem; color:#6C757D;">📍 ${land.location}</p>
+                <p style="font-size:0.9rem; color:#414941;">Jenis Tanah: <strong>${land.soilType}</strong></p>
+                <p style="font-size:0.9rem; color:#414941;">Luas: <strong>${land.areaSize} Ha</strong></p>
+                <p style="font-size:0.9rem; color:#414941;"><span aria-hidden="true">📍</span> ${land.location}</p>
             </div>
         `;
         container.append(card);
     });
 };
 
-export const renderPlantCardsDashboard = (dataList = getPlants(), searchQuery = '', onResetCallback = null) => {
+export const renderPlantCardsDashboard = (
+    dataList = getPlants(),
+    searchQuery = '',
+    onResetCallback = null
+) => {
     const container = document.querySelector('#plant-dashboard-container');
     if (!container) return;
 
@@ -94,13 +105,16 @@ export const renderPlantCardsDashboard = (dataList = getPlants(), searchQuery = 
         return;
     }
 
-    dataList.forEach(plant => {
-        const parentLand = lands.find(l => Number(l.id) === Number(plant.landId));
+    dataList.forEach((plant) => {
+        const parentLand = lands.find((l) => Number(l.id) === Number(plant.landId));
         const landName = parentLand ? parentLand.landName : 'Lahan Tidak Ditemukan';
 
         const card = document.createElement('article');
         card.className = 'land-card';
-        const badgeClass = (plant.status === 'Baik' || plant.status === 'Baik & Subur') ? 'badge-aktif' : 'badge-perhatian';
+        const badgeClass =
+            plant.status === 'Baik' || plant.status === 'Baik & Subur'
+                ? 'badge-aktif'
+                : 'badge-perhatian';
 
         card.innerHTML = `
             <div>
@@ -108,9 +122,9 @@ export const renderPlantCardsDashboard = (dataList = getPlants(), searchQuery = 
                     <h3>${plant.name}</h3>
                     <span class="badge ${badgeClass}">${plant.status}</span>
                 </div>
-                <p style="font-size:0.9rem; color:#6C757D;">Lokasi Lahan: <strong>🌾 ${landName}</strong></p>
-                <p style="font-size:0.9rem; color:#6C757D;">Kategori: <strong>${plant.type}</strong></p>
-                <p style="font-size:0.9rem; color:#6C757D;">Jumlah Plot: <strong>${plant.quantity} Plot</strong></p>
+                <p style="font-size:0.9rem; color:#414941;">Lokasi Lahan: <strong><span aria-hidden="true">🌾</span> ${landName}</strong></p>
+                <p style="font-size:0.9rem; color:#414941;">Kategori: <strong>${plant.type}</strong></p>
+                <p style="font-size:0.9rem; color:#414941;">Jumlah Plot: <strong>${plant.quantity} Plot</strong></p>
             </div>
         `;
         container.append(card);
@@ -130,17 +144,19 @@ export const renderLandsCRUD = () => {
         return;
     }
 
-    lands.forEach(land => {
+    lands.forEach((land) => {
         const card = document.createElement('article');
         card.className = 'land-card';
         const badgeClass = land.status === 'Aktif' ? 'badge-aktif' : 'badge-perhatian';
 
-        const actionButtons = adminAccess ? `
-            <div style="display: flex; gap: 8px; align-items: center;">
-                <button class="btn-edit" data-id="${land.id}" style="background: #E2E8F0; color: #1E293B; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">Edit ✏️</button>
-                <button class="btn-delete" data-id="${land.id}">Hapus 🗑️</button>
+        const actionButtons = adminAccess
+            ? `
+            <div style="display: flex; gap: 8px; align-items: center; margin-top: 12px;">
+                <button type="button" class="btn-edit" data-id="${land.id}" aria-label="Edit lahan ${land.landName}" style="background: #E2E8F0; color: #1E293B; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">Edit <span aria-hidden="true">✏️</span></button>
+                <button type="button" class="btn-delete" data-id="${land.id}" aria-label="Hapus lahan ${land.landName}">Hapus <span aria-hidden="true">🗑️</span></button>
             </div>
-        ` : `<span style="font-size: 0.8rem; color: #64748B;">Mode Baca (User)</span>`;
+        `
+            : `<span style="font-size: 0.8rem; color: #414941;">Mode Baca (User)</span>`;
 
         card.innerHTML = `
             <div>
@@ -148,9 +164,9 @@ export const renderLandsCRUD = () => {
                     <h3>${land.landName}</h3>
                     <span class="badge ${badgeClass}">${land.status}</span>
                 </div>
-                <p style="font-size:0.9rem; color:#6C757D;">Jenis Tanah: <strong>${land.soilType}</strong></p>
-                <p style="font-size:0.9rem; color:#6C757D;">Luas: <strong>${land.areaSize} Ha</strong></p>
-                <p style="font-size:0.9rem; color:#6C757D;">📍 ${land.location}</p>
+                <p style="font-size:0.9rem; color:#414941;">Jenis Tanah: <strong>${land.soilType}</strong></p>
+                <p style="font-size:0.9rem; color:#414941;">Luas: <strong>${land.areaSize} Ha</strong></p>
+                <p style="font-size:0.9rem; color:#414941;"><span aria-hidden="true">📍</span> ${land.location}</p>
             </div>
             ${actionButtons}
         `;
@@ -164,9 +180,10 @@ export const renderLandsCRUD = () => {
                 document.querySelector('#land-status').value = land.status;
                 document.querySelector('#location').value = land.location;
                 document.querySelector('#form-title').textContent = 'Edit Data Lahan';
-                document.querySelector('#btn-submit-land').textContent = 'Perbarui Lahan ✨';
+                document.querySelector('#btn-submit-land').textContent = 'Perbarui Lahan';
                 const cancelBtn = document.querySelector('#btn-cancel-edit');
                 if (cancelBtn) cancelBtn.style.display = 'inline-block';
+                document.querySelector('#land-name')?.focus();
             });
 
             card.querySelector('.btn-delete').addEventListener('click', async () => {
@@ -199,20 +216,25 @@ export const renderPlantsCRUD = () => {
         return;
     }
 
-    plants.forEach(plant => {
-        const parentLand = lands.find(l => Number(l.id) === Number(plant.landId));
+    plants.forEach((plant) => {
+        const parentLand = lands.find((l) => Number(l.id) === Number(plant.landId));
         const landName = parentLand ? parentLand.landName : 'Lahan Tidak Ditemukan';
 
         const card = document.createElement('article');
         card.className = 'land-card';
-        const badgeClass = (plant.status === 'Baik' || plant.status === 'Baik & Subur') ? 'badge-aktif' : 'badge-perhatian';
+        const badgeClass =
+            plant.status === 'Baik' || plant.status === 'Baik & Subur'
+                ? 'badge-aktif'
+                : 'badge-perhatian';
 
-        const actionButtons = adminAccess ? `
-            <div style="display: flex; gap: 8px; align-items: center;">
-                <button class="btn-edit" data-id="${plant.id}" style="background: #E2E8F0; color: #1E293B; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">Edit ✏️</button>
-                <button class="btn-delete" data-id="${plant.id}">Hapus 🗑️</button>
+        const actionButtons = adminAccess
+            ? `
+            <div style="display: flex; gap: 8px; align-items: center; margin-top: 12px;">
+                <button type="button" class="btn-edit" data-id="${plant.id}" aria-label="Edit tanaman ${plant.name}" style="background: #E2E8F0; color: #1E293B; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">Edit <span aria-hidden="true">✏️</span></button>
+                <button type="button" class="btn-delete" data-id="${plant.id}" aria-label="Hapus tanaman ${plant.name}">Hapus <span aria-hidden="true">🗑️</span></button>
             </div>
-        ` : `<span style="font-size: 0.8rem; color: #64748B;">Mode Baca (User)</span>`;
+        `
+            : `<span style="font-size: 0.8rem; color: #414941;">Mode Baca (User)</span>`;
 
         card.innerHTML = `
             <div>
@@ -220,9 +242,9 @@ export const renderPlantsCRUD = () => {
                     <h3>${plant.name}</h3>
                     <span class="badge ${badgeClass}">${plant.status}</span>
                 </div>
-                <p style="font-size:0.9rem; color:#6C757D;">Lokasi Lahan: <strong>🌾 ${landName}</strong></p>
-                <p style="font-size:0.9rem; color:#6C757D;">Kategori: <strong>${plant.type}</strong></p>
-                <p style="font-size:0.9rem; color:#6C757D;">Jumlah Plot: <strong>${plant.quantity} Plot</strong></p>
+                <p style="font-size:0.9rem; color:#414941;">Lokasi Lahan: <strong><span aria-hidden="true">🌾</span> ${landName}</strong></p>
+                <p style="font-size:0.9rem; color:#414941;">Kategori: <strong>${plant.type}</strong></p>
+                <p style="font-size:0.9rem; color:#414941;">Jumlah Plot: <strong>${plant.quantity} Plot</strong></p>
             </div>
             ${actionButtons}
         `;
@@ -238,9 +260,10 @@ export const renderPlantsCRUD = () => {
                 document.querySelector('#plant-quantity').value = target.quantity;
                 document.querySelector('#plant-status').value = target.status;
                 document.querySelector('#plant-form-title').textContent = 'Edit Data Tanaman';
-                document.querySelector('#btn-submit-plant').textContent = 'Perbarui Tanaman ✨';
+                document.querySelector('#btn-submit-plant').textContent = 'Perbarui Tanaman';
                 const cancelBtn = document.querySelector('#btn-cancel-plant-edit');
                 if (cancelBtn) cancelBtn.style.display = 'inline-block';
+                document.querySelector('#plant-name')?.focus();
             });
 
             card.querySelector('.btn-delete').addEventListener('click', async () => {

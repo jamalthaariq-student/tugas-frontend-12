@@ -3,53 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal Investor MyTani untuk memantau portofolio investasi dan memilih lahan pertanian yang siap didanai.">
     <title>Portal Investor - MyTani</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body id="investor-page" class="investor-shell">
+    <a href="#main-content" class="skip-link">Langsung ke Konten Utama</a>
+
     <!-- NAVBAR -->
     <header class="landing-header">
         <div class="landing-container landing-header-inner">
             <a href="investor.html" class="brand landing-brand">
-                <div class="brand-icon">🌱</div>
+                <div class="brand-icon" aria-hidden="true">🌱</div>
                 <h2>MyTani</h2>
             </a>
 
-            <nav class="landing-nav investor-nav">
+            <nav class="landing-nav investor-nav" aria-label="Navigasi Portal Investor">
                 <a href="#portfolio-section" class="landing-nav-link active">Portofolio Saya</a>
                 <a href="#lands-section" class="landing-nav-link">Lahan Terbuka</a>
-                <a href="profile.html" class="landing-nav-link">profile</a>
+                <a href="profile.html" class="landing-nav-link">Profil</a>
             </nav>
 
             <div class="investor-user-bar">
                 <span id="realtime-date-badge" class="investor-date-chip">-</span>
-                <a href="profile.html" id="user-display-name" class="investor-user-chip">Investor</a>
+                <a href="profile.html" id="user-display-name" class="investor-user-chip" aria-label="Buka profil akun">Investor</a>
             </div>
         </div>
     </header>
 
-    <main class="landing-container investor-main">
+    <main id="main-content" class="landing-container investor-main">
         <!-- PORTOFOLIO INVESTASI SAYA -->
         <section id="portfolio-section" class="investor-section">
             <div class="investor-card-surface">
                 <div class="section-header">
                     <div>
-                        <h2>Portofolio Investasi Saya</h2>
+                        <h1>Portofolio Investasi Saya</h1>
                         <p>Pantau status persetujuan admin dan komoditas yang mulai ditanam.</p>
                     </div>
                 </div>
 
-                <div class="investor-summary-strip">
+                <div class="investor-summary-strip" aria-label="Ringkasan Investasi">
                     <div class="inv-summary-item">
                         <span class="inv-summary-label">Total Investasi</span>
                         <strong id="investor-total-amount">Rp 0</strong>
                     </div>
-                    <div class="inv-summary-divider"></div>
+                    <div class="inv-summary-divider" aria-hidden="true"></div>
                     <div class="inv-summary-item">
                         <span class="inv-summary-label">Total Transaksi</span>
                         <strong id="investor-total-count">0 Transaksi</strong>
                     </div>
-                    <div class="inv-summary-divider"></div>
+                    <div class="inv-summary-divider" aria-hidden="true"></div>
                     <div class="inv-summary-item">
                         <span class="inv-summary-label">Lahan Disetujui</span>
                         <strong id="investor-planting-count">0 Lahan</strong>
@@ -60,11 +63,11 @@
                     <table class="m3-table">
                         <thead>
                             <tr>
-                                <th>Lahan</th>
-                                <th>Nominal</th>
-                                <th>Tanggal</th>
-                                <th>Status</th>
-                                <th>Komoditas Ditanam</th>
+                                <th scope="col">Lahan</th>
+                                <th scope="col">Nominal</th>
+                                <th scope="col">Tanggal</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Komoditas Ditanam</th>
                             </tr>
                         </thead>
                         <tbody id="investor-portfolio-tbody">
@@ -87,7 +90,7 @@
                     <p>Pilih lahan potensial untuk mulai bermitra dengan pemilik lahan.</p>
                 </div>
 
-                <div class="filter-buttons">
+                <div class="filter-buttons" role="group" aria-label="Filter status lahan">
                     <button type="button" class="btn-filter btn-inv-filter active" data-filter="Semua">Semua</button>
                     <button type="button" class="btn-filter btn-inv-filter" data-filter="Aktif">Aktif</button>
                     <button type="button" class="btn-filter btn-inv-filter" data-filter="Nonaktif">Nonaktif</button>
@@ -96,12 +99,13 @@
 
             <div class="investor-toolbar">
                 <input
-                    type="text"
+                    type="search"
                     id="investor-search-input"
                     class="investor-control-input"
+                    aria-label="Cari nama atau lokasi lahan"
                     placeholder="Cari nama/lokasi lahan..."
                 >
-                <select id="investor-per-page-select" class="investor-control-select">
+                <select id="investor-per-page-select" class="investor-control-select" aria-label="Jumlah lahan per halaman">
                     <option value="5">5 Item</option>
                     <option value="10">10 Item</option>
                     <option value="20">20 Item</option>
@@ -121,25 +125,28 @@
         </section>
     </main>
 
-    <!-- MODAL PENGAJUAN INVESTASI -->
-    <div id="invest-modal" class="modal-backdrop">
-        <div class="modal-card">
-            <h3>Ajukan Investasi Lahan</h3>
+    <!-- MODAL PENGAJUAN INVESTASI (Hardening WAI-ARIA Dialog) -->
+    <div id="invest-modal" class="modal-backdrop" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="invest-modal-title">
+            <h3 id="invest-modal-title">Ajukan Investasi Lahan</h3>
             <p id="invest-modal-land" class="modal-subtitle">Lahan tujuan: -</p>
 
-            <form id="invest-form">
+            <form id="invest-form" novalidate>
                 <input type="hidden" id="invest-land-id">
 
                 <div class="form-group">
-                    <label for="invest-amount">Nominal Investasi (Rp)</label>
+                    <label for="invest-amount">Nominal Investasi (Rp) *</label>
                     <input
                         type="number"
                         id="invest-amount"
                         min="100000"
                         step="50000"
                         placeholder="Contoh: 1000000"
+                        aria-required="true"
+                        aria-describedby="invest-amount-hint"
                         required
                     >
+                    <small id="invest-amount-hint" class="error-text" role="alert" aria-live="polite"></small>
                 </div>
 
                 <div class="form-group">
@@ -151,7 +158,7 @@
                     ></textarea>
                 </div>
 
-                <div id="invest-form-feedback" class="feedback-msg"></div>
+                <div id="invest-form-feedback" class="feedback-msg" role="alert" aria-live="polite"></div>
 
                 <div class="modal-actions">
                     <button type="button" id="btn-cancel-invest" class="btn btn-tonal">Batal</button>

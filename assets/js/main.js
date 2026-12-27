@@ -563,8 +563,15 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         };
 
+        let previousSoilFocusEl = null;
+
+        const handleSoilEscapeKey = (e) => {
+            if (e.key === 'Escape') closeSoilModal();
+        };
+
         const openSoilModal = () => {
             if (!soilModal) return;
+            previousSoilFocusEl = document.activeElement;
             soilModal.classList.add('open');
             soilModal.setAttribute('aria-hidden', 'false');
             if (soilTypeError) soilTypeError.textContent = '';
@@ -572,6 +579,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 soilTypeFeedback.textContent = '';
                 soilTypeFeedback.style.display = 'none';
             }
+            document.addEventListener('keydown', handleSoilEscapeKey);
             if (newSoilNameInput) {
                 newSoilNameInput.value = '';
                 setTimeout(() => newSoilNameInput.focus(), 50);
@@ -582,17 +590,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (!soilModal) return;
             soilModal.classList.remove('open');
             soilModal.setAttribute('aria-hidden', 'true');
+            document.removeEventListener('keydown', handleSoilEscapeKey);
             if (soilTypeForm) soilTypeForm.reset();
+            if (previousSoilFocusEl && typeof previousSoilFocusEl.focus === 'function') {
+                previousSoilFocusEl.focus();
+            }
         };
-
-        if (btnOpenSoilModal) btnOpenSoilModal.addEventListener('click', openSoilModal);
-        if (btnCloseSoilModal) btnCloseSoilModal.addEventListener('click', closeSoilModal);
-        if (btnCancelSoilModal) btnCancelSoilModal.addEventListener('click', closeSoilModal);
-        if (soilModal) {
-            soilModal.addEventListener('click', (e) => {
-                if (e.target === soilModal) closeSoilModal();
-            });
-        }
 
         if (soilTypeForm) {
             soilTypeForm.addEventListener('submit', async (e) => {

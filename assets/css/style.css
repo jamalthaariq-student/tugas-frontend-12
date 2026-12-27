@@ -1401,3 +1401,42 @@ select.input-invalid {
     display: flex;
     gap: 8px;
 }
+
+/* =========================================================
+   HARDENING AKSESIBILITAS (WCAG 2.1 AA — Pertemuan 14)
+   ========================================================= */
+.skip-link {
+    position: absolute;
+    top: -48px;
+    left: 12px;
+    background: var(--color-primary);
+    color: #FFFFFF;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    z-index: 2000;
+    transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.form-group input:focus-visible,
+.form-group select:focus-visible,
+.form-group textarea:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 1px;
+}
+
+.input-error {
+    border-color: var(--color-danger) !important;
+    background-color: #FFF4F3 !important;
+}

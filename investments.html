@@ -3,42 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Halaman pengelolaan pengajuan investasi masuk pada MyTani untuk menyetujui investor dan koordinasi melalui WhatsApp.">
     <title>Pengajuan Investasi - MyTani</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body id="admin-investments-page">
+    <a href="#main-content" class="skip-link">Langsung ke Konten Utama</a>
+
     <div class="app-layout">
-        <!-- Sidebar Navigation (disamakan dengan dashboard.html) -->
+        <!-- Sidebar Navigation -->
         <aside class="sidebar">
             <div class="brand">
-                <span class="brand-icon">🌱</span>
+                <span class="brand-icon" aria-hidden="true">🌱</span>
                 <h2>MyTani</h2>
             </div>
-            <nav class="sidebar-nav">
-                <a href="dashboard.html" class="nav-item"><span class="icon">📊</span> Dashboard</a>
-                <a href="lands.html" class="nav-item"><span class="icon">🌾</span> Kelola Lahan</a>
-                <a href="plants.html" class="nav-item"><span class="icon">🌿</span> Kelola Tanaman</a>
-                <a href="investments.html" class="nav-item active"><span class="icon">💰</span> Pengajuan Investasi</a>
+            <nav class="sidebar-nav" aria-label="Menu Utama">
+                <a href="dashboard.html" class="nav-item"><span class="icon" aria-hidden="true">📊</span> Dashboard</a>
+                <a href="lands.html" class="nav-item"><span class="icon" aria-hidden="true">🌾</span> Kelola Lahan</a>
+                <a href="plants.html" class="nav-item"><span class="icon" aria-hidden="true">🌿</span> Kelola Tanaman</a>
+                <a href="investments.html" class="nav-item active" aria-current="page"><span class="icon" aria-hidden="true">💰</span> Pengajuan Investasi</a>
             </nav>
 
             <div class="sidebar-user">
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <div class="user-avatar">👤</div>
+                    <div class="user-avatar" aria-hidden="true">👤</div>
                     <div class="user-info">
-                        <h4 id="sidebar-user-name"></h4>
+                        <h4 id="sidebar-user-name">Memuat...</h4>
                         <p>Petani Moderen</p>
                     </div>
                 </div>
-                <a href="profile.html" title="Pengaturan Profil" style="font-size: 1.2rem; text-decoration: none;">⚙️</a>
+                <a href="profile.html" title="Pengaturan Profil" aria-label="Pengaturan Profil" style="font-size: 1.2rem; text-decoration: none;"><span aria-hidden="true">⚙️</span></a>
             </div>
         </aside>
 
         <!-- Main Content -->
-        <main class="main-content">
+        <main id="main-content" class="main-content">
             <header class="topbar">
                 <div>
                     <h1>Pengajuan Investasi Masuk</h1>
-                    <p style="margin-top: 4px; color: var(--color-text-muted); font-size: 0.9rem;">
+                    <p style="margin-top: 4px; color: var(--color-muted); font-size: 0.9rem;">
                         Setujui pengajuan investor dan lanjutkan koordinasi melalui WhatsApp.
                     </p>
                 </div>
@@ -47,18 +50,18 @@
                 </div>
             </header>
 
-            <section class="content-section">
+            <section class="content-section" aria-label="Tabel Pengajuan Investasi">
                 <div class="table-wrap">
                     <table class="m3-table">
                         <thead>
                             <tr>
-                                <th>Investor</th>
-                                <th>No. WhatsApp</th>
-                                <th>Lahan</th>
-                                <th>Nominal</th>
-                                <th>Catatan</th>
-                                <th>Status</th>
-                                <th>Aksi</th>
+                                <th scope="col">Investor</th>
+                                <th scope="col">No. WhatsApp</th>
+                                <th scope="col">Lahan</th>
+                                <th scope="col">Nominal</th>
+                                <th scope="col">Catatan</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="admin-investments-tbody"></tbody>

@@ -195,7 +195,14 @@ export async function initInvestorPage() {
         if (btnNext) btnNext.disabled = currentPage >= totalPages;
     };
 
+    let previousInvestFocusEl = null;
+
+    const handleInvestEscapeKey = (e) => {
+        if (e.key === 'Escape') closeModal();
+    };
+
     const openModal = (landId, landName) => {
+        previousInvestFocusEl = document.activeElement;
         if (landIdInput) landIdInput.value = landId;
         if (modalLandLabel) modalLandLabel.textContent = `Lahan tujuan: ${landName}`;
         if (feedback) {
@@ -205,15 +212,23 @@ export async function initInvestorPage() {
         if (modal) {
             modal.classList.add('open');
             modal.style.display = 'flex';
+            modal.setAttribute('aria-hidden', 'false');
         }
+        document.addEventListener('keydown', handleInvestEscapeKey);
+        setTimeout(() => amountInput?.focus(), 50);
     };
 
     const closeModal = () => {
         if (modal) {
             modal.classList.remove('open');
             modal.style.display = 'none';
+            modal.setAttribute('aria-hidden', 'true');
         }
+        document.removeEventListener('keydown', handleInvestEscapeKey);
         if (form) form.reset();
+        if (previousInvestFocusEl && typeof previousInvestFocusEl.focus === 'function') {
+            previousInvestFocusEl.focus();
+        }
     };
 
     const applyFiltersAndRender = () => {

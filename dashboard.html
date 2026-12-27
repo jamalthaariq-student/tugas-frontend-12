@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard pemantauan lahan pertanian, tanaman, dan statistik MyTani.">
     <title>Dashboard - MyTani</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,8 +11,9 @@
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Langsung ke Konten Utama</a>
+
     <div class="app-layout">
-        <!-- Sidebar Navigation -->
         <aside class="sidebar">
             <div class="brand">
                 <span class="brand-icon" aria-hidden="true">🌱</span>
@@ -24,7 +26,6 @@
                 <a href="investments.html" class="nav-item"><span class="icon" aria-hidden="true">💰</span> Pengajuan Investasi</a>
             </nav>
 
-            <!-- Sidebar User Dinamis -->
             <div class="sidebar-user">
                 <div class="sidebar-user-meta">
                     <div class="user-avatar" aria-hidden="true">👤</div>
@@ -33,12 +34,11 @@
                         <p>Petani Moderen</p>
                     </div>
                 </div>
-                <a href="profile.html" title="Pengaturan Profil" aria-label="Pengaturan Profil" class="sidebar-settings-link">⚙️</a>
+                <a href="profile.html" title="Pengaturan Profil" aria-label="Pengaturan Profil" class="sidebar-settings-link"><span aria-hidden="true">⚙️</span></a>
             </div>
         </aside>
 
-        <!-- Main Content -->
-        <main class="main-content">
+        <main id="main-content" class="main-content">
             <header class="topbar">
                 <h1>Dashboard Pertanian</h1>
                 <div class="topbar-right">
@@ -46,7 +46,6 @@
                 </div>
             </header>
 
-            <!-- Banner Kunjungan -->
             <section id="welcome-banner" class="welcome-banner is-hidden">
                 <div>
                     <h2>Selamat datang kembali, <span id="user-display-name">Petani</span>!</h2>
@@ -54,7 +53,6 @@
                 </div>
             </section>
 
-            <!-- Metrics Ringkasan -->
             <section class="metrics-grid" aria-label="Ringkasan Statistik">
                 <div class="metric-card">
                     <span class="metric-icon" aria-hidden="true">🌱</span>
@@ -86,7 +84,6 @@
                 </div>
             </section>
 
-            <!-- SEKSI 1: DAFTAR LAHAN -->
             <section class="content-section section-spaced">
                 <div class="section-header">
                     <h2>Daftar Lahan Terdaftar</h2>
@@ -119,7 +116,6 @@
                 </div>
             </section>
 
-            <!-- SEKSI 2: DAFTAR TANAMAN -->
             <section class="content-section">
                 <div class="section-header">
                     <h2>Daftar Tanaman Terdaftar</h2>

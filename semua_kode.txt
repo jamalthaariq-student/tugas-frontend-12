@@ -1,0 +1,5152 @@
+.
+./assets
+./assets/css
+./assets/css/style.css
+./assets/js
+./assets/js/main.js
+./assets/js/modules
+./assets/js/modules/api_service.js
+./assets/js/modules/dateTime_service.js
+./assets/js/modules/investment_service.js
+./assets/js/modules/landing_service.js
+./assets/js/modules/land_service.js
+./assets/js/modules/plant_service.js
+./assets/js/modules/state_ui.js
+./assets/js/modules/storage_validator.js
+./assets/js/modules/ui_renderer.js
+./assets/js/modules/validator.js
+./crud.html
+./dashboard.html
+./index.html
+./investments.html
+./investor.html
+./lands.html
+./login.html
+./plants.html
+./profile.html
+./README.md
+./register.html
+./semua_kode.txt
+
+================================
+
+
+===== FILE: ./assets/css/style.css =====
+/* =========================================================
+   MyTani — Material You (Material Design 3) Theme
+   Kompatibel penuh dengan seluruh class tugas-pertemuan-12
+   ========================================================= */
+
+:root {
+    /* MD3 Tonal Palette */
+    --color-primary: #25643B;
+    --color-primary-light: #4A8B5E;
+    --color-primary-dark: #00210D;
+    --md-primary-container: #A9F2B9;
+    --md-on-primary-container: #00210D;
+
+    --md-secondary-container: #D3E8D3;
+    --md-on-secondary-container: #0E1F12;
+
+    --md-tertiary-container: #BDEAF5;
+    --md-on-tertiary-container: #001F25;
+
+    --bg-primary: #F6FBF4;
+    --bg-card: #FFFFFF;
+    --md-surface-low: #F0F5EE;
+    --md-surface-container: #EAF0E8;
+    --md-surface-high: #E5EAE2;
+
+    --color-text: #181D18;
+    --color-muted: #414941;
+    --color-border: #C1C9BE;
+    --md-outline: #717970;
+
+    --color-danger: #BA1A1A;
+    --color-success: #25643B;
+    --badge-success-bg: #A9F2B9;
+    --badge-success-text: #00210D;
+    --badge-warning-bg: #FFDAD6;
+    --badge-warning-text: #410002;
+
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 28px;
+    --radius-pill: 9999px;
+
+    --elev-1: 0 1px 3px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05);
+    --elev-2: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--color-text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   LANDING PAGE (index.html)
+   ========================================================= */
+.landing-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.landing-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(246, 251, 244, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.landing-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    gap: 16px;
+}
+
+.landing-brand {
+    margin-bottom: 0 !important;
+    text-decoration: none;
+}
+
+.landing-nav {
+    display: flex;
+    gap: 8px;
+}
+
+.landing-nav-link {
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    color: var(--color-muted);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: background 0.16s ease;
+}
+
+.landing-nav-link:hover {
+    background: var(--md-surface-high);
+    color: var(--color-text);
+}
+
+.landing-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.landing-hero {
+    padding: 48px 0 36px;
+}
+
+.hero-card {
+    background: linear-gradient(135deg, var(--md-primary-container) 0%, #DFF5E4 55%, var(--md-surface-low) 100%);
+    border-radius: var(--radius-xl);
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 32px;
+    align-items: center;
+}
+
+.hero-eyebrow {
+    display: inline-block;
+    background: #FFFFFF;
+    color: var(--color-primary);
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.hero-copy h1 {
+    font-size: clamp(2rem, 3.6vw, 2.8rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--md-on-primary-container);
+    margin-bottom: 14px;
+}
+
+.hero-copy p {
+    color: #1F3B27;
+    font-size: 1.02rem;
+    max-width: 540px;
+    margin-bottom: 26px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-stats {
+    display: grid;
+    gap: 14px;
+}
+
+.hero-stat-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    padding: 18px 20px;
+    border-radius: var(--radius-lg);
+}
+
+.hero-stat-card strong {
+    display: block;
+    font-size: 1.45rem;
+    color: var(--color-primary);
+}
+
+.hero-stat-card span {
+    font-size: 0.86rem;
+    color: var(--color-muted);
+}
+
+.landing-section {
+    padding: 48px 0;
+}
+
+.landing-section-head {
+    margin-bottom: 26px;
+}
+
+.landing-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.landing-section-head h2 {
+    font-size: 1.7rem;
+    letter-spacing: -0.02em;
+}
+
+.landing-section-head p {
+    color: var(--color-muted);
+    margin-top: 4px;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.step-card {
+    background: var(--md-surface-low);
+    padding: 24px;
+    border-radius: var(--radius-lg);
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.step-card p {
+    color: var(--color-muted);
+    font-size: 0.92rem;
+    margin-top: 6px;
+}
+
+.public-land-card {
+    gap: 14px;
+}
+
+.public-land-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.public-land-meta {
+    display: grid;
+    gap: 4px;
+    font-size: 0.88rem;
+    color: var(--color-muted);
+}
+
+.landing-footer {
+    border-top: 1px solid var(--color-border);
+    padding: 26px 0 38px;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+}
+
+.landing-footer-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.landing-footer-link {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* =========================================================
+   APP LAYOUT & SIDEBAR (MD3 Navigation Rail)
+   ========================================================= */
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    background-color: var(--md-surface-low);
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--color-border);
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 26px;
+    padding: 0 6px;
+}
+
+.brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 14px;
+    background: var(--md-primary-container);
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+}
+
+.brand h2 {
+    color: var(--color-primary);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    text-decoration: none;
+    color: var(--color-muted);
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    font-size: 0.93rem;
+    transition: background 0.16s ease, color 0.16s ease;
+}
+
+.nav-item:hover {
+    background-color: var(--md-surface-high);
+    color: var(--color-text);
+}
+
+.nav-item.active {
+    background-color: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+    font-weight: 600;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--md-surface-container);
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    gap: 8px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px 32px;
+    overflow-y: auto;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.topbar-right {
+    display: flex;
+    gap: 12px;
+    font-size: 0.88rem;
+    color: var(--color-muted);
+}
+
+/* =========================================================
+   AUTHENTICATION PAGE (login.html & register.html)
+   ========================================================= */
+.auth-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+    background: radial-gradient(circle at top left, var(--md-primary-container) 0%, var(--bg-primary) 50%);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 430px;
+    padding: 34px;
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--elev-2);
+}
+
+.auth-brand {
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.auth-container h3 {
+    color: var(--color-primary-dark);
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.auth-container .subtitle {
+    text-align: center;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    margin-bottom: 24px;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.88rem;
+    color: var(--color-muted);
+}
+
+.auth-footer a {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* =========================================================
+   DASHBOARD & CRUD COMPONENTS
+   ========================================================= */
+.welcome-banner {
+    background: linear-gradient(135deg, var(--md-primary-container), #E5F6E9);
+    padding: 24px 28px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.welcome-banner h2 {
+    color: var(--md-on-primary-container);
+    font-size: 1.35rem;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.metric-card {
+    background: var(--bg-card);
+    padding: 20px 22px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--elev-1);
+}
+
+.metric-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 16px;
+    background: var(--md-secondary-container);
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.metric-info h3 {
+    font-size: 1.4rem;
+    color: var(--color-primary-dark);
+}
+
+.content-section {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--elev-1);
+    margin-bottom: 22px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-filter {
+    padding: 7px 16px;
+    border: 1px solid var(--color-border);
+    background: var(--md-surface-low);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+}
+
+.btn-filter.active {
+    background: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+    border-color: transparent;
+    font-weight: 600;
+}
+
+.cards-grid,
+.land-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.land-card {
+    padding: 22px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--md-surface-low);
+    box-shadow: none;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.land-card:hover {
+    transform: translateY(-2px);
+    background: var(--bg-card);
+    box-shadow: var(--elev-2);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-aktif {
+    background: var(--badge-success-bg);
+    color: var(--badge-success-text);
+}
+
+.badge-perhatian {
+    background: var(--badge-warning-bg);
+    color: var(--badge-warning-text);
+}
+
+.badge-tertiary {
+    background: var(--md-tertiary-container);
+    color: var(--md-on-tertiary-container);
+}
+
+/* =========================================================
+   FORM & VALIDATION (MD3 Outlined Fields)
+   ========================================================= */
+.form-group {
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--md-outline);
+    border-radius: var(--radius-sm);
+    font-size: 0.94rem;
+    background: #FFFFFF;
+    color: var(--color-text);
+    outline: none;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 100, 59, 0.16);
+}
+
+input.input-invalid,
+select.input-invalid {
+    border-color: var(--color-danger) !important;
+    background-color: #FFF4F3 !important;
+}
+
+.error-text {
+    display: block;
+    color: var(--color-danger);
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* =========================================================
+   BUTTONS (MD3 Pill)
+   ========================================================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    border: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-lg {
+    padding: 13px 26px;
+    font-size: 0.96rem;
+}
+
+.btn-block {
+    width: 100%;
+    text-align: center;
+}
+
+.btn-success {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+}
+
+.btn-success:hover {
+    background-color: #1D522F;
+    box-shadow: var(--elev-1);
+}
+
+.btn-tonal {
+    background-color: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+}
+
+.btn-tonal:hover {
+    background-color: #C4DEC5;
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    color: #FFFFFF;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--md-outline);
+    color: var(--color-primary);
+}
+
+.btn-outline:hover {
+    background: rgba(37, 100, 59, 0.08);
+}
+
+.btn-delete {
+    background: var(--badge-warning-bg);
+    color: var(--badge-warning-text);
+    border: none;
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.feedback-msg {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.feedback-msg.success {
+    background-color: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+}
+
+.feedback-msg.error {
+    background-color: var(--badge-warning-bg);
+    color: var(--badge-warning-text);
+}
+
+/* =========================================================
+   PROFILE PAGE
+   ========================================================= */
+.profile-card-header { margin-bottom: 20px; }
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.profile-avatar {
+    font-size: 2.6rem;
+    background-color: var(--md-primary-container);
+    border-radius: 50%;
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-meta { flex: 1; }
+.profile-meta h2 { color: var(--color-primary-dark); font-size: 1.35rem; }
+.profile-meta p { color: var(--color-muted); font-size: 0.9rem; margin-top: 2px; }
+.btn-edit-profile { padding: 7px 16px; font-size: 0.85rem; }
+
+.settings-section { margin-bottom: 24px; }
+.settings-section h3 {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--md-surface-high);
+}
+
+.setting-item.no-border { border-bottom: none; }
+.setting-item h4 { font-size: 0.95rem; }
+.setting-item p { font-size: 0.82rem; color: var(--color-muted); }
+.setting-chevron { color: var(--color-muted); font-weight: bold; cursor: pointer; }
+.setting-checkbox { width: 18px; height: 18px; cursor: pointer; accent-color: var(--color-primary); }
+.badge-lang { background: var(--md-surface-high); color: var(--color-text); }
+.btn-logout { display: block; text-align: center; padding: 12px; font-size: 0.95rem; }
+
+/* =========================================================
+   LOADING / EMPTY / ERROR STATES
+   ========================================================= */
+.state-box {
+    text-align: center;
+    padding: 32px 20px;
+    border-radius: var(--radius-lg);
+    margin: 10px 0;
+    width: 100%;
+}
+.state-icon { font-size: 2rem; margin-bottom: 8px; }
+.state-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+.state-desc { font-size: 0.88rem; color: var(--color-muted); margin-bottom: 14px; }
+
+.loading-state { background: var(--md-surface-low); border: 1px dashed var(--color-border); color: var(--color-primary); }
+.empty-state { background: var(--md-surface-low); border: 2px dashed var(--color-border); }
+.error-state { background: #FFF4F3; border: 1px solid #FFB4AB; color: var(--color-danger); }
+.btn-retry { background: var(--color-danger); color: #FFF; border: none; padding: 8px 18px; border-radius: var(--radius-pill); cursor: pointer; font-weight: 600; }
+.btn-secondary-state { background: var(--md-secondary-container); color: var(--md-on-secondary-container); border: none; padding: 8px 16px; border-radius: var(--radius-pill); cursor: pointer; font-weight: 600; }
+
+.spinner {
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 10px auto;
+    border: 4px solid var(--md-surface-high);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: mytani-spin 0.8s linear infinite;
+}
+
+@keyframes mytani-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* =========================================================
+   RESPONSIVE (MOBILE)
+   ========================================================= */
+@media (max-width: 860px) {
+    .hero-card { grid-template-columns: 1fr; padding: 32px; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .landing-nav { display: none; }
+}
+
+@media (max-width: 768px) {
+    .app-layout { flex-direction: column; }
+    .sidebar {
+        width: 100%;
+        padding: 16px;
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+    }
+    .sidebar-nav { flex-direction: row; overflow-x: auto; padding-bottom: 6px; }
+    .sidebar-nav::-webkit-scrollbar { display: none; }
+    .nav-item { white-space: nowrap; flex-shrink: 0; }
+    .main-content { padding: 18px; }
+    .cards-grid, .land-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   MD3 Segmented Button (Pilih Role Client / Admin)
+   ========================================================= */
+.role-segmented {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background: var(--md-surface-container);
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 10px;
+}
+
+.role-seg-btn {
+    padding: 9px 14px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.role-seg-btn:hover {
+    color: var(--color-text);
+}
+
+.role-seg-btn.active {
+    background: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+    box-shadow: var(--elev-1);
+}
+
+.role-hint {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--color-muted);
+    margin-bottom: 20px;
+}
+
+/* =========================================================
+   INVESTOR PORTAL (Topbar Layout — Beda dari Dashboard Admin)
+   ========================================================= */
+.investor-shell {
+    background: var(--bg-primary);
+    min-height: 100vh;
+}
+
+.investor-nav .landing-nav-link.active {
+    /* background: var(--md-secondary-container); */
+    /* color: var(--md-on-secondary-container); */
+    font-weight: 600;
+}
+
+.investor-user-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.investor-date-chip {
+    font-size: 0.82rem;
+    color: var(--color-muted);
+}
+
+.investor-user-chip {
+    background: var(--md-surface-container);
+    color: var(--color-text);
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.investor-main {
+    padding-top: 28px;
+    padding-bottom: 56px;
+}
+
+.investor-hero {
+    background: linear-gradient(135deg, var(--md-primary-container) 0%, #E6F6EA 60%, #FFFFFF 100%);
+    border-radius: var(--radius-xl);
+    padding: 36px 40px;
+    margin-bottom: 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.investor-hero-text h1 {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    letter-spacing: -0.025em;
+    color: var(--md-on-primary-container);
+    margin-bottom: 8px;
+}
+
+.investor-hero-text p {
+    color: #1F3B27;
+    max-width: 600px;
+    font-size: 0.98rem;
+}
+
+.investor-summary-strip {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(8px);
+    padding: 18px 26px;
+    border-radius: var(--radius-lg);
+    flex-wrap: wrap;
+}
+
+.inv-summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 140px;
+}
+
+.inv-summary-label {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+.inv-summary-item strong {
+    font-size: 1.25rem;
+    color: var(--color-primary);
+}
+
+.inv-summary-divider {
+    width: 1px;
+    height: 36px;
+    background: var(--color-border);
+}
+
+.investor-section {
+    margin-bottom: 34px;
+}
+
+.investor-card-surface {
+    background: var(--bg-card);
+    padding: 26px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--elev-1);
+}
+
+/* Table, Modal & Button Helper */
+.btn-logout-sm {
+    padding: 6px 14px;
+    font-size: 0.82rem;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--md-surface-high);
+}
+
+.m3-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.m3-table th,
+.m3-table td {
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--md-surface-high);
+}
+
+.m3-table th {
+    background: var(--md-surface-low);
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+}
+
+.m3-table tr:last-child td {
+    border-bottom: none;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.36);
+    display: none;
+    place-items: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.modal-backdrop.open {
+    display: grid;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 460px;
+    background: var(--md-surface-high);
+    border-radius: var(--radius-xl);
+    padding: 26px;
+    box-shadow: var(--elev-2);
+}
+
+.modal-subtitle {
+    font-size: 0.88rem;
+    color: var(--color-muted);
+    margin: 4px 0 18px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+@media (max-width: 768px) {
+    .investor-hero {
+        padding: 26px 22px;
+    }
+    .investor-date-chip {
+        display: none;
+    }
+    .inv-summary-divider {
+        display: none;
+    }
+    .investor-summary-strip {
+        gap: 16px;
+    }
+}
+
+/* =========================================================
+   PROFILE PAGE STANDALONE (Tanpa Sidebar + Back Arrow)
+   ========================================================= */
+.profile-shell {
+    background: var(--bg-primary);
+    min-height: 100vh;
+    padding: 28px 20px 48px;
+}
+
+.profile-container {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.profile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.profile-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-topbar-left h1 {
+    font-size: 1.45rem;
+    letter-spacing: -0.02em;
+}
+
+.btn-back-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--md-surface-container);
+    color: var(--color-text);
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: background 0.16s ease, transform 0.1s ease;
+}
+
+.btn-back-icon:hover {
+    background: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+}
+
+.btn-back-icon:active {
+    transform: scale(0.95);
+}
+
+.investor-toolbar {
+    display: flex;
+    gap: 10px;
+    margin: 16px 0 20px;
+    flex-wrap: wrap;
+}
+
+.investor-lands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+}
+
+.investor-land-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+/* =========================================================
+   INVESTOR CONTROLS, TABLE & PAGINATION
+   ========================================================= */
+.investor-table-wrap {
+    margin-top: 20px;
+}
+
+.table-empty-cell {
+    text-align: center;
+    padding: 24px;
+    color: var(--color-muted);
+}
+
+.investor-control-input,
+.investor-control-select {
+    padding: 8px 14px;
+    border: 1px solid var(--md-outline);
+    border-radius: var(--radius-pill);
+    background: var(--bg-card);
+    color: var(--color-text);
+    font-size: 0.88rem;
+    outline: none;
+}
+
+.investor-control-input {
+    min-width: 220px;
+}
+
+.investor-control-input:focus,
+.investor-control-select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 100, 59, 0.14);
+}
+
+.investor-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    font-size: 0.86rem;
+    color: var(--color-muted);
+}
+
+.investor-pagination-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-filter:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#invest-form-feedback:empty {
+    display: none;
+}
+
+/* Dropdown dengan tombol tambah */
+.select-with-action {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.select-with-action select {
+    flex: 1;
+    min-width: 0;
+}
+
+.btn-add-option {
+    white-space: nowrap;
+    padding: 0 14px;
+    flex-shrink: 0;
+}
+
+/* Modal Tambah Jenis Tanah (Material You) */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.modal-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 24px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.btn-icon-close {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    color: inherit;
+    padding: 4px 8px;
+    border-radius: 8px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* =========================================================
+   OPTIMASI PERFORMA (CLS) & CLEAN TOOLBAR
+   ========================================================= */
+.is-hidden {
+    display: none;
+}
+
+.section-spaced {
+    margin-bottom: 25px;
+}
+
+.sidebar-user-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.sidebar-settings-link {
+    font-size: 1.2rem;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+#sidebar-user-name {
+    min-height: 1.25em;
+}
+
+#realtime-date-badge {
+    display: inline-block;
+    min-width: 165px;
+    text-align: right;
+}
+
+/* Ruang tetap agar tidak terjadi Layout Shift saat data API masuk */
+.cards-grid,
+.land-grid {
+    min-height: 320px;
+}
+
+.skeleton-card {
+    height: 150px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(
+        90deg,
+        var(--md-surface-low) 25%,
+        var(--md-surface-high) 50%,
+        var(--md-surface-low) 75%
+    );
+    background-size: 200% 100%;
+    animation: mytani-shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes mytani-shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+.section-toolbar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.toolbar-search {
+    padding: 6px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    outline: none;
+}
+
+.toolbar-select {
+    padding: 6px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    background: var(--bg-card);
+}
+
+.btn-filter-reset {
+    background: #475569;
+    color: #ffffff;
+    border-color: #475569;
+}
+
+.pagination-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    font-size: 0.85rem;
+    min-height: 36px;
+}
+
+.pagination-actions {
+    display: flex;
+    gap: 8px;
+}
+
+===== FILE: ./assets/js/main.js =====
+import { fetchLands, fetchAllLandsReference, addLand, updateLand, getLands } from './modules/land_service.js';
+import { fetchPlants, addPlant, updatePlant, addPlantAtomic } from './modules/plant_service.js';
+import { renderLandCards, renderMetrics, renderLandsCRUD, renderPlantsCRUD, renderPlantCardsDashboard } from './modules/ui_renderer.js';
+import { renderLoadingState, renderErrorState } from './modules/state_ui.js';
+import { validateRegisterForm, validateLoginForm } from './modules/validator.js';
+import {
+    saveLandSearchPreference,
+    loadLandSearchPreference,
+    saveLandPerPagePreference,
+    loadLandPerPagePreference,
+    savePlantSearchPreference,
+    loadPlantSearchPreference,
+    savePlantPerPagePreference,
+    loadPlantPerPagePreference,
+    validateLandFormClient,
+    validatePlantFormClient,
+    validateAtomicFormClient,
+    debounce
+} from './modules/storage_validator.js';
+import { getRealtimeDate } from './modules/dateTime_service.js';
+import { initLandingPage } from './modules/landing_service.js';
+import { initInvestorPage, initAdminInvestmentsPage } from './modules/investment_service.js';
+import { apiRequest, getToken, getCurrentUser, isAdmin, saveSession, clearSession } from './modules/api_service.js';
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const isLandingPage = Boolean(document.querySelector('#landing-page'));
+    const isAuthPage = Boolean(document.querySelector('#login-form') || document.querySelector('#register-form'));
+
+    if (isLandingPage) {
+        await initLandingPage();
+        return;
+    }
+
+    if (!isAuthPage && !getToken()) {
+        window.location.href = 'login.html';
+        return;
+    }
+
+    // PROTEKSI HALAMAN ADMIN-ONLY (RBAC GUARD)
+    const isAdminOnlyPage = Boolean(
+        document.querySelector('#land-crud-container') ||
+        document.querySelector('#plant-crud-container') ||
+        document.querySelector('#admin-investments-page')
+    );
+
+    if (!isAuthPage && isAdminOnlyPage && !isAdmin()) {
+        window.location.href = 'investor.html';
+        return;
+    }
+
+    const showBannerFeedback = (element, message, isSuccess = false) => {
+        if (!element) return;
+        element.textContent = message;
+        element.className = isSuccess ? 'feedback-msg success' : 'feedback-msg error';
+        element.style.display = 'block';
+    };
+
+    // SINKRONISASI AKUN & MENU SIDEBAR SESUAI ROLE
+    const updateUIUserDisplay = () => {
+        const currentUser = getCurrentUser();
+        if (!currentUser) return;
+
+        const roleLabel = currentUser.role === 'admin' ? 'Pemilik Lahan' : 'Investor';
+        const displayNameElem = document.querySelector('#user-display-name');
+        const sidebarNameElem = document.querySelector('#sidebar-user-name');
+
+        if (displayNameElem) displayNameElem.textContent = `${currentUser.username} (${roleLabel})`;
+        if (sidebarNameElem) sidebarNameElem.textContent = `${currentUser.username} [${currentUser.role.toUpperCase()}]`;
+
+        const profileNameElem = document.querySelector('#profile-name');
+        const profileEmailElem = document.querySelector('#profile-email');
+        const profileInfoSubElem = document.querySelector('#profile-info-sub');
+
+        if (profileNameElem) profileNameElem.textContent = currentUser.username;
+        if (profileEmailElem) profileEmailElem.textContent = currentUser.email;
+        if (profileInfoSubElem) {
+            const phoneText = currentUser.phone ? ` • WA: ${currentUser.phone}` : '';
+            profileInfoSubElem.textContent = `Email: ${currentUser.email}${phoneText} • Role: ${roleLabel}`;
+        }
+
+        if (!isAdmin()) {
+            document.querySelectorAll('a[href="lands.html"], a[href="plants.html"], a[href="investments.html"]').forEach(link => {
+                const parentLi = link.closest('li');
+                if (parentLi) {
+                    parentLi.style.display = 'none';
+                } else {
+                    link.style.display = 'none';
+                }
+            });
+        }
+    };
+
+    updateUIUserDisplay();
+
+    // Logout: ikuti href (mis. index.html di profile.html) atau fallback ke login.html
+    document.querySelectorAll('#btn-logout, .btn-logout, a[data-logout="true"]').forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.preventDefault();
+            clearSession();
+            const target = el.getAttribute('href') || 'login.html';
+            window.location.href = target;
+        });
+    });
+
+    // ==========================================
+    // FITUR EDIT PROFIL (profile.html) - ADMIN & USER
+    // ==========================================
+    const btnBackProfile = document.querySelector('#btn-back-profile');
+    if (btnBackProfile) {
+        btnBackProfile.setAttribute('href', isAdmin() ? 'dashboard.html' : 'investor.html');
+    }
+
+    const btnToggleEdit = document.querySelector('#btn-toggle-edit');
+    const btnCancelEdit = document.querySelector('#btn-cancel-profile-edit');
+    const profileDisplayMode = document.querySelector('#profile-display-mode');
+    const profileEditForm = document.querySelector('#profile-edit-form');
+
+    if (btnToggleEdit && profileEditForm) {
+        btnToggleEdit.addEventListener('click', () => {
+            const currentUser = getCurrentUser() || {};
+            document.querySelector('#edit-username').value = currentUser.username || '';
+            document.querySelector('#edit-user-email').value = currentUser.email || '';
+            const phoneInput = document.querySelector('#edit-user-phone');
+            if (phoneInput) phoneInput.value = currentUser.phone || '';
+            profileDisplayMode.style.display = 'none';
+            profileEditForm.style.display = 'block';
+        });
+    }
+
+    if (btnCancelEdit && profileEditForm) {
+        btnCancelEdit.addEventListener('click', () => {
+            profileEditForm.style.display = 'none';
+            profileDisplayMode.style.display = 'flex';
+        });
+    }
+
+    if (profileEditForm) {
+        profileEditForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const feedback = document.querySelector('#profile-form-feedback');
+            const submitBtn = profileEditForm.querySelector('button[type="submit"]');
+            const newUsername = document.querySelector('#edit-username').value.trim();
+            const newEmail = document.querySelector('#edit-user-email').value.trim();
+            const phoneInput = document.querySelector('#edit-user-phone');
+            const newPhone = phoneInput ? phoneInput.value.trim() : '';
+            const currentUser = getCurrentUser();
+
+            if (!newUsername || !newEmail) {
+                showBannerFeedback(feedback, "Nama lengkap dan email tidak boleh kosong!", false);
+                return;
+            }
+
+            if (submitBtn) submitBtn.disabled = true;
+            try {
+                const res = await apiRequest(`/users/${currentUser.id}`, {
+                    method: 'PUT',
+                    body: JSON.stringify({
+                        username: newUsername,
+                        email: newEmail,
+                        phone: newPhone
+                    })
+                });
+                const updatedUser = {
+                    ...currentUser,
+                    ...(res.data || {}),
+                    username: res.data?.username ?? newUsername,
+                    email: res.data?.email ?? newEmail,
+                    phone: res.data?.phone ?? newPhone
+                };
+                saveSession(null, updatedUser);
+                updateUIUserDisplay();
+                showBannerFeedback(feedback, "Profil berhasil diperbarui!", true);
+
+                setTimeout(() => {
+                    if (feedback) {
+                        feedback.textContent = '';
+                        feedback.style.display = 'none';
+                    }
+                    profileEditForm.style.display = 'none';
+                    profileDisplayMode.style.display = 'flex';
+                }, 1200);
+            } catch (err) {
+                showBannerFeedback(feedback, err.message, false);
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        });
+    }
+
+    // TANGGAL REAL-TIME
+    const dateBadge = document.querySelector('#realtime-date-badge');
+    if (dateBadge) {
+        dateBadge.textContent = getRealtimeDate();
+    }
+
+    // ==========================================
+    // HALAMAN INVESTOR (investor.html)
+    // ==========================================
+    if (document.querySelector('#investor-page')) {
+        await initInvestorPage();
+        return;
+    }
+
+    // ==========================================
+    // HALAMAN ADMIN INVESTASI (investments.html)
+    // ==========================================
+    if (document.querySelector('#admin-investments-page')) {
+        await initAdminInvestmentsPage();
+        return;
+    }
+
+    // ==========================================
+    // HALAMAN REGISTRASI (POST /api/v1/auth/register)
+    // ==========================================
+    const registerForm = document.querySelector('#register-form');
+    if (registerForm) {
+        const roleInput = document.querySelector('#reg-role');
+        const roleHint = document.querySelector('#role-hint');
+        const roleButtons = document.querySelectorAll('.role-seg-btn');
+
+        roleButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                roleButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const selectedRole = btn.dataset.role;
+                if (roleInput) roleInput.value = selectedRole;
+                if (roleHint) {
+                    roleHint.innerHTML = selectedRole === 'admin'
+                        ? 'Daftar sebagai <strong>Admin / Pemilik Lahan</strong> untuk mengelola lahan & investasi.'
+                        : 'Daftar sebagai <strong>Client / Investor</strong> untuk mendanai lahan.';
+                }
+            });
+        });
+
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const feedback = document.querySelector('#form-feedback');
+            const submitBtn = registerForm.querySelector('button[type="submit"]');
+
+            if (!validateRegisterForm()) {
+                showBannerFeedback(feedback, "Mohon perbaiki kolom masukan yang belum valid!", false);
+                return;
+            }
+
+            const roleElem = document.querySelector('#reg-role');
+            const phoneElem = document.querySelector('#reg-phone');
+            const phoneVal = phoneElem ? phoneElem.value.trim() : '';
+
+            if (!phoneVal) {
+                showBannerFeedback(feedback, "Nomor WhatsApp / Telepon wajib diisi!", false);
+                return;
+            }
+
+            const payload = {
+                username: document.querySelector('#reg-username').value.trim(),
+                email: document.querySelector('#reg-email').value.trim(),
+                phone: phoneVal,
+                password: document.querySelector('#reg-password').value,
+                role: roleElem ? roleElem.value : 'user'
+            };
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Mendaftarkan Akun...';
+            }
+
+            try {
+                await apiRequest('/auth/register', {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+                showBannerFeedback(feedback, "Registrasi berhasil! Mengalihkan ke Halaman Login...", true);
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 1200);
+            } catch (err) {
+                showBannerFeedback(feedback, err.message, false);
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Daftar Sekarang';
+                }
+            }
+        });
+    }
+
+    // ==========================================
+    // HALAMAN LOGIN (POST /api/v1/auth/login)
+    // ==========================================
+    const loginForm = document.querySelector('#login-form');
+    if (loginForm) {
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const feedback = document.querySelector('#form-feedback');
+            const submitBtn = loginForm.querySelector('button[type="submit"]');
+            const usernameElem = document.querySelector('#login-username');
+            const passwordElem = document.querySelector('#login-password');
+
+            if (!validateLoginForm()) {
+                showBannerFeedback(feedback, "Mohon isi username dan kata sandi Anda!", false);
+                return;
+            }
+
+            const username = usernameElem.value.trim();
+            const password = passwordElem.value;
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Memverifikasi...';
+            }
+
+            try {
+                const res = await apiRequest('/auth/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ username, password })
+                });
+
+                saveSession(res.access_token, res.user);
+                const targetPage = res.user.role === 'admin' ? 'dashboard.html' : 'investor.html';
+                showBannerFeedback(
+                    feedback,
+                    `Login berhasil sebagai ${res.user.role.toUpperCase()}! Mengalihkan...`,
+                    true
+                );
+                setTimeout(() => {
+                    window.location.href = targetPage;
+                }, 900);
+            } catch (err) {
+                showBannerFeedback(feedback, err.message || "Username atau password salah!", false);
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Masuk Ke Sistem';
+                }
+            }
+        });
+    }
+
+    // ==========================================
+    // 1. DASHBOARD ADMIN: PERSISTENSI LOCALSTORAGE, DEBOUNCE 400ms & PAGINASI
+    // ==========================================
+    const landCardContainer = document.querySelector('#land-card-container');
+    const plantDashContainer = document.querySelector('#plant-dashboard-container');
+
+    if (landCardContainer) {
+        let activeLandFilter = 'Semua';
+        let activePlantFilter = 'Semua';
+
+        let landCurrentPage = 1;
+        let landPerPage = loadLandPerPagePreference(5);
+        let landSearchKeyword = loadLandSearchPreference();
+
+        let plantCurrentPage = 1;
+        let plantPerPage = loadPlantPerPagePreference(5);
+        let plantSearchKeyword = loadPlantSearchPreference();
+
+        const searchLandInput = document.querySelector('#search-land-input');
+        const landPerPageSelect = document.querySelector('#land-per-page-select');
+        const landPageInfo = document.querySelector('#land-pagination-info');
+        const btnLandPrev = document.querySelector('#btn-land-prev');
+        const btnLandNext = document.querySelector('#btn-land-next');
+        const btnResetLand = document.querySelector('#btn-reset-land-filter');
+
+        const searchPlantInput = document.querySelector('#search-plant-input');
+        const plantPerPageSelect = document.querySelector('#plant-per-page-select');
+        const plantPageInfo = document.querySelector('#plant-pagination-info');
+        const btnPlantPrev = document.querySelector('#btn-plant-prev');
+        const btnPlantNext = document.querySelector('#btn-plant-next');
+        const btnResetPlant = document.querySelector('#btn-reset-plant-filter');
+
+        if (searchLandInput) searchLandInput.value = landSearchKeyword;
+        if (landPerPageSelect) landPerPageSelect.value = String(landPerPage);
+        if (searchPlantInput) searchPlantInput.value = plantSearchKeyword;
+        if (plantPerPageSelect) plantPerPageSelect.value = String(plantPerPage);
+
+        const resetLandSearch = async () => {
+            if (searchLandInput) searchLandInput.value = '';
+            landSearchKeyword = '';
+            saveLandSearchPreference('');
+            activeLandFilter = 'Semua';
+            landCurrentPage = 1;
+            document.querySelectorAll('.btn-filter-land').forEach((b, idx) => b.classList.toggle('active', idx === 0));
+            await fetchAndRenderLands();
+        };
+
+        const resetPlantSearch = async () => {
+            if (searchPlantInput) searchPlantInput.value = '';
+            plantSearchKeyword = '';
+            savePlantSearchPreference('');
+            activePlantFilter = 'Semua';
+            plantCurrentPage = 1;
+            document.querySelectorAll('.btn-filter-plant').forEach((b, idx) => b.classList.toggle('active', idx === 0));
+            await fetchAndRenderPlants();
+        };
+
+        const fetchAndRenderLands = async () => {
+            renderLoadingState(landCardContainer, 'Memuat data lahan dari server...');
+            try {
+                const res = await fetchLands({
+                    page: landCurrentPage,
+                    perPage: landPerPage,
+                    search: landSearchKeyword,
+                    status: activeLandFilter
+                });
+                const meta = res.pagination;
+                if (meta && landPageInfo) {
+                    landPageInfo.textContent = `Halaman ${meta.current_page} dari ${meta.total_pages || 1} (Total: ${meta.total_items} item)`;
+                    if (btnLandPrev) btnLandPrev.disabled = meta.current_page <= 1;
+                    if (btnLandNext) btnLandNext.disabled = meta.current_page >= meta.total_pages;
+                }
+                renderLandCards(res.data, landSearchKeyword, resetLandSearch);
+                renderMetrics();
+            } catch (err) {
+                renderErrorState(landCardContainer, err.message, fetchAndRenderLands);
+            }
+        };
+
+        const fetchAndRenderPlants = async () => {
+            if (!plantDashContainer) return;
+            renderLoadingState(plantDashContainer, 'Memuat data tanaman dari server...');
+            try {
+                const res = await fetchPlants({
+                    page: plantCurrentPage,
+                    perPage: plantPerPage,
+                    search: plantSearchKeyword,
+                    status: activePlantFilter
+                });
+                const meta = res.pagination;
+                if (meta && plantPageInfo) {
+                    plantPageInfo.textContent = `Halaman ${meta.current_page} dari ${meta.total_pages || 1} (Total: ${meta.total_items} item)`;
+                    if (btnPlantPrev) btnPlantPrev.disabled = meta.current_page <= 1;
+                    if (btnPlantNext) btnPlantNext.disabled = meta.current_page >= meta.total_pages;
+                }
+                renderPlantCardsDashboard(res.data, plantSearchKeyword, resetPlantSearch);
+                renderMetrics();
+            } catch (err) {
+                renderErrorState(plantDashContainer, err.message, fetchAndRenderPlants);
+            }
+        };
+
+        await fetchAllLandsReference().catch(() => {});
+        await Promise.all([fetchAndRenderLands(), fetchAndRenderPlants()]);
+
+        const handleDebouncedLandSearch = debounce((keyword) => {
+            landSearchKeyword = keyword;
+            saveLandSearchPreference(landSearchKeyword);
+            landCurrentPage = 1;
+            fetchAndRenderLands();
+        }, 400);
+
+        if (searchLandInput) {
+            searchLandInput.addEventListener('input', (e) => handleDebouncedLandSearch(e.target.value));
+        }
+
+        if (landPerPageSelect) {
+            landPerPageSelect.addEventListener('change', (e) => {
+                landPerPage = Number(e.target.value);
+                saveLandPerPagePreference(landPerPage);
+                landCurrentPage = 1;
+                fetchAndRenderLands();
+            });
+        }
+
+        if (btnResetLand) btnResetLand.addEventListener('click', resetLandSearch);
+        if (btnLandPrev) btnLandPrev.addEventListener('click', () => { if (landCurrentPage > 1) { landCurrentPage--; fetchAndRenderLands(); } });
+        if (btnLandNext) btnLandNext.addEventListener('click', () => { landCurrentPage++; fetchAndRenderLands(); });
+
+        document.querySelectorAll('.btn-filter-land').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.btn-filter-land').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                activeLandFilter = e.target.getAttribute('data-filter') || e.target.textContent.trim();
+                landCurrentPage = 1;
+                fetchAndRenderLands();
+            });
+        });
+
+        const handleDebouncedPlantSearch = debounce((keyword) => {
+            plantSearchKeyword = keyword;
+            savePlantSearchPreference(plantSearchKeyword);
+            plantCurrentPage = 1;
+            fetchAndRenderPlants();
+        }, 400);
+
+        if (searchPlantInput) {
+            searchPlantInput.addEventListener('input', (e) => handleDebouncedPlantSearch(e.target.value));
+        }
+
+        if (plantPerPageSelect) {
+            plantPerPageSelect.addEventListener('change', (e) => {
+                plantPerPage = Number(e.target.value);
+                savePlantPerPagePreference(plantPerPage);
+                plantCurrentPage = 1;
+                fetchAndRenderPlants();
+            });
+        }
+
+        if (btnResetPlant) btnResetPlant.addEventListener('click', resetPlantSearch);
+        if (btnPlantPrev) btnPlantPrev.addEventListener('click', () => { if (plantCurrentPage > 1) { plantCurrentPage--; fetchAndRenderPlants(); } });
+        if (btnPlantNext) btnPlantNext.addEventListener('click', () => { plantCurrentPage++; fetchAndRenderPlants(); });
+
+        document.querySelectorAll('.btn-filter-plant').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.btn-filter-plant').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                activePlantFilter = e.target.getAttribute('data-filter') || e.target.textContent.trim();
+                plantCurrentPage = 1;
+                fetchAndRenderPlants();
+            });
+        });
+    }
+
+    // ==========================================
+    // 2. KELOLA LAHAN (lands.html)
+    // ==========================================
+    const landCrudContainer = document.querySelector('#land-crud-container');
+    if (landCrudContainer) {
+        const loadLandsPageAsync = async () => {
+            renderLoadingState(landCrudContainer, 'Memuat daftar lahan...');
+            try {
+                await fetchLands();
+                renderLandsCRUD();
+            } catch (err) {
+                renderErrorState(landCrudContainer, err.message, loadLandsPageAsync);
+            }
+        };
+
+        await loadLandsPageAsync();
+
+        const soilTypeSelect = document.querySelector('#soil-type');
+        const soilModal = document.querySelector('#soil-type-modal');
+        const btnOpenSoilModal = document.querySelector('#btn-open-soil-modal');
+        const btnCloseSoilModal = document.querySelector('#btn-close-soil-modal');
+        const btnCancelSoilModal = document.querySelector('#btn-cancel-soil-modal');
+        const soilTypeForm = document.querySelector('#soil-type-form');
+        const newSoilNameInput = document.querySelector('#new-soil-type-name');
+        const soilTypeFeedback = document.querySelector('#soil-type-feedback');
+        const soilTypeError = document.querySelector('#soil-type-error');
+        const btnSaveSoilType = document.querySelector('#btn-save-soil-type');
+
+        const loadSoilTypes = async (selectedValue = '') => {
+            if (!soilTypeSelect) return;
+            try {
+                const res = await apiRequest('/soil-types');
+                const items = Array.isArray(res.data) ? res.data : [];
+
+                if (!items.length) {
+                    soilTypeSelect.innerHTML = '<option value="">-- Belum ada jenis tanah --</option>';
+                    return;
+                }
+
+                soilTypeSelect.innerHTML = items.map(item =>
+                    `<option value="${item.name}">${item.name}</option>`
+                ).join('');
+
+                if (selectedValue) {
+                    soilTypeSelect.value = selectedValue;
+                }
+            } catch (err) {
+                console.error('Gagal memuat jenis tanah:', err);
+                soilTypeSelect.innerHTML = '<option value="">Gagal memuat jenis tanah</option>';
+            }
+        };
+
+        const openSoilModal = () => {
+            if (!soilModal) return;
+            soilModal.classList.add('open');
+            soilModal.setAttribute('aria-hidden', 'false');
+            if (soilTypeError) soilTypeError.textContent = '';
+            if (soilTypeFeedback) {
+                soilTypeFeedback.textContent = '';
+                soilTypeFeedback.style.display = 'none';
+            }
+            if (newSoilNameInput) {
+                newSoilNameInput.value = '';
+                setTimeout(() => newSoilNameInput.focus(), 50);
+            }
+        };
+
+        const closeSoilModal = () => {
+            if (!soilModal) return;
+            soilModal.classList.remove('open');
+            soilModal.setAttribute('aria-hidden', 'true');
+            if (soilTypeForm) soilTypeForm.reset();
+        };
+
+        if (btnOpenSoilModal) btnOpenSoilModal.addEventListener('click', openSoilModal);
+        if (btnCloseSoilModal) btnCloseSoilModal.addEventListener('click', closeSoilModal);
+        if (btnCancelSoilModal) btnCancelSoilModal.addEventListener('click', closeSoilModal);
+        if (soilModal) {
+            soilModal.addEventListener('click', (e) => {
+                if (e.target === soilModal) closeSoilModal();
+            });
+        }
+
+        if (soilTypeForm) {
+            soilTypeForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = newSoilNameInput ? newSoilNameInput.value.trim() : '';
+
+                if (name.length < 2) {
+                    if (soilTypeError) soilTypeError.textContent = 'Nama jenis tanah minimal 2 karakter.';
+                    return;
+                }
+                if (soilTypeError) soilTypeError.textContent = '';
+
+                if (btnSaveSoilType) {
+                    btnSaveSoilType.disabled = true;
+                    btnSaveSoilType.textContent = 'Menyimpan...';
+                }
+
+                try {
+                    const res = await apiRequest('/soil-types', {
+                        method: 'POST',
+                        body: JSON.stringify({ name })
+                    });
+                    const savedName = res.data?.name || name;
+                    await loadSoilTypes(savedName);
+                    showBannerFeedback(soilTypeFeedback, `Jenis tanah "${savedName}" ditambahkan!`, true);
+                    setTimeout(closeSoilModal, 700);
+                } catch (err) {
+                    showBannerFeedback(soilTypeFeedback, err.message || 'Gagal menambah jenis tanah.', false);
+                } finally {
+                    if (btnSaveSoilType) {
+                        btnSaveSoilType.disabled = false;
+                        btnSaveSoilType.textContent = 'Simpan';
+                    }
+                }
+            });
+        }
+
+        await loadSoilTypes();
+
+        const landForm = document.querySelector('#land-form');
+        const cancelEditBtn = document.querySelector('#btn-cancel-edit');
+        const submitLandBtn = document.querySelector('#btn-submit-land');
+
+        const resetLandForm = () => {
+            if (!landForm) return;
+            landForm.reset();
+            document.querySelector('#edit-land-id').value = '';
+            document.querySelector('#form-title').textContent = 'Tambah Lahan Baru';
+            if (submitLandBtn) submitLandBtn.textContent = 'Simpan Data Lahan';
+            if (cancelEditBtn) cancelEditBtn.style.display = 'none';
+        };
+
+        if (cancelEditBtn) cancelEditBtn.addEventListener('click', resetLandForm);
+
+        if (landForm) {
+            landForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const feedback = document.querySelector('#form-feedback');
+
+                const landFields = {
+                    nameInput: document.querySelector('#land-name'),
+                    areaInput: document.querySelector('#area-size'),
+                    locationInput: document.querySelector('#location')
+                };
+
+                if (!validateLandFormClient(landFields)) return;
+
+                const landData = {
+                    landName: landFields.nameInput.value.trim(),
+                    soilType: document.querySelector('#soil-type').value,
+                    areaSize: parseFloat(landFields.areaInput.value),
+                    status: document.querySelector('#land-status').value,
+                    location: landFields.locationInput.value.trim()
+                };
+
+                const editId = document.querySelector('#edit-land-id').value;
+                if (submitLandBtn) {
+                    submitLandBtn.disabled = true;
+                    submitLandBtn.textContent = 'Menyimpan...';
+                }
+
+                try {
+                    if (editId) {
+                        await updateLand(editId, landData);
+                        showBannerFeedback(feedback, "Lahan berhasil diperbarui!", true);
+                    } else {
+                        await addLand(landData);
+                        showBannerFeedback(feedback, "Lahan berhasil disimpan!", true);
+                    }
+                    renderLandsCRUD();
+                    resetLandForm();
+                    setTimeout(() => {
+                        if (feedback) {
+                            feedback.textContent = '';
+                            feedback.style.display = 'none';
+                        }
+                    }, 2500);
+                } catch (err) {
+                    showBannerFeedback(feedback, err.message, false);
+                } finally {
+                    if (submitLandBtn) {
+                        submitLandBtn.disabled = false;
+                        submitLandBtn.textContent = document.querySelector('#edit-land-id').value
+                            ? 'Perbarui Lahan'
+                            : 'Simpan Data Lahan';
+                    }
+                }
+            });
+        }
+    }
+
+    // ==========================================
+    // 3. KELOLA TANAMAN (plants.html)
+    // ==========================================
+    const plantCrudContainer = document.querySelector('#plant-crud-container');
+    if (plantCrudContainer) {
+        const updateLandDropdown = () => {
+            const selectLandElem = document.querySelector('#plant-land-id');
+            if (selectLandElem) {
+                const lands = getLands();
+                selectLandElem.innerHTML = '<option value="">-- Pilih Lahan --</option>';
+                lands.forEach(land => {
+                    selectLandElem.innerHTML += `<option value="${land.id}">${land.landName} (${land.location})</option>`;
+                });
+            }
+        };
+
+        const loadPlantsPageAsync = async () => {
+            renderLoadingState(plantCrudContainer, 'Memuat daftar tanaman...');
+            try {
+                await Promise.all([fetchLands(), fetchPlants()]);
+                updateLandDropdown();
+                renderPlantsCRUD();
+            } catch (err) {
+                renderErrorState(plantCrudContainer, err.message, loadPlantsPageAsync);
+            }
+        };
+
+        await loadPlantsPageAsync();
+
+        const btnModeRegular = document.querySelector('#btn-mode-regular');
+        const btnModeAtomic = document.querySelector('#btn-mode-atomic');
+        const wrapperRegular = document.querySelector('#wrapper-regular-form');
+        const wrapperAtomic = document.querySelector('#wrapper-atomic-form');
+
+        if (btnModeRegular && btnModeAtomic) {
+            btnModeRegular.addEventListener('click', () => {
+                btnModeRegular.classList.add('active');
+                btnModeAtomic.classList.remove('active');
+                wrapperRegular.style.display = 'block';
+                wrapperAtomic.style.display = 'none';
+            });
+
+            btnModeAtomic.addEventListener('click', () => {
+                btnModeAtomic.classList.add('active');
+                btnModeRegular.classList.remove('active');
+                wrapperRegular.style.display = 'none';
+                wrapperAtomic.style.display = 'block';
+            });
+        }
+
+        const plantForm = document.querySelector('#plant-form');
+        const cancelPlantEditBtn = document.querySelector('#btn-cancel-plant-edit');
+        const submitPlantBtn = document.querySelector('#btn-submit-plant');
+
+        const resetPlantForm = () => {
+            if (!plantForm) return;
+            plantForm.reset();
+            document.querySelector('#edit-plant-id').value = '';
+            document.querySelector('#plant-form-title').textContent = 'Tambah Tanaman Baru';
+            if (submitPlantBtn) submitPlantBtn.textContent = 'Simpan Data Tanaman';
+            if (cancelPlantEditBtn) cancelPlantEditBtn.style.display = 'none';
+        };
+
+        if (cancelPlantEditBtn) cancelPlantEditBtn.addEventListener('click', resetPlantForm);
+
+        if (plantForm) {
+            plantForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const feedback = document.querySelector('#plant-form-feedback');
+
+                const plantFields = {
+                    landSelect: document.querySelector('#plant-land-id'),
+                    nameInput: document.querySelector('#plant-name'),
+                    qtyInput: document.querySelector('#plant-quantity')
+                };
+
+                if (!validatePlantFormClient(plantFields)) return;
+
+                const plantData = {
+                    landId: Number(plantFields.landSelect.value),
+                    plantName: plantFields.nameInput.value.trim(),
+                    plantType: document.querySelector('#plant-type').value,
+                    quantity: parseInt(plantFields.qtyInput.value) || 1,
+                    status: document.querySelector('#plant-status').value
+                };
+
+                const editId = document.querySelector('#edit-plant-id').value;
+                if (submitPlantBtn) {
+                    submitPlantBtn.disabled = true;
+                    submitPlantBtn.textContent = 'Menyimpan...';
+                }
+
+                try {
+                    if (editId) {
+                        await updatePlant(editId, plantData);
+                        showBannerFeedback(feedback, "Tanaman berhasil diperbarui!", true);
+                    } else {
+                        await addPlant(plantData);
+                        showBannerFeedback(feedback, "Tanaman berhasil disimpan!", true);
+                    }
+                    renderPlantsCRUD();
+                    resetPlantForm();
+                    setTimeout(() => {
+                        if (feedback) {
+                            feedback.textContent = '';
+                            feedback.style.display = 'none';
+                        }
+                    }, 2500);
+                } catch (err) {
+                    showBannerFeedback(feedback, err.message, false);
+                } finally {
+                    if (submitPlantBtn) {
+                        submitPlantBtn.disabled = false;
+                        submitPlantBtn.textContent = document.querySelector('#edit-plant-id').value
+                            ? 'Perbarui Tanaman'
+                            : 'Simpan Data Tanaman';
+                    }
+                }
+            });
+        }
+
+        const atomicForm = document.querySelector('#atomic-plant-form');
+        if (atomicForm) {
+            const submitAtomicBtn = atomicForm.querySelector('button[type="submit"]');
+            atomicForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const feedback = document.querySelector('#atomic-form-feedback');
+
+                const atomicFields = {
+                    landNameInput: document.querySelector('#atomic-land-name'),
+                    areaInput: document.querySelector('#atomic-area-size'),
+                    locationInput: document.querySelector('#atomic-location'),
+                    plantNameInput: document.querySelector('#atomic-plant-name'),
+                    qtyInput: document.querySelector('#atomic-plant-quantity')
+                };
+
+                if (!validateAtomicFormClient(atomicFields)) return;
+
+                const atomicData = {
+                    landName: atomicFields.landNameInput.value.trim(),
+                    soilType: document.querySelector('#atomic-soil-type').value,
+                    areaSize: parseFloat(atomicFields.areaInput.value),
+                    location: atomicFields.locationInput.value.trim(),
+                    plantName: atomicFields.plantNameInput.value.trim(),
+                    plantType: document.querySelector('#atomic-plant-type').value,
+                    plantQuantity: parseInt(atomicFields.qtyInput.value) || 1
+                };
+
+                if (submitAtomicBtn) submitAtomicBtn.disabled = true;
+
+                try {
+                    await addPlantAtomic(atomicData);
+                    showBannerFeedback(
+                        feedback,
+                        "Transaksi Atomik Sukses! Lahan Baru & Tanaman Pertama Berhasil Disimpan.",
+                        true
+                    );
+                    await fetchAllLandsReference().catch(() => {});
+                    renderPlantsCRUD();
+                    updateLandDropdown();
+                    atomicForm.reset();
+                    setTimeout(() => {
+                        if (feedback) {
+                            feedback.textContent = '';
+                            feedback.style.display = 'none';
+                        }
+                    }, 3000);
+                } catch (err) {
+                    showBannerFeedback(feedback, err.message || "Gagal melakukan transaksi atomik!", false);
+                } finally {
+                    if (submitAtomicBtn) submitAtomicBtn.disabled = false;
+                }
+            });
+        }
+    }
+});
+
+===== FILE: ./assets/js/modules/api_service.js =====
+export const API_BASE_URL = 'http://127.0.0.1:5000/api/v1';
+
+export const getToken = () => localStorage.getItem('mytani_access_token');
+
+export const getCurrentUser = () => {
+    try {
+        return JSON.parse(localStorage.getItem('taniKuy_registeredUser'));
+    } catch {
+        return null;
+    }
+};
+
+export const isAdmin = () => {
+    const user = getCurrentUser();
+    return user && user.role === 'admin';
+};
+
+export const saveSession = (token, user) => {
+    if (token) localStorage.setItem('mytani_access_token', token);
+    if (user) localStorage.setItem('taniKuy_registeredUser', JSON.stringify(user));
+};
+
+export const clearSession = () => {
+    localStorage.removeItem('mytani_access_token');
+    localStorage.removeItem('taniKuy_registeredUser');
+};
+
+export async function apiRequest(endpoint, options = {}) {
+    const token = getToken();
+    const headers = {
+        'Accept': 'application/json',
+        ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+        ...(options.headers || {})
+    };
+
+    if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+    }
+
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+        ...options,
+        headers
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    // Jangan redirect jika request berasal dari halaman login/register (/auth/) atau endpoint publik
+    if (response.status === 401 && !endpoint.includes('/auth/') && !endpoint.includes('/public/')) {
+        clearSession();
+        window.location.href = 'login.html';
+        throw new Error(result.message || 'Sesi berakhir. Silakan login kembali.');
+    }
+
+    if (!response.ok) {
+        let errorMsg = result.message || `HTTP Error! Status: ${response.status} (${response.statusText})`;
+        if (result.errors && typeof result.errors === 'object') {
+            const firstErr = Object.values(result.errors)[0];
+            errorMsg = Array.isArray(firstErr) ? firstErr[0] : firstErr;
+        }
+        throw new Error(errorMsg);
+    }
+
+    return result;
+}
+
+===== FILE: ./assets/js/modules/dateTime_service.js =====
+// Fungsi Mengambil Tanggal Real-Time Hari Ini (Format: "31 Okt 2026 • Sabtu")
+export const getRealtimeDate = () => {
+    const now = new Date();
+    
+    // Formatting Hari
+    const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const dayName = days[now.getDay()];
+
+    // Formatting Tanggal, Bulan, Tahun
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const date = now.getDate();
+    const monthName = months[now.getMonth()];
+    const year = now.getFullYear();
+
+    return `${date} ${monthName} ${year} • ${dayName}`;
+};
+
+===== FILE: ./assets/js/modules/investment_service.js =====
+import { fetchLands } from './land_service.js';
+import { apiRequest, getCurrentUser } from './api_service.js';
+import { renderLoadingState, renderErrorState } from './state_ui.js';
+
+function formatRupiah(value) {
+    return `Rp ${Number(value || 0).toLocaleString('id-ID')}`;
+}
+
+function formatDate(isoString) {
+    if (!isoString) return '-';
+    const date = new Date(isoString);
+    if (Number.isNaN(date.getTime())) return isoString;
+    return date.toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+    });
+}
+
+function formatWhatsAppNumber(raw = '') {
+    let digits = String(raw).replace(/\D/g, '');
+    if (digits.startsWith('0')) {
+        digits = '62' + digits.slice(1);
+    } else if (digits.startsWith('8')) {
+        digits = '62' + digits;
+    }
+    return digits;
+}
+
+function buildWhatsAppUrl(inv) {
+    const waNumber = formatWhatsAppNumber(inv.investor_phone || '');
+    const message = [
+        `Halo ${inv.investor_name || 'Investor'},`,
+        `Pengajuan investasi Anda pada lahan *${inv.land_name || '-'}* sebesar *${formatRupiah(inv.amount)}* telah *DISETUJUI* oleh pemilik lahan MyTani.`,
+        `Mari kita lanjutkan koordinasi terkait proses penanaman dan kemitraan. Terima kasih!`
+    ].join('\n\n');
+
+    return `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+}
+
+async function fetchInvestmentsFromApi({ page = 1, perPage = 100, status = '' } = {}) {
+    const params = new URLSearchParams({
+        page: String(page),
+        per_page: String(perPage)
+    });
+    if (status) params.set('status', status);
+
+    const res = await apiRequest(`/investments?${params.toString()}`);
+    return {
+        data: Array.isArray(res.data) ? res.data : [],
+        pagination: res.pagination || null
+    };
+}
+
+function renderSummary(list) {
+    const totalAmount = list.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+    const totalCount = list.length;
+    const plantingCount = list.filter(item =>
+        String(item.status || '').toLowerCase() === 'disetujui'
+    ).length;
+
+    const totalAmountEl = document.getElementById('investor-total-amount');
+    const totalCountEl = document.getElementById('investor-total-count');
+    const plantingCountEl = document.getElementById('investor-planting-count');
+
+    if (totalAmountEl) totalAmountEl.textContent = formatRupiah(totalAmount);
+    if (totalCountEl) totalCountEl.textContent = `${totalCount} Transaksi`;
+    if (plantingCountEl) plantingCountEl.textContent = `${plantingCount} Lahan`;
+}
+
+function renderPortfolio(list) {
+    renderSummary(list);
+
+    const tbody = document.getElementById('investor-portfolio-tbody');
+    if (!tbody) return;
+
+    if (!list.length) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" style="text-align:center; padding: 24px;">
+                    Belum ada investasi. Pilih lahan di bawah untuk mulai mendanai.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = list.map(inv => {
+        const isApproved = String(inv.status || '').toLowerCase() === 'disetujui';
+        return `
+            <tr>
+                <td>${inv.land_name || '-'}</td>
+                <td>${formatRupiah(inv.amount)}</td>
+                <td>${formatDate(inv.created_at)}</td>
+                <td>
+                    <span class="badge ${isApproved ? 'badge-aktif' : 'badge-warning'}">
+                        ${inv.status || 'Menunggu'}
+                    </span>
+                </td>
+                <td>${inv.commodity || (isApproved ? 'Siap Ditanami' : 'Menunggu Persetujuan')}</td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function renderInvestorLands(lands, investedIds, container, onInvestClick) {
+    if (!lands.length) {
+        container.innerHTML = `
+            <div class="empty-state" style="grid-column:1 / -1;">
+                <p>Lahan tidak ditemukan. Coba kata kunci atau filter lain.</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = lands.map(land => {
+        const id = Number(land.id);
+        const name = land.land_name || land.landName || land.name || 'Lahan Pertanian';
+        const location = land.location || '-';
+        const area = land.area_size ?? land.areaSize ?? land.area_hectares ?? 0;
+        const soil = land.soil_type || land.soilType || '-';
+        const isInvested = investedIds.has(id);
+
+        return `
+            <article class="land-card investor-land-card">
+                <div class="public-land-top">
+                    <h3>${name}</h3>
+                    <span class="badge ${isInvested ? 'badge-aktif' : 'badge-warning'}">
+                        ${isInvested ? 'Aktif' : 'Nonaktif'}
+                    </span>
+                </div>
+                <div class="public-land-meta">
+                    <span>📍 ${location}</span>
+                    <span>📐 ${area} Ha • Tanah ${soil}</span>
+                </div>
+                <button
+                    type="button"
+                    class="btn ${isInvested ? 'btn-tonal' : 'btn-success'} btn-block btn-open-invest"
+                    data-id="${id}"
+                    data-name="${name}">
+                    ${isInvested ? 'Tambah Investasi' : 'Investasi Lahan Ini'}
+                </button>
+            </article>
+        `;
+    }).join('');
+
+    container.querySelectorAll('.btn-open-invest').forEach(btn => {
+        btn.addEventListener('click', () => {
+            onInvestClick(btn.dataset.id, btn.dataset.name);
+        });
+    });
+}
+
+// ==========================================
+// INISIALISASI HALAMAN INVESTOR (investor.html)
+// ==========================================
+export async function initInvestorPage() {
+    const container = document.getElementById('investor-lands-container');
+    if (!container) return;
+
+    const currentUser = getCurrentUser() || {};
+    const searchInput = document.getElementById('investor-search-input');
+    const perPageSelect = document.getElementById('investor-per-page-select');
+    const resetBtn = document.getElementById('btn-inv-reset');
+    const filterButtons = document.querySelectorAll('.btn-inv-filter');
+
+    const pageInfo = document.getElementById('investor-pagination-info');
+    const btnPrev = document.getElementById('btn-inv-prev');
+    const btnNext = document.getElementById('btn-inv-next');
+
+    const modal = document.getElementById('invest-modal');
+    const modalLandLabel = document.getElementById('invest-modal-land');
+    const form = document.getElementById('invest-form');
+    const landIdInput = document.getElementById('invest-land-id');
+    const amountInput = document.getElementById('invest-amount');
+    const notesInput = document.getElementById('invest-notes');
+    const feedback = document.getElementById('invest-form-feedback');
+    const cancelBtn = document.getElementById('btn-cancel-invest');
+
+    let keyword = '';
+    let activeFilter = 'Semua';
+    let currentPage = 1;
+    let perPage = perPageSelect ? Number(perPageSelect.value) || 5 : 5;
+    let totalPages = 1;
+    let totalItems = 0;
+    let allLands = [];
+    let myInvestments = [];
+    let investedIds = new Set();
+
+    const updatePaginationUI = () => {
+        if (pageInfo) {
+            pageInfo.textContent = `Halaman ${currentPage} dari ${totalPages || 1} (Total: ${totalItems} item)`;
+        }
+        if (btnPrev) btnPrev.disabled = currentPage <= 1;
+        if (btnNext) btnNext.disabled = currentPage >= totalPages;
+    };
+
+    const openModal = (landId, landName) => {
+        if (landIdInput) landIdInput.value = landId;
+        if (modalLandLabel) modalLandLabel.textContent = `Lahan tujuan: ${landName}`;
+        if (feedback) {
+            feedback.style.display = 'none';
+            feedback.textContent = '';
+        }
+        if (modal) {
+            modal.classList.add('open');
+            modal.style.display = 'flex';
+        }
+    };
+
+    const closeModal = () => {
+        if (modal) {
+            modal.classList.remove('open');
+            modal.style.display = 'none';
+        }
+        if (form) form.reset();
+    };
+
+    const applyFiltersAndRender = () => {
+        const filtered = allLands.filter(land => {
+            const isInvested = investedIds.has(Number(land.id));
+            if (activeFilter === 'Aktif') return isInvested;
+            if (activeFilter === 'Nonaktif') return !isInvested;
+            return true;
+        });
+        renderInvestorLands(filtered, investedIds, container, openModal);
+        updatePaginationUI();
+    };
+
+    const refreshPortfolio = async () => {
+        try {
+            const res = await fetchInvestmentsFromApi({ page: 1, perPage: 100 });
+            myInvestments = res.data;
+            investedIds = new Set(myInvestments.map(inv => Number(inv.land_id)));
+            renderPortfolio(myInvestments);
+            applyFiltersAndRender();
+        } catch (err) {
+            console.error('Gagal memuat portofolio investasi:', err);
+        }
+    };
+
+    const loadLands = async () => {
+        renderLoadingState(container, 'Memuat daftar lahan dari database...');
+        try {
+            const res = await fetchLands({
+                page: currentPage,
+                perPage: perPage,
+                search: keyword,
+                status: 'Semua'
+            });
+            allLands = Array.isArray(res.data) ? res.data : [];
+
+            const meta = res.pagination;
+            if (meta) {
+                currentPage = meta.current_page || currentPage;
+                totalPages = meta.total_pages || 1;
+                totalItems = meta.total_items ?? allLands.length;
+            } else {
+                totalPages = 1;
+                totalItems = allLands.length;
+            }
+
+            applyFiltersAndRender();
+        } catch (err) {
+            renderErrorState(container, err.message || 'Gagal memuat lahan.', loadLands);
+        }
+    };
+
+    if (perPageSelect) {
+        perPageSelect.addEventListener('change', (e) => {
+            perPage = Number(e.target.value) || 5;
+            currentPage = 1;
+            loadLands();
+        });
+    }
+
+    if (btnPrev) {
+        btnPrev.addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                loadLands();
+            }
+        });
+    }
+
+    if (btnNext) {
+        btnNext.addEventListener('click', () => {
+            if (currentPage < totalPages) {
+                currentPage++;
+                loadLands();
+            }
+        });
+    }
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeFilter = btn.dataset.filter || 'Semua';
+            applyFiltersAndRender();
+        });
+    });
+
+    if (searchInput) {
+        let timer;
+        searchInput.addEventListener('input', (e) => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                keyword = e.target.value.trim();
+                currentPage = 1;
+                loadLands();
+            }, 350);
+        });
+    }
+
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            keyword = '';
+            activeFilter = 'Semua';
+            currentPage = 1;
+            perPage = 5;
+            if (searchInput) searchInput.value = '';
+            if (perPageSelect) perPageSelect.value = '5';
+            filterButtons.forEach((b, idx) => b.classList.toggle('active', idx === 0));
+            loadLands();
+        });
+    }
+
+    if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+    }
+
+    if (form) {
+        const submitBtn = form.querySelector('button[type="submit"]');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const amount = Number(amountInput.value);
+            if (!amount || amount < 100000) {
+                if (feedback) {
+                    feedback.textContent = 'Minimal nominal investasi adalah Rp 100.000.';
+                    feedback.className = 'feedback-msg error';
+                    feedback.style.display = 'block';
+                }
+                return;
+            }
+
+            const payload = {
+                land_id: Number(landIdInput.value),
+                amount,
+                notes: notesInput ? notesInput.value.trim() : ''
+            };
+
+            if (submitBtn) submitBtn.disabled = true;
+            try {
+                await apiRequest('/investments', {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+
+                if (feedback) {
+                    feedback.textContent = currentUser.phone
+                        ? 'Pengajuan investasi berhasil dikirim!'
+                        : 'Pengajuan terkirim! Lengkapi nomor WhatsApp di Profil agar mudah dihubungi admin.';
+                    feedback.className = 'feedback-msg success';
+                    feedback.style.display = 'block';
+                }
+
+                await refreshPortfolio();
+                setTimeout(closeModal, 900);
+            } catch (err) {
+                if (feedback) {
+                    feedback.textContent = err.message || 'Gagal mengirim pengajuan investasi.';
+                    feedback.className = 'feedback-msg error';
+                    feedback.style.display = 'block';
+                }
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        });
+    }
+
+    await Promise.all([refreshPortfolio(), loadLands()]);
+}
+
+// ==========================================
+// INISIALISASI HALAMAN ADMIN (investments.html)
+// ==========================================
+export async function initAdminInvestmentsPage() {
+    const tbody = document.getElementById('admin-investments-tbody');
+    if (!tbody) return;
+
+    const loadAndRender = async () => {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7" style="text-align:center; padding: 24px;">
+                    Memuat data pengajuan investasi dari server...
+                </td>
+            </tr>
+        `;
+
+        try {
+            const { data: list } = await fetchInvestmentsFromApi({ page: 1, perPage: 100 });
+
+            if (!list.length) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align:center; padding: 24px;">
+                            Belum ada pengajuan investasi yang masuk.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = list.map(inv => {
+                const isApproved = String(inv.status || '').toLowerCase() === 'disetujui';
+                const hasPhone = Boolean(formatWhatsAppNumber(inv.investor_phone || ''));
+
+                return `
+                    <tr>
+                        <td>${inv.investor_name || '-'}</td>
+                        <td>${inv.investor_phone || 'Belum ada nomor'}</td>
+                        <td>${inv.land_name || '-'}</td>
+                        <td>${formatRupiah(inv.amount)}</td>
+                        <td>${inv.notes || '-'}</td>
+                        <td>
+                            <span class="badge ${isApproved ? 'badge-aktif' : 'badge-warning'}">
+                                ${inv.status || 'Menunggu'}
+                            </span>
+                        </td>
+                        <td>
+                            <button
+                                type="button"
+                                class="btn ${isApproved ? 'btn-tonal' : 'btn-success'} btn-acc-wa"
+                                data-id="${inv.id}"
+                                data-approved="${isApproved}"
+                                ${isApproved && !hasPhone ? 'disabled title="Nomor WhatsApp belum diisi investor"' : ''}>
+                                ${isApproved ? 'Hubungi WA' : 'ACC'}
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            tbody.querySelectorAll('.btn-acc-wa').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const invId = Number(btn.dataset.id);
+                    const isAlreadyApproved = btn.dataset.approved === 'true';
+                    const inv = list.find(item => Number(item.id) === invId);
+                    if (!inv) return;
+
+                    if (isAlreadyApproved) {
+                        window.open(buildWhatsAppUrl(inv), '_blank', 'noopener,noreferrer');
+                        return;
+                    }
+
+                    btn.disabled = true;
+                    btn.textContent = 'Memproses...';
+                    try {
+                        await apiRequest(`/investments/${invId}/approve`, {
+                            method: 'PATCH'
+                        });
+                        await loadAndRender();
+                    } catch (err) {
+                        alert(err.message || 'Gagal menyetujui pengajuan investasi.');
+                        btn.disabled = false;
+                        btn.textContent = 'ACC';
+                    }
+                });
+            });
+        } catch (err) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="7" style="text-align:center; padding: 24px; color: #b3261e;">
+                        ${err.message || 'Gagal memuat data investasi.'}
+                    </td>
+                </tr>
+            `;
+        }
+    };
+
+    await loadAndRender();
+}
+
+===== FILE: ./assets/js/modules/landing_service.js =====
+import { API_BASE_URL, getToken } from './api_service.js';
+import { renderLoadingState, renderErrorState } from './state_ui.js';
+
+function renderStats(lands = []) {
+    const totalArea = lands.reduce((sum, l) => {
+        const rawArea = l.area_size ?? l.area_hectares ?? l.areaSize ?? l.luas ?? 0;
+        return sum + (parseFloat(rawArea) || 0);
+    }, 0);
+
+    const activeCount = lands.filter(l => {
+        const st = String(l.status || '').toLowerCase();
+        return st === 'aktif' || st.includes('tanam');
+    }).length;
+
+    const totalLandsEl = document.getElementById('stat-total-lands');
+    const totalAreaEl = document.getElementById('stat-total-area');
+    const activePlantingEl = document.getElementById('stat-active-planting');
+
+    if (totalLandsEl) totalLandsEl.textContent = `${lands.length} Lahan`;
+    if (totalAreaEl) totalAreaEl.textContent = `${totalArea.toFixed(1)} Ha`;
+    if (activePlantingEl) activePlantingEl.textContent = `${activeCount} Lahan Aktif`;
+}
+
+function renderPublicLands(lands, container) {
+    renderStats(lands);
+
+    if (!lands.length) {
+        container.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+                <p>Belum ada lahan yang tersedia untuk pendanaan saat ini.</p>
+            </div>
+        `;
+        return;
+    }
+
+    const targetHref = getToken() ? 'investor.html' : 'login.html';
+
+    container.innerHTML = lands.map(land => {
+        const name = land.land_name || land.landName || land.name || 'Lahan Pertanian';
+        const location = land.location || '-';
+        const area = land.area_size ?? land.area_hectares ?? land.areaSize ?? 0;
+        const soil = land.soil_type || land.soilType || '-';
+        const status = land.status || 'Aktif';
+        const isPlanting = status.toLowerCase().includes('tanam');
+
+        return `
+            <article class="land-card public-land-card">
+                <div class="public-land-top">
+                    <h3>${name}</h3>
+                    <span class="badge ${isPlanting ? 'badge-tertiary' : 'badge-aktif'}">${status}</span>
+                </div>
+                <div class="public-land-meta">
+                    <span>Lokasi: ${location}</span>
+                    <span>Luas: ${area} Ha • Tanah ${soil}</span>
+                </div>
+                <a href="${targetHref}" class="btn btn-tonal btn-block">Investasi Lahan Ini</a>
+            </article>
+        `;
+    }).join('');
+}
+
+async function fetchPublicLandsFromDB() {
+    const token = getToken();
+    const headers = { 'Accept': 'application/json' };
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+
+    // Coba endpoint publik dulu; jika belum tersedia, coba endpoint /lands
+    const endpoints = [`${API_BASE_URL}/lands/public`, `${API_BASE_URL}/lands`];
+    let lastError = new Error('Gagal memuat data lahan dari server.');
+
+    for (const url of endpoints) {
+        try {
+            const res = await fetch(url, { headers });
+            if (!res.ok) {
+                lastError = new Error(`Gagal memuat data (${res.status}).`);
+                continue;
+            }
+            const json = await res.json();
+            return Array.isArray(json.data) ? json.data : [];
+        } catch (err) {
+            lastError = err;
+        }
+    }
+
+    throw lastError;
+}
+
+export async function initLandingPage() {
+    const container = document.getElementById('public-lands-container');
+    if (!container) return;
+
+    const loadLands = async () => {
+        renderLoadingState(container, 'Memuat data lahan dari database...');
+        try {
+            const lands = await fetchPublicLandsFromDB();
+            renderPublicLands(lands, container);
+        } catch (err) {
+            renderStats([]);
+            renderErrorState(
+                container,
+                err.message || 'Tidak dapat terhubung ke server database.',
+                loadLands
+            );
+        }
+    };
+
+    await loadLands();
+}
+
+===== FILE: ./assets/js/modules/land_service.js =====
+import { apiRequest, getCurrentUser } from './api_service.js';
+
+let cachedLands = [];
+let allLandsCache = [];
+
+const mapLandFromApi = (item) => ({
+    id: item.id,
+    userId: item.user_id,
+    landName: item.land_name,
+    soilType: item.soil_type,
+    areaSize: Number(item.area_size),
+    status: item.status,
+    location: item.location
+});
+
+export const fetchLands = async ({ page = 1, perPage = 100, search = '', status = '' } = {}) => {
+    const params = new URLSearchParams({
+        page: String(page),
+        per_page: String(perPage)
+    });
+    if (search.trim()) params.set('search', search.trim());
+    if (status && status !== 'Semua') params.set('status', status);
+
+    const envelope = await apiRequest(`/lands?${params.toString()}`, { method: 'GET' });
+    cachedLands = (envelope.data || []).map(mapLandFromApi);
+
+    // Jika tidak sedang difilter, perbarui juga referensi seluruh lahan
+    if (!search.trim() && (!status || status === 'Semua') && perPage >= 100) {
+        allLandsCache = [...cachedLands];
+    }
+
+    return { data: cachedLands, pagination: envelope.pagination };
+};
+
+export const fetchAllLandsReference = async () => {
+    const envelope = await apiRequest('/lands?page=1&per_page=100', { method: 'GET' });
+    allLandsCache = (envelope.data || []).map(mapLandFromApi);
+    return allLandsCache;
+};
+
+export const getLands = () => cachedLands;
+
+export const getAllLandsReference = () => (allLandsCache.length > 0 ? allLandsCache : cachedLands);
+
+export const addLand = async (landData) => {
+    const user = getCurrentUser();
+    const payload = {
+        user_id: user ? Number(user.id) : 1,
+        land_name: landData.landName,
+        soil_type: landData.soilType,
+        area_size: Number(landData.areaSize),
+        status: landData.status || 'Aktif',
+        location: landData.location
+    };
+    const res = await apiRequest('/lands', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+    });
+    await Promise.all([fetchLands(), fetchAllLandsReference()]);
+    return res.data;
+};
+
+export const updateLand = async (id, landData) => {
+    const payload = {
+        land_name: landData.landName,
+        soil_type: landData.soilType,
+        area_size: Number(landData.areaSize),
+        status: landData.status,
+        location: landData.location
+    };
+    const res = await apiRequest(`/lands/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(payload)
+    });
+    await Promise.all([fetchLands(), fetchAllLandsReference()]);
+    return res.data;
+};
+
+export const deleteLand = async (id) => {
+    await apiRequest(`/lands/${id}`, { method: 'DELETE' });
+    await Promise.all([fetchLands(), fetchAllLandsReference()]);
+};
+
+export const calculateTotalArea = (lands = getAllLandsReference()) => {
+    return lands.reduce((sum, item) => sum + (Number(item.areaSize) || 0), 0).toFixed(2);
+};
+
+export const filterLandsByStatus = (status) => {
+    if (!status || status === 'Semua') return cachedLands;
+    return cachedLands.filter(l => l.status === status);
+};
+
+export const searchLands = (query = '', status = 'Semua') => {
+    const q = query.toLowerCase().trim();
+    return filterLandsByStatus(status).filter(l =>
+        l.landName.toLowerCase().includes(q) ||
+        l.location.toLowerCase().includes(q) ||
+        l.soilType.toLowerCase().includes(q)
+    );
+};
+
+===== FILE: ./assets/js/modules/plant_service.js =====
+import { apiRequest, getCurrentUser } from './api_service.js';
+import { fetchLands } from './land_service.js';
+
+let cachedPlants = [];
+
+const mapPlantFromApi = (item) => ({
+    id: item.id,
+    landId: Number(item.land_id),
+    name: item.plant_name || item.name || 'Tanpa Nama',
+    type: item.plant_type || item.category || item.type || '-',
+    quantity: Number(item.plant_quantity ?? item.quantity ?? 0),
+    status: item.status || 'Baik'
+});
+
+export const fetchPlants = async ({ page = 1, perPage = 100, search = '', status = '' } = {}) => {
+    const params = new URLSearchParams({
+        page: String(page),
+        per_page: String(perPage)
+    });
+    if (search.trim()) params.set('search', search.trim());
+    if (status && status !== 'Semua') params.set('status', status);
+
+    const envelope = await apiRequest(`/plants?${params.toString()}`, { method: 'GET' });
+    cachedPlants = (envelope.data || []).map(mapPlantFromApi);
+    return { data: cachedPlants, pagination: envelope.pagination };
+};
+
+export const getPlants = () => cachedPlants;
+
+export const getPlantById = (id) => cachedPlants.find(p => p.id === Number(id));
+
+export const addPlant = async (plantData) => {
+    const payload = {
+        land_id: Number(plantData.landId || plantData.land_id),
+        plant_name: plantData.plantName || plantData.name,
+        plant_type: plantData.plantType || plantData.type,
+        quantity: Number(plantData.plantQuantity ?? plantData.quantity) || 1,
+        status: plantData.plantStatus || plantData.status || 'Baik'
+    };
+    const res = await apiRequest('/plants', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+    });
+    await fetchPlants();
+    return res.data;
+};
+
+export const addPlantAtomic = async (atomicData) => {
+    const user = getCurrentUser();
+    const payload = {
+        user_id: user ? Number(user.id) : 1,
+        land_name: atomicData.landName,
+        soil_type: atomicData.soilType,
+        area_size: Number(atomicData.areaSize),
+        location: atomicData.location,
+        plant_name: atomicData.plantName,
+        plant_type: atomicData.plantType,
+        plant_quantity: Number(atomicData.plantQuantity) || 1
+    };
+    const res = await apiRequest('/plants/atomic', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+    });
+    await Promise.all([fetchLands(), fetchPlants()]);
+    return res.data;
+};
+
+export const updatePlant = async (id, plantData) => {
+    const payload = {
+        land_id: Number(plantData.landId || plantData.land_id),
+        plant_name: plantData.plantName || plantData.name,
+        plant_type: plantData.plantType || plantData.type,
+        quantity: Number(plantData.plantQuantity ?? plantData.quantity) || 1,
+        status: plantData.plantStatus || plantData.status || 'Baik'
+    };
+    const res = await apiRequest(`/plants/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(payload)
+    });
+    await fetchPlants();
+    return res.data;
+};
+
+export const deletePlant = async (id) => {
+    await apiRequest(`/plants/${id}`, { method: 'DELETE' });
+    await fetchPlants();
+};
+
+export const filterPlantsByStatus = (status) => {
+    if (!status || status === 'Semua') return cachedPlants;
+    return cachedPlants.filter(p => p.status === status);
+};
+
+export const searchPlants = (query = '', status = 'Semua') => {
+    const q = query.toLowerCase().trim();
+    return filterPlantsByStatus(status).filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.type.toLowerCase().includes(q)
+    );
+};
+
+===== FILE: ./assets/js/modules/state_ui.js =====
+// Modul Komponen Antarmuka: Loading State, Empty State, dan Error State (Pertemuan 11)
+
+export const renderLoadingState = (container, message = 'Memuat data dari server MyTani...') => {
+    if (!container) return;
+    container.innerHTML = `
+        <div class="state-box loading-state">
+            <div class="spinner"></div>
+            <p class="state-title">${message}</p>
+            <p class="state-desc">Menghubungi REST API Backend Flask (Port 5000)</p>
+        </div>
+    `;
+};
+
+export const renderEmptyState = (container, searchQuery = '', onResetCallback = null) => {
+    if (!container) return;
+    const desc = searchQuery
+        ? `Tidak ditemukan data dengan kata kunci "<strong>${searchQuery}</strong>".`
+        : 'Belum ada data yang tersimpan di dalam database.';
+
+    container.innerHTML = `
+        <div class="state-box empty-state">
+            <div class="state-icon">📭</div>
+            <p class="state-title">Data Kosong (Empty State)</p>
+            <p class="state-desc">${desc}</p>
+            ${searchQuery ? '<button type="button" class="btn-secondary-state btn-empty-reset">Reset Pencarian</button>' : ''}
+        </div>
+    `;
+
+    if (searchQuery && typeof onResetCallback === 'function') {
+        const resetBtn = container.querySelector('.btn-empty-reset');
+        if (resetBtn) resetBtn.addEventListener('click', onResetCallback);
+    }
+};
+
+export const renderErrorState = (container, errorMessage, onRetryCallback) => {
+    if (!container) return;
+    container.innerHTML = `
+        <div class="state-box error-state">
+            <div class="state-icon">⚠️</div>
+            <p class="state-title">Gagal Mengambil Data dari Server!</p>
+            <p class="state-desc">${errorMessage}</p>
+            <button type="button" class="btn-retry">🔄 Coba Lagi (Retry)</button>
+        </div>
+    `;
+
+    const retryBtn = container.querySelector('.btn-retry');
+    if (retryBtn && typeof onRetryCallback === 'function') {
+        retryBtn.addEventListener('click', onRetryCallback);
+    }
+};
+
+===== FILE: ./assets/js/modules/storage_validator.js =====
+// Modul Pertemuan 12: Client-Side Validation, Web Storage (localStorage), & Debouncing
+// Proyek MyTani
+
+const STORAGE_KEYS = {
+    LAND_SEARCH: 'mytani_land_last_search',
+    LAND_PER_PAGE: 'mytani_land_per_page',
+    PLANT_SEARCH: 'mytani_plant_last_search',
+    PLANT_PER_PAGE: 'mytani_plant_per_page'
+};
+
+// 1. Persistensi State ke localStorage (Dilindungi try-catch)
+export const saveLandSearchPreference = (keyword) => {
+    try {
+        localStorage.setItem(STORAGE_KEYS.LAND_SEARCH, String(keyword || '').trim());
+    } catch (err) {
+        console.warn('[Storage Warning] Gagal menyimpan pencarian lahan:', err.message);
+    }
+};
+
+export const loadLandSearchPreference = () => {
+    try {
+        return localStorage.getItem(STORAGE_KEYS.LAND_SEARCH) || '';
+    } catch {
+        return '';
+    }
+};
+
+export const saveLandPerPagePreference = (perPageValue) => {
+    try {
+        localStorage.setItem(STORAGE_KEYS.LAND_PER_PAGE, String(perPageValue));
+    } catch (err) {
+        console.warn('[Storage Warning] Gagal menyimpan per_page lahan:', err.message);
+    }
+};
+
+export const loadLandPerPagePreference = (defaultLimit = 5) => {
+    try {
+        const saved = Number(localStorage.getItem(STORAGE_KEYS.LAND_PER_PAGE));
+        return [5, 10, 20].includes(saved) ? saved : defaultLimit;
+    } catch {
+        return defaultLimit;
+    }
+};
+
+export const savePlantSearchPreference = (keyword) => {
+    try {
+        localStorage.setItem(STORAGE_KEYS.PLANT_SEARCH, String(keyword || '').trim());
+    } catch (err) {
+        console.warn('[Storage Warning] Gagal menyimpan pencarian tanaman:', err.message);
+    }
+};
+
+export const loadPlantSearchPreference = () => {
+    try {
+        return localStorage.getItem(STORAGE_KEYS.PLANT_SEARCH) || '';
+    } catch {
+        return '';
+    }
+};
+
+export const savePlantPerPagePreference = (perPageValue) => {
+    try {
+        localStorage.setItem(STORAGE_KEYS.PLANT_PER_PAGE, String(perPageValue));
+    } catch (err) {
+        console.warn('[Storage Warning] Gagal menyimpan per_page tanaman:', err.message);
+    }
+};
+
+export const loadPlantPerPagePreference = (defaultLimit = 5) => {
+    try {
+        const saved = Number(localStorage.getItem(STORAGE_KEYS.PLANT_PER_PAGE));
+        return [5, 10, 20].includes(saved) ? saved : defaultLimit;
+    } catch {
+        return defaultLimit;
+    }
+};
+
+// 2. Helper Validasi & Aksesibilitas ARIA (Siap untuk Pertemuan 13)
+const setFieldValidity = (inputEl, errorMessage) => {
+    if (!inputEl) return true;
+    const errorEl = inputEl.parentElement?.querySelector('.error-text');
+
+    if (errorMessage) {
+        inputEl.classList.add('input-invalid');
+        inputEl.setAttribute('aria-invalid', 'true');
+        if (errorEl) errorEl.textContent = errorMessage;
+        return false;
+    }
+
+    inputEl.classList.remove('input-invalid');
+    inputEl.removeAttribute('aria-invalid');
+    if (errorEl) errorEl.textContent = '';
+    return true;
+};
+
+// 3A. Validasi Formulir Kelola Lahan (lands.html)
+export const validateLandFormClient = (fields) => {
+    const { nameInput, areaInput, locationInput } = fields;
+
+    const isNameValid = setFieldValidity(
+        nameInput,
+        nameInput.value.trim().length < 3
+            ? 'Nama lahan wajib diisi minimal 3 karakter.'
+            : ''
+    );
+
+    const numericArea = Number(areaInput.value);
+    const isAreaValid = setFieldValidity(
+        areaInput,
+        !areaInput.value || Number.isNaN(numericArea) || numericArea <= 0
+            ? 'Luas lahan wajib berupa angka lebih dari 0 Ha.'
+            : ''
+    );
+
+    const isLocValid = setFieldValidity(
+        locationInput,
+        locationInput.value.trim().length < 3
+            ? 'Lokasi lahan wajib diisi minimal 3 karakter.'
+            : ''
+    );
+
+    if (!isNameValid) nameInput.focus();
+    else if (!isAreaValid) areaInput.focus();
+    else if (!isLocValid) locationInput.focus();
+
+    return isNameValid && isAreaValid && isLocValid;
+};
+
+// 3B. Validasi Formulir Tanaman Reguler (plants.html)
+export const validatePlantFormClient = (fields) => {
+    const { landSelect, nameInput, qtyInput } = fields;
+
+    const isLandValid = setFieldValidity(
+        landSelect,
+        !landSelect.value ? 'Silakan pilih lahan pertanian terlebih dahulu.' : ''
+    );
+
+    const isNameValid = setFieldValidity(
+        nameInput,
+        nameInput.value.trim().length < 3
+            ? 'Nama tanaman wajib diisi minimal 3 karakter.'
+            : ''
+    );
+
+    const numericQty = Number(qtyInput.value);
+    const isQtyValid = setFieldValidity(
+        qtyInput,
+        !qtyInput.value || Number.isNaN(numericQty) || numericQty < 1
+            ? 'Jumlah plot/pohon wajib berupa angka minimal 1.'
+            : ''
+    );
+
+    if (!isLandValid) landSelect.focus();
+    else if (!isNameValid) nameInput.focus();
+    else if (!isQtyValid) qtyInput.focus();
+
+    return isLandValid && isNameValid && isQtyValid;
+};
+
+// 3C. Validasi Formulir Atomik Lahan + Tanaman (plants.html)
+export const validateAtomicFormClient = (fields) => {
+    const { landNameInput, areaInput, locationInput, plantNameInput, qtyInput } = fields;
+
+    const isLandNameValid = setFieldValidity(
+        landNameInput,
+        landNameInput.value.trim().length < 3
+            ? 'Nama lahan baru wajib minimal 3 karakter.'
+            : ''
+    );
+
+    const numericArea = Number(areaInput.value);
+    const isAreaValid = setFieldValidity(
+        areaInput,
+        !areaInput.value || Number.isNaN(numericArea) || numericArea <= 0
+            ? 'Luas lahan wajib berupa angka lebih dari 0 Ha.'
+            : ''
+    );
+
+    const isLocValid = setFieldValidity(
+        locationInput,
+        locationInput.value.trim().length < 3
+            ? 'Lokasi lahan wajib minimal 3 karakter.'
+            : ''
+    );
+
+    const isPlantNameValid = setFieldValidity(
+        plantNameInput,
+        plantNameInput.value.trim().length < 3
+            ? 'Nama tanaman pertama wajib minimal 3 karakter.'
+            : ''
+    );
+
+    const numericQty = Number(qtyInput.value);
+    const isQtyValid = setFieldValidity(
+        qtyInput,
+        !qtyInput.value || Number.isNaN(numericQty) || numericQty < 1
+            ? 'Jumlah plot/batang wajib minimal 1.'
+            : ''
+    );
+
+    if (!isLandNameValid) landNameInput.focus();
+    else if (!isAreaValid) areaInput.focus();
+    else if (!isLocValid) locationInput.focus();
+    else if (!isPlantNameValid) plantNameInput.focus();
+    else if (!isQtyValid) qtyInput.focus();
+
+    return isLandNameValid && isAreaValid && isLocValid && isPlantNameValid && isQtyValid;
+};
+
+// 4. Higher-Order Function: Debounce Utility (400ms)
+export const debounce = (callbackFn, delayMs = 400) => {
+    let timerId = null;
+    return (...args) => {
+        if (timerId) clearTimeout(timerId);
+        timerId = setTimeout(() => {
+            callbackFn(...args);
+        }, delayMs);
+    };
+};
+
+===== FILE: ./assets/js/modules/ui_renderer.js =====
+import { getLands, getAllLandsReference, calculateTotalArea, deleteLand } from './land_service.js';
+import { getPlants, getPlantById, deletePlant } from './plant_service.js';
+import { isAdmin } from './api_service.js';
+import { renderEmptyState } from './state_ui.js';
+
+export const renderMetrics = () => {
+    const lands = getAllLandsReference();
+    const plants = getPlants();
+
+    const totalAreaElem = document.querySelector('#metric-total-area');
+    const activePlantsElem = document.querySelector('#metric-active-plants');
+    const healthElem = document.querySelector('#metric-plant-health');
+    const healthSubElem = document.querySelector('#metric-health-sub');
+    const locationsElem = document.querySelector('#metric-locations');
+    const locationsSubElem = document.querySelector('#metric-locations-sub');
+
+    if (totalAreaElem) totalAreaElem.textContent = `${calculateTotalArea(lands)} ha`;
+
+    if (activePlantsElem) {
+        const totalPlot = plants.reduce((acc, p) => acc + (Number(p.quantity) || 1), 0);
+        activePlantsElem.textContent = `${plants.length} Komoditas (${totalPlot} Plot)`;
+    }
+
+    if (healthElem) {
+        if (!plants || plants.length === 0) {
+            healthElem.textContent = '0%';
+            if (healthSubElem) healthSubElem.textContent = 'Kondisi: Belum Ada Data';
+        } else {
+            const healthyPlants = plants.filter(p => p.status === 'Baik' || p.status === 'Baik & Subur').length;
+            const healthPercentage = Math.round((healthyPlants / plants.length) * 100);
+            healthElem.textContent = `${healthPercentage}%`;
+            if (healthSubElem) {
+                healthSubElem.textContent = healthPercentage >= 80 ? 'Kondisi: Baik' : 'Kondisi: Perlu Perhatian';
+            }
+        }
+    }
+
+    if (locationsElem) {
+        if (!lands || lands.length === 0) {
+            locationsElem.textContent = '0 Lokasi';
+            if (locationsSubElem) locationsSubElem.textContent = 'Tersebar di 0 Wilayah';
+        } else {
+            const uniqueLocations = new Set(
+                lands.map(l => (l.location || '').trim()).filter(Boolean)
+            );
+            locationsElem.textContent = `${uniqueLocations.size} Lokasi`;
+            if (locationsSubElem) {
+                locationsSubElem.textContent = `Tersebar di ${uniqueLocations.size} Wilayah`;
+            }
+        }
+    }
+};
+
+export const renderLandCards = (dataList = getLands(), searchQuery = '', onResetCallback = null) => {
+    const container = document.querySelector('#land-card-container');
+    if (!container) return;
+
+    container.innerHTML = '';
+
+    if (!dataList || dataList.length === 0) {
+        renderEmptyState(container, searchQuery, onResetCallback);
+        return;
+    }
+
+    dataList.forEach(land => {
+        const card = document.createElement('article');
+        card.className = 'land-card';
+        const badgeClass = land.status === 'Aktif' ? 'badge-aktif' : 'badge-perhatian';
+
+        card.innerHTML = `
+            <div>
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                    <h3>${land.landName}</h3>
+                    <span class="badge ${badgeClass}">${land.status}</span>
+                </div>
+                <p style="font-size:0.9rem; color:#6C757D;">Jenis Tanah: <strong>${land.soilType}</strong></p>
+                <p style="font-size:0.9rem; color:#6C757D;">Luas: <strong>${land.areaSize} Ha</strong></p>
+                <p style="font-size:0.9rem; color:#6C757D;">📍 ${land.location}</p>
+            </div>
+        `;
+        container.append(card);
+    });
+};
+
+export const renderPlantCardsDashboard = (dataList = getPlants(), searchQuery = '', onResetCallback = null) => {
+    const container = document.querySelector('#plant-dashboard-container');
+    if (!container) return;
+
+    const lands = getAllLandsReference();
+    container.innerHTML = '';
+
+    if (!dataList || dataList.length === 0) {
+        renderEmptyState(container, searchQuery, onResetCallback);
+        return;
+    }
+
+    dataList.forEach(plant => {
+        const parentLand = lands.find(l => Number(l.id) === Number(plant.landId));
+        const landName = parentLand ? parentLand.landName : 'Lahan Tidak Ditemukan';
+
+        const card = document.createElement('article');
+        card.className = 'land-card';
+        const badgeClass = (plant.status === 'Baik' || plant.status === 'Baik & Subur') ? 'badge-aktif' : 'badge-perhatian';
+
+        card.innerHTML = `
+            <div>
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                    <h3>${plant.name}</h3>
+                    <span class="badge ${badgeClass}">${plant.status}</span>
+                </div>
+                <p style="font-size:0.9rem; color:#6C757D;">Lokasi Lahan: <strong>🌾 ${landName}</strong></p>
+                <p style="font-size:0.9rem; color:#6C757D;">Kategori: <strong>${plant.type}</strong></p>
+                <p style="font-size:0.9rem; color:#6C757D;">Jumlah Plot: <strong>${plant.quantity} Plot</strong></p>
+            </div>
+        `;
+        container.append(card);
+    });
+};
+
+export const renderLandsCRUD = () => {
+    const container = document.querySelector('#land-crud-container');
+    if (!container) return;
+
+    const lands = getLands();
+    const adminAccess = isAdmin();
+    container.innerHTML = '';
+
+    if (!lands || lands.length === 0) {
+        renderEmptyState(container);
+        return;
+    }
+
+    lands.forEach(land => {
+        const card = document.createElement('article');
+        card.className = 'land-card';
+        const badgeClass = land.status === 'Aktif' ? 'badge-aktif' : 'badge-perhatian';
+
+        const actionButtons = adminAccess ? `
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <button class="btn-edit" data-id="${land.id}" style="background: #E2E8F0; color: #1E293B; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">Edit ✏️</button>
+                <button class="btn-delete" data-id="${land.id}">Hapus 🗑️</button>
+            </div>
+        ` : `<span style="font-size: 0.8rem; color: #64748B;">Mode Baca (User)</span>`;
+
+        card.innerHTML = `
+            <div>
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                    <h3>${land.landName}</h3>
+                    <span class="badge ${badgeClass}">${land.status}</span>
+                </div>
+                <p style="font-size:0.9rem; color:#6C757D;">Jenis Tanah: <strong>${land.soilType}</strong></p>
+                <p style="font-size:0.9rem; color:#6C757D;">Luas: <strong>${land.areaSize} Ha</strong></p>
+                <p style="font-size:0.9rem; color:#6C757D;">📍 ${land.location}</p>
+            </div>
+            ${actionButtons}
+        `;
+
+        if (adminAccess) {
+            card.querySelector('.btn-edit').addEventListener('click', () => {
+                document.querySelector('#edit-land-id').value = land.id;
+                document.querySelector('#land-name').value = land.landName;
+                document.querySelector('#soil-type').value = land.soilType;
+                document.querySelector('#area-size').value = land.areaSize;
+                document.querySelector('#land-status').value = land.status;
+                document.querySelector('#location').value = land.location;
+                document.querySelector('#form-title').textContent = 'Edit Data Lahan';
+                document.querySelector('#btn-submit-land').textContent = 'Perbarui Lahan ✨';
+                const cancelBtn = document.querySelector('#btn-cancel-edit');
+                if (cancelBtn) cancelBtn.style.display = 'inline-block';
+            });
+
+            card.querySelector('.btn-delete').addEventListener('click', async () => {
+                if (confirm(`Hapus lahan ${land.landName}?`)) {
+                    try {
+                        await deleteLand(land.id);
+                        renderLandsCRUD();
+                    } catch (err) {
+                        alert(err.message);
+                    }
+                }
+            });
+        }
+
+        container.append(card);
+    });
+};
+
+export const renderPlantsCRUD = () => {
+    const container = document.querySelector('#plant-crud-container');
+    if (!container) return;
+
+    const plants = getPlants();
+    const lands = getAllLandsReference();
+    const adminAccess = isAdmin();
+    container.innerHTML = '';
+
+    if (!plants || plants.length === 0) {
+        renderEmptyState(container);
+        return;
+    }
+
+    plants.forEach(plant => {
+        const parentLand = lands.find(l => Number(l.id) === Number(plant.landId));
+        const landName = parentLand ? parentLand.landName : 'Lahan Tidak Ditemukan';
+
+        const card = document.createElement('article');
+        card.className = 'land-card';
+        const badgeClass = (plant.status === 'Baik' || plant.status === 'Baik & Subur') ? 'badge-aktif' : 'badge-perhatian';
+
+        const actionButtons = adminAccess ? `
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <button class="btn-edit" data-id="${plant.id}" style="background: #E2E8F0; color: #1E293B; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">Edit ✏️</button>
+                <button class="btn-delete" data-id="${plant.id}">Hapus 🗑️</button>
+            </div>
+        ` : `<span style="font-size: 0.8rem; color: #64748B;">Mode Baca (User)</span>`;
+
+        card.innerHTML = `
+            <div>
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                    <h3>${plant.name}</h3>
+                    <span class="badge ${badgeClass}">${plant.status}</span>
+                </div>
+                <p style="font-size:0.9rem; color:#6C757D;">Lokasi Lahan: <strong>🌾 ${landName}</strong></p>
+                <p style="font-size:0.9rem; color:#6C757D;">Kategori: <strong>${plant.type}</strong></p>
+                <p style="font-size:0.9rem; color:#6C757D;">Jumlah Plot: <strong>${plant.quantity} Plot</strong></p>
+            </div>
+            ${actionButtons}
+        `;
+
+        if (adminAccess) {
+            card.querySelector('.btn-edit').addEventListener('click', () => {
+                const target = getPlantById(plant.id);
+                if (!target) return;
+                document.querySelector('#edit-plant-id').value = target.id;
+                document.querySelector('#plant-land-id').value = target.landId;
+                document.querySelector('#plant-name').value = target.name;
+                document.querySelector('#plant-type').value = target.type;
+                document.querySelector('#plant-quantity').value = target.quantity;
+                document.querySelector('#plant-status').value = target.status;
+                document.querySelector('#plant-form-title').textContent = 'Edit Data Tanaman';
+                document.querySelector('#btn-submit-plant').textContent = 'Perbarui Tanaman ✨';
+                const cancelBtn = document.querySelector('#btn-cancel-plant-edit');
+                if (cancelBtn) cancelBtn.style.display = 'inline-block';
+            });
+
+            card.querySelector('.btn-delete').addEventListener('click', async () => {
+                if (confirm(`Hapus tanaman ${plant.name}?`)) {
+                    try {
+                        await deletePlant(plant.id);
+                        renderPlantsCRUD();
+                    } catch (err) {
+                        alert(err.message);
+                    }
+                }
+            });
+        }
+
+        container.append(card);
+    });
+};
+
+===== FILE: ./assets/js/modules/validator.js =====
+const setFieldError = (inputElem, message) => {
+    if (!inputElem) return;
+    const formGroup = inputElem.closest('.form-group');
+    const errorElem = formGroup ? formGroup.querySelector('.error-text') : null;
+    if (errorElem) errorElem.textContent = message;
+    inputElem.classList.toggle('input-error', Boolean(message));
+};
+
+export const validateLoginForm = () => {
+    let isValid = true;
+
+    const usernameInput = document.querySelector('#login-username');
+    const passwordInput = document.querySelector('#login-password');
+
+    const username = usernameInput ? usernameInput.value.trim() : '';
+    const password = passwordInput ? passwordInput.value : '';
+
+    if (!username) {
+        setFieldError(usernameInput, 'Username wajib diisi.');
+        isValid = false;
+    } else {
+        setFieldError(usernameInput, '');
+    }
+
+    if (!password) {
+        setFieldError(passwordInput, 'Kata sandi wajib diisi.');
+        isValid = false;
+    } else {
+        setFieldError(passwordInput, '');
+    }
+
+    return isValid;
+};
+
+export const validateRegisterForm = () => {
+    let isValid = true;
+
+    const usernameInput = document.querySelector('#reg-username');
+    const emailInput = document.querySelector('#reg-email');
+    const passwordInput = document.querySelector('#reg-password');
+    const roleInput = document.querySelector('#reg-role');
+
+    const username = usernameInput ? usernameInput.value.trim() : '';
+    const email = emailInput ? emailInput.value.trim() : '';
+    const password = passwordInput ? passwordInput.value : '';
+    const role = roleInput ? roleInput.value : 'user';
+
+    // 1. Validasi Username (selaras dengan UserRegisterSchema Marshmallow)
+    if (!username) {
+        setFieldError(usernameInput, 'Username wajib diisi.');
+        isValid = false;
+    } else if (username.length < 4 || username.length > 30) {
+        setFieldError(usernameInput, 'Username harus 4 hingga 30 karakter.');
+        isValid = false;
+    } else if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+        setFieldError(usernameInput, 'Username hanya boleh huruf, angka, dan underscore (_).');
+        isValid = false;
+    } else if (['root', 'superuser', 'system'].includes(username.toLowerCase())) {
+        setFieldError(usernameInput, `Username '${username}' tidak diperbolehkan.`);
+        isValid = false;
+    } else {
+        setFieldError(usernameInput, '');
+    }
+
+    // 2. Validasi Email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email) {
+        setFieldError(emailInput, 'Alamat email wajib diisi.');
+        isValid = false;
+    } else if (!emailRegex.test(email)) {
+        setFieldError(emailInput, 'Format email tidak valid.');
+        isValid = false;
+    } else {
+        setFieldError(emailInput, '');
+    }
+
+    // 3. Validasi Password (minimal 8 karakter sesuai Marshmallow)
+    if (!password) {
+        setFieldError(passwordInput, 'Kata sandi wajib diisi.');
+        isValid = false;
+    } else if (password.length < 8) {
+        setFieldError(passwordInput, 'Password minimal harus 8 karakter.');
+        isValid = false;
+    } else {
+        setFieldError(passwordInput, '');
+    }
+
+    // 4. Validasi Role
+    if (roleInput) {
+        if (!['user', 'admin'].includes(role)) {
+            setFieldError(roleInput, "Role hanya boleh 'user' atau 'admin'.");
+            isValid = false;
+        } else {
+            setFieldError(roleInput, '');
+        }
+    }
+
+    return isValid;
+};
+
+export const validateLandForm = () => {
+    let isValid = true;
+
+    const landNameInput = document.querySelector('#land-name');
+    const soilTypeInput = document.querySelector('#soil-type');
+    const areaSizeInput = document.querySelector('#area-size');
+    const locationInput = document.querySelector('#location');
+
+    const landName = landNameInput ? landNameInput.value.trim() : '';
+    const soilType = soilTypeInput ? soilTypeInput.value.trim() : '';
+    const areaSize = areaSizeInput ? parseFloat(areaSizeInput.value) : NaN;
+    const location = locationInput ? locationInput.value.trim() : '';
+
+    if (!landName || landName.length < 3) {
+        setFieldError(landNameInput, 'Nama lahan wajib diisi (minimal 3 karakter).');
+        isValid = false;
+    } else {
+        setFieldError(landNameInput, '');
+    }
+
+    if (!soilType) {
+        setFieldError(soilTypeInput, 'Jenis tanah wajib dipilih.');
+        isValid = false;
+    } else {
+        setFieldError(soilTypeInput, '');
+    }
+
+    if (Number.isNaN(areaSize) || areaSize <= 0) {
+        setFieldError(areaSizeInput, 'Luas lahan harus berupa angka lebih dari 0.');
+        isValid = false;
+    } else {
+        setFieldError(areaSizeInput, '');
+    }
+
+    if (!location || location.length < 3) {
+        setFieldError(locationInput, 'Lokasi lahan wajib diisi (minimal 3 karakter).');
+        isValid = false;
+    } else {
+        setFieldError(locationInput, '');
+    }
+
+    return isValid;
+};
+
+===== FILE: ./crud.html =====
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Lahan - MyTani</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">🌱</span>
+                <h2>MyTani</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item"><span class="icon">📊</span> Dashboard</a>
+                <a href="lands.html" class="nav-item"><span class="icon">🌾</span> Kelola Lahan</a>
+                <a href="plants.html" class="nav-item"><span class="icon">🌿</span> Kelola Tanaman</a>
+                <a href="investments.html" class="nav-item"><span class="icon">💰</span> Pengajuan Investasi</a>
+                <a href="crud.html" class="nav-item active"><span class="icon">📝</span> CRUD Lahan</a>
+                <a href="profile.html" class="nav-item"><span class="icon">⚙️</span> Pengaturan</a>
+            </nav>
+            <div class="sidebar-user">
+                <div class="user-avatar">👤</div>
+                <div class="user-info">
+                    <h4 id="sidebar-user-name">Admin</h4>
+                    <p>Petani Moderen</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h1>CRUD Lahan</h1>
+            </header>
+
+            <section class="content-section card-form max-width-form">
+                <h2>Form Tambah Lahan Baru</h2>
+                <p class="subtitle">Isi detail informasi lahan baru yang akan ditambahkan ke dalam sistem.</p>
+
+                <form id="land-form">
+                    <div class="form-group">
+                        <label for="land-name">Nama Lahan *</label>
+                        <input type="text" id="land-name" placeholder="Contoh: Kebun Sawit Desa Maju" required>
+                        <small class="error-text"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="soil-type">Jenis Tanah *</label>
+                        <select id="soil-type" required>
+                            <option value="">Pilih Jenis Tanah</option>
+                            <option value="Alluvial">Alluvial</option>
+                            <option value="Latosol">Latosol</option>
+                            <option value="Regosol">Regosol</option>
+                            <option value="Tanah Humus">Tanah Humus</option>
+                        </select>
+                        <small class="error-text"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="area-size">Luas Lahan (Ha) *</label>
+                        <input type="number" step="0.1" id="area-size" placeholder="Contoh: 2.5" required>
+                        <small class="error-text"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="land-status">Status *</label>
+                        <select id="land-status" required>
+                            <option value="Aktif">Aktif</option>
+                            <option value="Butuh Perhatian">Butuh Perhatian</option>
+                        </select>
+                        <small class="error-text"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Lokasi Lahan *</label>
+                        <input type="text" id="location" placeholder="Contoh: Jl. Raya Pertanian KM 12, Desa Maju" required>
+                        <small class="error-text"></small>
+                    </div>
+
+                    <div class="form-actions">
+                        <a href="dashboard.html" class="btn btn-outline">Batal ✕</a>
+                        <button type="submit" class="btn btn-success">Simpan Data 💾</button>
+                    </div>
+                </form>
+
+                <div id="form-feedback" class="feedback-msg"></div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
+
+===== FILE: ./dashboard.html =====
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MyTani</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon" aria-hidden="true">🌱</span>
+                <h2>MyTani</h2>
+            </div>
+            <nav class="sidebar-nav" aria-label="Menu Utama">
+                <a href="dashboard.html" class="nav-item active"><span class="icon" aria-hidden="true">📊</span> Dashboard</a>
+                <a href="lands.html" class="nav-item"><span class="icon" aria-hidden="true">🌾</span> Kelola Lahan</a>
+                <a href="plants.html" class="nav-item"><span class="icon" aria-hidden="true">🌿</span> Kelola Tanaman</a>
+                <a href="investments.html" class="nav-item"><span class="icon" aria-hidden="true">💰</span> Pengajuan Investasi</a>
+            </nav>
+
+            <!-- Sidebar User Dinamis -->
+            <div class="sidebar-user">
+                <div class="sidebar-user-meta">
+                    <div class="user-avatar" aria-hidden="true">👤</div>
+                    <div class="user-info">
+                        <h4 id="sidebar-user-name">Memuat...</h4>
+                        <p>Petani Moderen</p>
+                    </div>
+                </div>
+                <a href="profile.html" title="Pengaturan Profil" aria-label="Pengaturan Profil" class="sidebar-settings-link">⚙️</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <h1>Dashboard Pertanian</h1>
+                <div class="topbar-right">
+                    <span id="realtime-date-badge" class="date-badge">Memuat tanggal...</span>
+                </div>
+            </header>
+
+            <!-- Banner Kunjungan -->
+            <section id="welcome-banner" class="welcome-banner is-hidden">
+                <div>
+                    <h2>Selamat datang kembali, <span id="user-display-name">Petani</span>!</h2>
+                    <p>Pantau kondisi lahan dan tanaman Anda secara real-time.</p>
+                </div>
+            </section>
+
+            <!-- Metrics Ringkasan -->
+            <section class="metrics-grid" aria-label="Ringkasan Statistik">
+                <div class="metric-card">
+                    <span class="metric-icon" aria-hidden="true">🌱</span>
+                    <div class="metric-info">
+                        <p class="label">Total Luas Lahan</p>
+                        <h3 id="metric-total-area">0 ha</h3>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-icon" aria-hidden="true">🌾</span>
+                    <div class="metric-info">
+                        <p class="label">Tanaman Aktif</p>
+                        <h3 id="metric-active-plants">0 Plot</h3>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-icon" aria-hidden="true">🛡️</span>
+                    <div class="metric-info">
+                        <p class="label">Kesehatan Tanaman</p>
+                        <h3 id="metric-plant-health">0%</h3>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-icon" aria-hidden="true">📍</span>
+                    <div class="metric-info">
+                        <p class="label">Peta Lahan</p>
+                        <h3 id="metric-locations">0 Lokasi</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEKSI 1: DAFTAR LAHAN -->
+            <section class="content-section section-spaced">
+                <div class="section-header">
+                    <h2>Daftar Lahan Terdaftar</h2>
+                    <div class="section-toolbar">
+                        <input type="search" id="search-land-input" class="toolbar-search" aria-label="Cari nama atau lokasi lahan" placeholder="Cari nama/lokasi lahan (400ms)...">
+                        <select id="land-per-page-select" class="toolbar-select" aria-label="Jumlah lahan per halaman">
+                            <option value="5">5 Item</option>
+                            <option value="10">10 Item</option>
+                            <option value="20">20 Item</option>
+                        </select>
+                        <div class="filter-buttons">
+                            <button type="button" class="btn-filter btn-filter-land active" data-filter="Semua">Semua</button>
+                            <button type="button" class="btn-filter btn-filter-land" data-filter="Aktif">Aktif</button>
+                            <button type="button" class="btn-filter btn-filter-land" data-filter="Butuh Perhatian">Butuh Perhatian</button>
+                        </div>
+                        <button type="button" id="btn-reset-land-filter" class="btn-filter btn-filter-reset">Reset Filter</button>
+                    </div>
+                </div>
+                <div id="land-card-container" class="cards-grid">
+                    <div class="skeleton-card" aria-hidden="true"></div>
+                    <div class="skeleton-card" aria-hidden="true"></div>
+                    <div class="skeleton-card" aria-hidden="true"></div>
+                </div>
+                <div class="pagination-bar">
+                    <span id="land-pagination-info">Halaman 1 dari 1 (Total: 0 item)</span>
+                    <div class="pagination-actions">
+                        <button type="button" id="btn-land-prev" class="btn-filter" disabled>&laquo; Sebelumnya</button>
+                        <button type="button" id="btn-land-next" class="btn-filter" disabled>Berikutnya &raquo;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEKSI 2: DAFTAR TANAMAN -->
+            <section class="content-section">
+                <div class="section-header">
+                    <h2>Daftar Tanaman Terdaftar</h2>
+                    <div class="section-toolbar">
+                        <input type="search" id="search-plant-input" class="toolbar-search" aria-label="Cari nama atau kategori tanaman" placeholder="Cari nama/kategori tanaman (400ms)...">
+                        <select id="plant-per-page-select" class="toolbar-select" aria-label="Jumlah tanaman per halaman">
+                            <option value="5">5 Item</option>
+                            <option value="10">10 Item</option>
+                            <option value="20">20 Item</option>
+                        </select>
+                        <div class="filter-buttons">
+                            <button type="button" class="btn-filter btn-filter-plant active" data-filter="Semua">Semua</button>
+                            <button type="button" class="btn-filter btn-filter-plant" data-filter="Baik">Baik</button>
+                            <button type="button" class="btn-filter btn-filter-plant" data-filter="Perlu Pupuk">Perlu Pupuk</button>
+                            <button type="button" class="btn-filter btn-filter-plant" data-filter="Terserang Hama">Terserang Hama</button>
+                        </div>
+                        <button type="button" id="btn-reset-plant-filter" class="btn-filter btn-filter-reset">Reset Filter</button>
+                    </div>
+                </div>
+                <div id="plant-dashboard-container" class="cards-grid">
+                    <div class="skeleton-card" aria-hidden="true"></div>
+                    <div class="skeleton-card" aria-hidden="true"></div>
+                    <div class="skeleton-card" aria-hidden="true"></div>
+                </div>
+                <div class="pagination-bar">
+                    <span id="plant-pagination-info">Halaman 1 dari 1 (Total: 0 item)</span>
+                    <div class="pagination-actions">
+                        <button type="button" id="btn-plant-prev" class="btn-filter" disabled>&laquo; Sebelumnya</button>
+                        <button type="button" id="btn-plant-next" class="btn-filter" disabled>Berikutnya &raquo;</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
+
+===== FILE: ./index.html =====
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyTani — Kemitraan & Investasi Lahan Pertanian</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="landing-page">
+    <!-- Top App Bar (MD3) -->
+    <header class="landing-header">
+        <div class="landing-container landing-header-inner">
+            <a href="index.html" class="brand landing-brand">
+                <span class="brand-icon">🌱</span>
+                <h2>MyTani</h2>
+            </a>
+            <nav class="landing-nav">
+                <a href="#cara-kerja" class="landing-nav-link">Cara Kerja</a>
+                <a href="#katalog-lahan" class="landing-nav-link">Lahan Terbuka</a>
+            </nav>
+            <div class="landing-actions">
+                <a href="login.html" class="btn btn-outline">Masuk</a>
+                <a href="register.html" class="btn btn-success">Daftar Investor</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="landing-hero">
+            <div class="landing-container">
+                <div class="hero-card">
+                    <div class="hero-copy">
+                        <span class="hero-eyebrow">Kemitraan Pertanian Transparan</span>
+                        <h1>Danai Lahan Produktif, Pantau Penanaman Secara Langsung.</h1>
+                        <p>
+                            MyTani menghubungkan <strong>Investor</strong> dengan <strong>Pemilik Lahan</strong>.
+                            Pilih lahan potensial yang dibuka admin, salurkan investasi Anda, dan pantau saat pemilik lahan mulai menanami komoditas pilihan.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="register.html" class="btn btn-success btn-lg">Mulai Investasi</a>
+                            <a href="#katalog-lahan" class="btn btn-tonal btn-lg">Lihat Katalog Lahan</a>
+                        </div>
+                    </div>
+                    <div class="hero-stats" id="landing-hero-stats">
+                        <div class="hero-stat-card">
+                            <strong id="stat-total-lands">3 Lahan</strong>
+                            <span>Lahan terdaftar siap kemitraan</span>
+                        </div>
+                        <div class="hero-stat-card">
+                            <strong id="stat-total-area">10.5 Ha</strong>
+                            <span>Total luas lahan dikelola</span>
+                        </div>
+                        <div class="hero-stat-card">
+                            <strong id="stat-active-planting">1 Aktif Ditanam</strong>
+                            <span>Progres penanaman terpantau</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cara Kerja -->
+        <section class="landing-section" id="cara-kerja">
+            <div class="landing-container">
+                <div class="landing-section-head">
+                    <h2>Alur Kemitraan MyTani</h2>
+                    <p>Tiga langkah sederhana dari pemilihan lahan hingga komoditas mulai ditanam.</p>
+                </div>
+                <div class="steps-grid">
+                    <article class="step-card">
+                        <span class="step-number">1</span>
+                        <h3>Pilih Lahan Potensial</h3>
+                        <p>Jelajahi daftar lahan milik admin lengkap dengan informasi luas, jenis tanah, lokasi, dan target pendanaan.</p>
+                    </article>
+                    <article class="step-card">
+                        <span class="step-number">2</span>
+                        <h3>Salurkan Investasi</h3>
+                        <p>Masuk sebagai Investor, tentukan nominal dana, dan kirimkan pengajuan investasi melalui dashboard investor.</p>
+                    </article>
+                    <article class="step-card">
+                        <span class="step-number">3</span>
+                        <h3>Pemilik Mulai Menanam</h3>
+                        <p>Admin menyetujui investasi yang masuk dan langsung memulai penanaman komoditas yang statusnya dapat Anda pantau.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Katalog Lahan Publik -->
+        <section class="landing-section" id="katalog-lahan">
+            <div class="landing-container">
+                <div class="landing-section-head landing-head-row">
+                    <div>
+                        <h2>Lahan Tersedia untuk Pendanaan</h2>
+                        <p>Daftar lahan yang dibuka oleh pemilik lahan untuk kemitraan investasi.</p>
+                    </div>
+                    <a href="register.html" class="btn btn-outline">Masuk untuk Investasi</a>
+                </div>
+                <div class="cards-grid" id="public-lands-container"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="landing-footer">
+        <div class="landing-container landing-footer-inner">
+            <span>© 2026 MyTani — Platform Kemitraan & Investasi Pertanian</span>
+            <!-- <a href="login.html" class="landing-footer-link">Masuk Portal</a> -->
+        </div>
+    </footer>
+
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
+
+===== FILE: ./investments.html =====
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengajuan Investasi - MyTani</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="admin-investments-page">
+    <div class="app-layout">
+        <!-- Sidebar Navigation (disamakan dengan dashboard.html) -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">🌱</span>
+                <h2>MyTani</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item"><span class="icon">📊</span> Dashboard</a>
+                <a href="lands.html" class="nav-item"><span class="icon">🌾</span> Kelola Lahan</a>
+                <a href="plants.html" class="nav-item"><span class="icon">🌿</span> Kelola Tanaman</a>
+                <a href="investments.html" class="nav-item active"><span class="icon">💰</span> Pengajuan Investasi</a>
+            </nav>
+
+            <div class="sidebar-user">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-info">
+                        <h4 id="sidebar-user-name"></h4>
+                        <p>Petani Moderen</p>
+                    </div>
+                </div>
+                <a href="profile.html" title="Pengaturan Profil" style="font-size: 1.2rem; text-decoration: none;">⚙️</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>Pengajuan Investasi Masuk</h1>
+                    <p style="margin-top: 4px; color: var(--color-text-muted); font-size: 0.9rem;">
+                        Setujui pengajuan investor dan lanjutkan koordinasi melalui WhatsApp.
+                    </p>
+                </div>
+                <div class="topbar-right">
+                    <span id="realtime-date-badge" class="date-badge">Memuat tanggal...</span>
+                </div>
+            </header>
+
+            <section class="content-section">
+                <div class="table-wrap">
+                    <table class="m3-table">
+                        <thead>
+                            <tr>
+                                <th>Investor</th>
+                                <th>No. WhatsApp</th>
+                                <th>Lahan</th>
+                                <th>Nominal</th>
+                                <th>Catatan</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-investments-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
+
+===== FILE: ./investor.html =====
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Investor - MyTani</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="investor-page" class="investor-shell">
+    <!-- NAVBAR -->
+    <header class="landing-header">
+        <div class="landing-container landing-header-inner">
+            <a href="investor.html" class="brand landing-brand">
+                <div class="brand-icon">🌱</div>
+                <h2>MyTani</h2>
+            </a>
+
+            <nav class="landing-nav investor-nav">
+                <a href="#portfolio-section" class="landing-nav-link active">Portofolio Saya</a>
+                <a href="#lands-section" class="landing-nav-link">Lahan Terbuka</a>
+                <a href="profile.html" class="landing-nav-link">profile</a>
+            </nav>
+
+            <div class="investor-user-bar">
+                <span id="realtime-date-badge" class="investor-date-chip">-</span>
+                <a href="profile.html" id="user-display-name" class="investor-user-chip">Investor</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="landing-container investor-main">
+        <!-- PORTOFOLIO INVESTASI SAYA -->
+        <section id="portfolio-section" class="investor-section">
+            <div class="investor-card-surface">
+                <div class="section-header">
+                    <div>
+                        <h2>Portofolio Investasi Saya</h2>
+                        <p>Pantau status persetujuan admin dan komoditas yang mulai ditanam.</p>
+                    </div>
+                </div>
+
+                <div class="investor-summary-strip">
+                    <div class="inv-summary-item">
+                        <span class="inv-summary-label">Total Investasi</span>
+                        <strong id="investor-total-amount">Rp 0</strong>
+                    </div>
+                    <div class="inv-summary-divider"></div>
+                    <div class="inv-summary-item">
+                        <span class="inv-summary-label">Total Transaksi</span>
+                        <strong id="investor-total-count">0 Transaksi</strong>
+                    </div>
+                    <div class="inv-summary-divider"></div>
+                    <div class="inv-summary-item">
+                        <span class="inv-summary-label">Lahan Disetujui</span>
+                        <strong id="investor-planting-count">0 Lahan</strong>
+                    </div>
+                </div>
+
+                <div class="table-wrap investor-table-wrap">
+                    <table class="m3-table">
+                        <thead>
+                            <tr>
+                                <th>Lahan</th>
+                                <th>Nominal</th>
+                                <th>Tanggal</th>
+                                <th>Status</th>
+                                <th>Komoditas Ditanam</th>
+                            </tr>
+                        </thead>
+                        <tbody id="investor-portfolio-tbody">
+                            <tr>
+                                <td colspan="5" class="table-empty-cell">
+                                    Belum ada investasi. Pilih lahan di bawah untuk mulai mendanai.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAHAN SIAP DIDANAI -->
+        <section id="lands-section" class="investor-section">
+            <div class="section-header">
+                <div>
+                    <h2>Lahan Siap Didanai</h2>
+                    <p>Pilih lahan potensial untuk mulai bermitra dengan pemilik lahan.</p>
+                </div>
+
+                <div class="filter-buttons">
+                    <button type="button" class="btn-filter btn-inv-filter active" data-filter="Semua">Semua</button>
+                    <button type="button" class="btn-filter btn-inv-filter" data-filter="Aktif">Aktif</button>
+                    <button type="button" class="btn-filter btn-inv-filter" data-filter="Nonaktif">Nonaktif</button>
+                </div>
+            </div>
+
+            <div class="investor-toolbar">
+                <input
+                    type="text"
+                    id="investor-search-input"
+                    class="investor-control-input"
+                    placeholder="Cari nama/lokasi lahan..."
+                >
+                <select id="investor-per-page-select" class="investor-control-select">
+                    <option value="5">5 Item</option>
+                    <option value="10">10 Item</option>
+                    <option value="20">20 Item</option>
+                </select>
+                <button type="button" id="btn-inv-reset" class="btn-filter">Reset</button>
+            </div>
+
+            <div id="investor-lands-container" class="investor-lands-grid"></div>
+
+            <div class="investor-pagination">
+                <span id="investor-pagination-info" class="investor-pagination-info">Halaman 1 dari 1 (Total: 0 item)</span>
+                <div class="investor-pagination-actions">
+                    <button type="button" id="btn-inv-prev" class="btn-filter" disabled>&laquo; Sebelumnya</button>
+                    <button type="button" id="btn-inv-next" class="btn-filter" disabled>Berikutnya &raquo;</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL PENGAJUAN INVESTASI -->
+    <div id="invest-modal" class="modal-backdrop">
+        <div class="modal-card">
+            <h3>Ajukan Investasi Lahan</h3>
+            <p id="invest-modal-land" class="modal-subtitle">Lahan tujuan: -</p>
+
+            <form id="invest-form">
+                <input type="hidden" id="invest-land-id">
+
+                <div class="form-group">
+                    <label for="invest-amount">Nominal Investasi (Rp)</label>
+                    <input
+                        type="number"
+                        id="invest-amount"
+                        min="100000"
+                        step="50000"
+                        placeholder="Contoh: 1000000"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="invest-notes">Catatan untuk Pemilik Lahan (Opsional)</label>
+                    <textarea
+                        id="invest-notes"
+                        rows="3"
+                        placeholder="Contoh: Titip tanam padi organik..."
+                    ></textarea>
+                </div>
+
+                <div id="invest-form-feedback" class="feedback-msg"></div>
+
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-invest" class="btn btn-tonal">Batal</button>
+                    <button type="submit" class="btn btn-success">Kirim Pengajuan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
+
+===== FILE: ./lands.html =====
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Lahan - MyTani</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">🌱</span>
+                <h2>MyTani</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item"><span class="icon">📊</span> Dashboard</a>
+                <a href="lands.html" class="nav-item active"><span class="icon">🌾</span> Kelola Lahan</a>
+                <a href="plants.html" class="nav-item"><span class="icon">🌿</span> Kelola Tanaman</a>
+                <a href="investments.html" class="nav-item"><span class="icon">💰</span> Pengajuan Investasi</a>
+            </nav>
+
+            <div class="sidebar-user" style="display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-info">
+                        <h4 id="sidebar-user-name"></h4>
+                        <p>Petani Moderen</p>
+                    </div>
+                </div>
+                <a href="profile.html" title="Pengaturan Profil" style="font-size: 1.2rem; text-decoration: none;">⚙️</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <h1>Kelola Data Lahan Pertanian</h1>
+                <div class="topbar-right">
+                    <span id="realtime-date-badge" class="date-badge">Memuat tanggal...</span>
+                </div>
+            </header>
+
+            <!-- Form Tambah / Edit Lahan -->
+            <section class="content-section" style="margin-bottom: 25px;">
+                <div class="section-header">
+                    <h2 id="form-title">Tambah Lahan Baru</h2>
+                </div>
+                <form id="land-form" novalidate autocomplete="off" class="max-width-form">
+                    <input type="hidden" id="edit-land-id" value="">
+
+                    <div class="form-group">
+                        <label for="land-name">Nama Lahan</label>
+                        <input type="text" id="land-name" placeholder="Masukkan nama lahan" autocomplete="off">
+                        <small class="error-text"></small>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="soil-type">Jenis Tanah</label>
+                            <div class="select-with-action">
+                                <select id="soil-type">
+                                    <option value="">Memuat jenis tanah...</option>
+                                </select>
+                                <button type="button" id="btn-open-soil-modal" class="btn btn-outline btn-add-option" title="Tambah Jenis Tanah Baru">
+                                    + Tambah
+                                </button>
+                            </div>
+                            <small class="error-text"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="area-size">Luas Lahan (Hektar)</label>
+                            <input type="number" id="area-size" step="0.1" placeholder="Masukkan luas lahan" autocomplete="off">
+                            <small class="error-text"></small>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="land-status">Status Lahan</label>
+                            <select id="land-status">
+                                <option value="Aktif">Aktif</option>
+                                <option value="Butuh Perhatian">Butuh Perhatian</option>
+                            </select>
+                            <small class="error-text"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Lokasi Lahan</label>
+                            <input type="text" id="location" placeholder="Masukkan lokasi lahan" autocomplete="off">
+                            <small class="error-text"></small>
+                        </div>
+                    </div>
+
+                    <div class="form-actions" style="display: flex; gap: 10px;">
+                        <button type="submit" id="btn-submit-land" class="btn btn-success">Simpan Data Lahan</button>
+                        <button type="button" id="btn-cancel-edit" class="btn btn-outline" style="display: none;">Batal Edit</button>
+                    </div>
+                </form>
+                <div id="form-feedback" class="feedback-msg"></div>
+            </section>
+
+            <!-- Daftar Lahan -->
+            <section class="content-section">
+                <div class="section-header">
+                    <h2>Daftar Lahan Terdaftar</h2>
+                </div>
+                <div id="land-crud-container" class="land-grid">
+                    <!-- Kartu Lahan CRUD akan dirender di sini -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+        <!-- Modal Tambah Jenis Tanah -->
+    <div id="soil-type-modal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Tambah Jenis Tanah Baru</h3>
+                <button type="button" id="btn-close-soil-modal" class="btn-icon-close" aria-label="Tutup">&times;</button>
+            </div>
+            <form id="soil-type-form" novalidate autocomplete="off">
+                <div class="form-group">
+                    <label for="new-soil-type-name">Nama Jenis Tanah</label>
+                    <input type="text" id="new-soil-type-name" placeholder="Contoh: Gambut / Tanah Rawa" maxlength="50">
+                    <small class="error-text" id="soil-type-error"></small>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-soil-modal" class="btn btn-outline">Batal</button>
+                    <button type="submit" id="btn-save-soil-type" class="btn btn-success">Simpan</button>
+                </div>
+            </form>
+            <div id="soil-type-feedback" class="feedback-msg"></div>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
+
+===== FILE: ./login.html =====
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - MyTani</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="brand auth-brand">
+            <span class="brand-icon">🌱</span>
+            <h2>MyTani</h2>
+        </div>
+
+        <form id="login-form" novalidate autocomplete="off">
+            <div class="form-group">
+                <label for="login-username">Username *</label>
+                <input type="text" id="login-username" placeholder="Masukkan username akun Anda" autocomplete="off">
+                <small class="error-text"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="login-password">Kata Sandi *</label>
+                <input type="password" id="login-password" placeholder="Masukkan kata sandi" autocomplete="off">
+                <small class="error-text"></small>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-block" style="margin-top: 10px;">Masuk Ke Sistem</button>
+
+            <div id="form-feedback" class="feedback-msg"></div>
+        </form>
+
+        <div class="auth-footer">
+            Belum memiliki akun? <a href="register.html">Daftar Akun Baru</a>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
+
+===== FILE: ./plants.html =====
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Tanaman - MyTani</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">🌱</span>
+                <h2>MyTani</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item"><span class="icon">📊</span> Dashboard</a>
+                <a href="lands.html" class="nav-item"><span class="icon">🌾</span> Kelola Lahan</a>
+                <a href="plants.html" class="nav-item active"><span class="icon">🌿</span> Kelola Tanaman</a>
+                <a href="investments.html" class="nav-item"><span class="icon">💰</span> Pengajuan Investasi</a>
+            </nav>
+
+            <div class="sidebar-user" style="display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-info">
+                        <h4 id="sidebar-user-name"></h4>
+                        <p>Petani Moderen</p>
+                    </div>
+                </div>
+                <a href="profile.html" title="Pengaturan Profil" style="font-size: 1.2rem; text-decoration: none;">⚙️</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <h1>Kelola Data Tanaman & Plot</h1>
+                <div class="topbar-right">
+                    <span id="realtime-date-badge" class="date-badge">Memuat tanggal...</span>
+                </div>
+            </header>
+
+            <!-- PILIHAN MODE PENAMBAHAN DATA -->
+            <section class="content-section" style="margin-bottom: 25px;">
+                <div class="section-header">
+                    <h2>Pilih Mode Penambahan Data</h2>
+                    <div class="filter-buttons">
+                        <button id="btn-mode-regular" class="btn-filter active">Tambah Tanaman</button>
+                        <button id="btn-mode-atomic" class="btn-filter">Tambah Tanaman + Lahan Baru</button>
+                    </div>
+                </div>
+
+                <!-- MODE 1: FORM REGULAR (Lahan Eksisting) -->
+                <div id="wrapper-regular-form">
+                    <div class="section-header">
+                        <h2 id="plant-form-title">Tambah Tanaman Baru</h2>
+                    </div>
+                    <form id="plant-form" novalidate autocomplete="off" class="max-width-form">
+                        <input type="hidden" id="edit-plant-id" value="">
+
+                        <div class="form-group">
+                            <label for="plant-land-id">Pilih Lahan Pertanian (Foreign Key)</label>
+                            <select id="plant-land-id">
+                                <option value="">-- Pilih Lahan --</option>
+                            </select>
+                            <small class="error-text"></small>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label for="plant-name">Nama Tanaman / Komoditas</label>
+                                <input type="text" id="plant-name" placeholder="Masukkan nama tanaman" autocomplete="off">
+                                <small class="error-text"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="plant-type">Kategori Tanaman</label>
+                                <select id="plant-type">
+                                    <option value="Pangan">Tanaman Pangan</option>
+                                    <option value="Hortikultura">Hortikultura</option>
+                                    <option value="Perkebunan">Perkebunan</option>
+                                </select>
+                                <small class="error-text"></small>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label for="plant-quantity">Jumlah Plot / Pohon</label>
+                                <input type="number" id="plant-quantity" placeholder="Masukkan jumlah tanaman" autocomplete="off">
+                                <small class="error-text"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="plant-status">Kondisi Pertumbuhan</label>
+                                <select id="plant-status">
+                                    <option value="Baik">Baik & Subur</option>
+                                    <option value="Perlu Pupuk">Perlu Pemupukan</option>
+                                    <option value="Terserang Hama">Terserang Hama</option>
+                                </select>
+                                <small class="error-text"></small>
+                            </div>
+                        </div>
+
+                        <div class="form-actions" style="display: flex; gap: 10px;">
+                            <button type="submit" id="btn-submit-plant" class="btn btn-success">Simpan Data Tanaman</button>
+                            <button type="button" id="btn-cancel-plant-edit" class="btn btn-outline" style="display: none;">Batal Edit</button>
+                        </div>
+                    </form>
+                    <div id="plant-form-feedback" class="feedback-msg"></div>
+                </div>
+
+                <!-- MODE 2: FORM ATOMIK (Lahan Baru + Tanaman Baru Sekaligus) -->
+                <div id="wrapper-atomic-form" style="display: none;">
+                    <div class="section-header">
+                        <h2>Buka Lahan Baru & Tanaman Pertama (Proses Atomik)</h2>
+                    </div>
+                    <form id="atomic-plant-form" novalidate autocomplete="off" class="max-width-form">
+
+                        <!-- SUB-SECTION 1: DATA LAHAN BARU -->
+                        <fieldset style="border: 1px solid var(--color-border); border-radius: 8px; padding: 15px; margin-bottom: 20px; background: #FAFCF8;">
+                            <legend style="font-weight: bold; color: var(--color-primary-dark); padding: 0 6px;">1. Detail Informasi Lahan Baru</legend>
+
+                            <div class="form-group">
+                                <label for="atomic-land-name">Nama Lahan Baru</label>
+                                <input type="text" id="atomic-land-name" placeholder="Contoh: Kebun Melon Cluring" autocomplete="off">
+                                <small class="error-text"></small>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div class="form-group">
+                                    <label for="atomic-soil-type">Jenis Tanah</label>
+                                    <select id="atomic-soil-type">
+                                        <option value="Andosol">Andosol / Tanah vulkanik/gunung berapi (subur)</option>
+                                        <option value="Regosol">Regosol / Tanah muda/berpasir (kasar)</option>
+                                        <option value="Alluvial">Alluvial / Tanah endapan sungai (subur)</option>
+                                        <option value="Latosol">Latosol / Tanah merah (kurang subur)</option>
+                                        <option value="Grumosol">Grumosol / Tanah lempung (liat, mengembang)</option>
+                                    </select>
+                                    <small class="error-text"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="atomic-area-size">Luas Lahan (Hektar)</label>
+                                    <input type="number" id="atomic-area-size" step="0.1" placeholder="Masukkan luas lahan" autocomplete="off">
+                                    <small class="error-text"></small>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="atomic-location">Lokasi Lahan</label>
+                                <input type="text" id="atomic-location" placeholder="Masukkan lokasi lahan" autocomplete="off">
+                                <small class="error-text"></small>
+                            </div>
+                        </fieldset>
+
+                        <!-- SUB-SECTION 2: DATA TANAMAN PERTAMA -->
+                        <fieldset style="border: 1px solid var(--color-border); border-radius: 8px; padding: 15px; margin-bottom: 20px; background: #FAFCF8;">
+                            <legend style="font-weight: bold; color: var(--color-primary-dark); padding: 0 6px;">2. Detail Tanaman Pertama</legend>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div class="form-group">
+                                    <label for="atomic-plant-name">Nama Tanaman / Komoditas</label>
+                                    <input type="text" id="atomic-plant-name" placeholder="Masukkan nama tanaman" autocomplete="off">
+                                    <small class="error-text"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="atomic-plant-type">Kategori Tanaman</label>
+                                    <select id="atomic-plant-type">
+                                        <option value="Hortikultura">Hortikultura</option>
+                                        <option value="Pangan">Tanaman Pangan</option>
+                                        <option value="Perkebunan">Perkebunan</option>
+                                    </select>
+                                    <small class="error-text"></small>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="atomic-plant-quantity">Jumlah Plot / Batang</label>
+                                <input type="number" id="atomic-plant-quantity" placeholder="Masukkan jumlah tanaman" autocomplete="off">
+                                <small class="error-text"></small>
+                            </div>
+                        </fieldset>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Simpan Lahan & Tanaman</button>
+                        </div>
+                    </form>
+                    <div id="atomic-form-feedback" class="feedback-msg"></div>
+                </div>
+            </section>
+
+            <!-- Daftar Tanaman Terdaftar -->
+            <section class="content-section">
+                <div class="section-header">
+                    <h2>Daftar Tanaman Terdaftar</h2>
+                </div>
+                <div id="plant-crud-container" class="land-grid">
+                    <!-- Kartu Tanaman CRUD akan dirender di sini -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
+
+===== FILE: ./profile.html =====
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan Profil & Akun - MyTani</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="profile-shell">
+    <main class="profile-container">
+        <header class="profile-topbar">
+            <div class="profile-topbar-left">
+                <a href="investor.html" id="btn-back-profile" class="btn-back-icon" aria-label="Kembali" title="Kembali">←</a>
+                <h1>Pengaturan Profil & Akun</h1>
+            </div>
+            <span id="realtime-date-badge" class="investor-date-chip">-</span>
+        </header>
+
+        <!-- Kartu Profil & Form Edit -->
+        <section class="content-section profile-card-header">
+            <div class="profile-header" id="profile-display-mode">
+                <div class="profile-avatar">👨‍🌾</div>
+                <div class="profile-meta">
+                    <h2 id="profile-name">Pengguna</h2>
+                    <p id="profile-email">email@contoh.com</p>
+                </div>
+                <button type="button" id="btn-toggle-edit" class="btn btn-outline btn-edit-profile">Edit Profil</button>
+            </div>
+
+            <form id="profile-edit-form" class="profile-edit-form" style="display: none;">
+                <div class="form-group">
+                    <label for="edit-username">Username</label>
+                    <input type="text" id="edit-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-user-email">Alamat Email</label>
+                    <input type="email" id="edit-user-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-user-phone">Nomor WhatsApp / Telepon</label>
+                    <input type="tel" id="edit-user-phone" placeholder="Contoh: 081234567890">
+                </div>
+                <div id="profile-form-feedback" class="feedback-msg" style="display: none;"></div>
+                <div class="form-actions">
+                    <button type="button" id="btn-cancel-profile-edit" class="btn btn-outline">Batal</button>
+                    <button type="submit" class="btn btn-success">Simpan Perubahan</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Pengaturan -->
+        <section class="content-section">
+            <div class="settings-section">
+                <h3>PENGATURAN PROFIL</h3>
+                <div class="setting-item no-border">
+                    <div>
+                        <h4>Informasi Akun</h4>
+                        <p id="profile-info-sub">Email: - • Role: -</p>
+                    </div>
+                    <span class="setting-chevron">›</span>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>NOTIFIKASI</h3>
+                <div class="setting-item">
+                    <div>
+                        <h4>Notifikasi Panen</h4>
+                        <p>Pengingat estimasi waktu panen & jadwal perawatan tanaman</p>
+                    </div>
+                    <input type="checkbox" class="setting-checkbox" checked>
+                </div>
+                <div class="setting-item no-border">
+                    <div>
+                        <h4>Notifikasi Cuaca</h4>
+                        <p>Peringatan potensi cuaca ekstrem & estimasi curah hujan</p>
+                    </div>
+                    <input type="checkbox" class="setting-checkbox" checked>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>AKUN & APLIKASI</h3>
+                <div class="setting-item no-border">
+                    <div>
+                        <h4>Bahasa</h4>
+                        <p>Bahasa Indonesia</p>
+                    </div>
+                    <span class="badge badge-lang">ID</span>
+                </div>
+            </div>
+
+            <a href="index.html" id="btn-logout" class="btn btn-danger btn-block btn-logout">Keluar Akun</a>
+        </section>
+    </main>
+
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
+
+===== FILE: ./README.md =====
+#  MyTani — Aplikasi Manajemen Lahan & Tanaman Pertanian (Pertemuan 12)
+
+Aplikasi web manajemen lahan dan tanaman pertanian berbasis arsitektur **ES6+ Modular JavaScript**, **HTML5 Semantik**, dan **CSS3 Modular** yang terintegrasi dengan layanan REST API Python Flask (`http://127.0.0.1:5000/api/v1`).
+
+Pada **Pertemuan 12 (Dasar Pemrograman Frontend — KK112104)**, proyek ini ditingkatkan dengan tiga fitur utama:
+1. **Validasi Input Sisi Klien (*Client-Side Validation*)** sebagai lapisan pertahanan pertama sebelum mengirimkan permintaan HTTP `POST`/`PUT` ke server.
+2. **Persistensi State Aplikasi via Web Storage API (`localStorage`)** yang dilindungi blok `try-catch` agar kata kunci pencarian dan batas paginasi (`per_page`) tetap bertahan saat halaman dimuat ulang (*Refresh* `F5`).
+3. **Optimasi Pencarian Real-Time (*Debouncing* 400 ms)** menggunakan *Higher-Order Function* berbasis *closure* `setTimeout` dan `clearTimeout` untuk menekan lonjakan permintaan jaringan (*request flooding*).
+
+---
+
+##  Struktur Direktori Proyek
+
+```text
+tugas-pertemuan-12/
+├── assets/
+│   ├── css/
+│   │   └── style.css                 # Styling layout, badge status, & highlight input invalid (.input-invalid)
+│   └── js/
+│       ├── modules/
+│       │   ├── api_service.js        # Layanan Fetch API Envelope, JWT Bearer Header & Manajemen Sesi
+│       │   ├── dateTime_service.js   # Pemformatan tanggal & waktu real-time pada dashboard
+│       │   ├── land_service.js       # Layanan CRUD Lahan & referensi seluruh lahan (allLandsCache)
+│       │   ├── plant_service.js      # Layanan CRUD Tanaman & Transaksi Atomik Lahan + Tanaman
+│       │   ├── state_ui.js           # Manajemen UI States (Loading Spinner, Empty State & Error Retry)
+│       │   ├── storage_validator.js  # [BARU Pertemuan 12] Validasi Client-Side, Web Storage & Debounce Utility
+│       │   ├── ui_renderer.js        # Rendering kartu dashboard, metrik ringkasan & tabel CRUD
+│       │   └── validator.js          # Validasi formulir autentikasi (Login & Register)
+│       └── main.js                   # [UPDATE Pertemuan 12] Integrasi validasi form, persistensi state & debounce
+├── crud.html                         # Halaman antarmuka pengelolaan data terpadu
+├── dashboard.html                    # [UPDATE Pertemuan 12] Live Search (400ms), selector per_page & paginasi
+├── index.html                        # Halaman Login JWT
+├── lands.html                        # [UPDATE Pertemuan 12] Form CRUD Lahan dengan validasi client-side
+├── plants.html                       # [UPDATE Pertemuan 12] Form Tanaman Reguler & Atomik dengan validasi client-side
+├── profile.html                      # Halaman profil pengguna & edit profil
+├── register.html                     # Halaman registrasi akun (Role User / Admin)
+└── README.md                         # Dokumentasi proyek & bukti pengujian Browser DevTools
+```
+
+---
+
+##  Rincian Fitur Pertemuan 12 (`assets/js/modules/storage_validator.js`)
+
+### 1. Validasi Input Client-Side
+* **Formulir Kelola Lahan (`validateLandFormClient`)**: Memvalidasi nama lahan minimal 3 karakter (setelah `.trim()`), luas lahan berupa angka valid $> 0\text{ Ha}$, serta lokasi lahan minimal 3 karakter.
+* **Formulir Kelola Tanaman Reguler & Atomik (`validatePlantFormClient` & `validateAtomicFormClient`)**: Memastikan lahan induk dipilih, nama tanaman minimal 3 karakter, dan jumlah plot/batang berupa bilangan bulat valid $\ge 1$.
+* **Umpan Balik Visual & Aksesibilitas**: Menambahkan kelas `.input-invalid`, menyetel atribut `aria-invalid="true"`, menampilkan pesan galat di bawah kolom terkait, serta memindahkan fokus kursor otomatis ke kolom galat pertama.
+
+### 2. Persistensi Web Storage (`localStorage`)
+Menyimpan state pencarian dan paginasi menggunakan prefix khusus aplikasi MyTani di dalam blok `try-catch`:
+* `mytani_land_last_search` — Kata kunci pencarian terakhir pada daftar lahan.
+* `mytani_land_per_page` — Preferensi jumlah baris lahan per halaman (`5`, `10`, atau `20` item).
+* `mytani_plant_last_search` — Kata kunci pencarian terakhir pada daftar tanaman.
+* `mytani_plant_per_page` — Preferensi jumlah baris tanaman per halaman (`5`, `10`, atau `20` item).
+
+### 3. Optimasi Pencarian Real-Time (`debounce`)
+* Menggunakan fungsi `debounce(callbackFn, 400)` pada event `input` kolom pencarian lahan dan tanaman di `dashboard.html`.
+* Selama pengguna mengetik cepat di bawah jeda $400\text{ ms}$, timer sebelumnya dibatalkan melalui `clearTimeout()` sehingga server backend hanya menerima **1 kali request `HTTP GET`** setelah pengguna selesai mengetik.
+
+---
+
+##  Prosedur Pengujian & Bukti Inspeksi Browser DevTools
+
+| No | Skenario Uji | Langkah Pengujian | Hasil yang Diharapkan |
+| :-: | :--- | :--- | :--- |
+| 1 | **Validasi Input Sisi Klien** | Kosongkan input atau masukkan luas `0` / nama `< 3` huruf pada form Lahan/Tanaman, lalu klik tombol **Simpan**. | Pesan error merah muncul tepat di bawah kolom input tidak valid; tab **Network** mencatat **0 request `POST`**. |
+| 2 | **Persistensi `localStorage`** | Ketik kata kunci pencarian (misal `Kopi`) dan pilih `10 Item` per halaman, lalu tekan **Refresh (`F5`)**. | Kolom pencarian tetap terisi `Kopi`, dropdown tetap `10 Item`, dan hasil filter langsung dimuat otomatis. |
+| 3 | **Efisiensi Debounce (`400ms`)** | Buka tab **Network (Fetch/XHR)**, ketik kata kunci pencarian secara cepat dalam satu tarikan ketikan. | Hanya terkirim **1 request `HTTP GET`** (`?search=...`) setelah jeda $400\text{ ms}$ berhenti mengetik. |
+| 4 | **Reset Filter & Storage** | Klik tombol **Reset Filter**, lalu tekan **Refresh (`F5`)**. | Key pencarian di `localStorage` dikosongkan (`""`) dan seluruh data kembali tampil utuh. |
+
+
+##  Cara Menjalankan Proyek
+
+1. Pastikan server **Backend Flask MyTani** sudah berjalan pada `http://127.0.0.1:5000` dengan konfigurasi `ALLOWED_ORIGINS=http://127.0.0.1:5500,http://localhost:5500`.
+2. Buka folder `tugas-pertemuan-12/` menggunakan Visual Studio Code.
+3. Jalankan `index.html` melalui ekstensi **Live Server** pada port **`5500`** (`http://127.0.0.1:5500/index.html`).
+4. Login menggunakan akun terdaftar (`admin` atau `user`) untuk mengakses halaman Dashboard dan fitur pengelolaan data.
+
+---
+
+**Disusun oleh:** M N Jamal Thaariq (`1125102212` — Kelas `SP3`)  
+**Program Studi:** S1 Teknik Informatika — STIKOM PGRI Banyuwangi (2026)
+
+===== FILE: ./register.html =====
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun - MyTani</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="auth-body">
+    <main class="auth-container">
+        <div class="auth-card">
+            <a href="index.html" class="brand auth-brand">
+                <span class="brand-icon">🌱</span>
+                <h2>MyTani</h2>
+            </a>
+
+            <!-- Segmented Button Role (Client vs Admin) -->
+            <div class="role-segmented" role="group" aria-label="Pilih peran akun">
+                <button type="button" class="role-seg-btn active" data-role="user">Client</button>
+                <button type="button" class="role-seg-btn" data-role="admin">Admin</button>
+            </div>
+            <p class="role-hint" id="role-hint">Daftar sebagai <strong>Client / Investor</strong> untuk mendanai lahan.</p>
+
+            <form id="register-form" novalidate>
+                <input type="hidden" id="reg-role" value="user">
+
+                <div class="form-group">
+                    <label for="reg-username">Username *</label>
+                    <input type="text" id="reg-username" placeholder="4–30 karakter (huruf, angka, underscore)" required>
+                    <small id="username-error" class="error-text" style="display:none;"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-email">Alamat Email *</label>
+                    <input type="email" id="reg-email" placeholder="Masukkan alamat email aktif" required>
+                    <small id="email-error" class="error-text" style="display:none;"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-phone">Nomor WhatsApp / Telepon *</label>
+                    <input type="tel" id="reg-phone" placeholder="Contoh: 081234567890" required>
+                    <small id="phone-error" class="error-text" style="display:none;"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-password">Kata Sandi *</label>
+                    <input type="password" id="reg-password" placeholder="Minimal 8 karakter" required>
+                    <small id="password-error" class="error-text" style="display:none;"></small>
+                </div>
+
+                <div id="form-feedback" class="feedback-msg" style="display:none;"></div>
+
+                <button type="submit" class="btn btn-success btn-block">Daftar Sekarang</button>
+            </form>
+
+            <p class="auth-footer">
+                Sudah memiliki akun? <a href="login.html">Masuk Ke Sistem</a>
+            </p>
+        </div>
+    </main>
+
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

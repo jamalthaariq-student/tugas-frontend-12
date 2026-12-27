@@ -3,38 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kelola data lahan pertanian MyTani: tambah, ubah, dan hapus data lahan beserta jenis tanahnya.">
     <title>Kelola Lahan - MyTani</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Langsung ke Konten Utama</a>
+
     <div class="app-layout">
         <!-- Sidebar Navigation -->
         <aside class="sidebar">
             <div class="brand">
-                <span class="brand-icon">🌱</span>
+                <span class="brand-icon" aria-hidden="true">🌱</span>
                 <h2>MyTani</h2>
             </div>
-            <nav class="sidebar-nav">
-                <a href="dashboard.html" class="nav-item"><span class="icon">📊</span> Dashboard</a>
-                <a href="lands.html" class="nav-item active"><span class="icon">🌾</span> Kelola Lahan</a>
-                <a href="plants.html" class="nav-item"><span class="icon">🌿</span> Kelola Tanaman</a>
-                <a href="investments.html" class="nav-item"><span class="icon">💰</span> Pengajuan Investasi</a>
+            <nav class="sidebar-nav" aria-label="Menu Utama">
+                <a href="dashboard.html" class="nav-item"><span class="icon" aria-hidden="true">📊</span> Dashboard</a>
+                <a href="lands.html" class="nav-item active" aria-current="page"><span class="icon" aria-hidden="true">🌾</span> Kelola Lahan</a>
+                <a href="plants.html" class="nav-item"><span class="icon" aria-hidden="true">🌿</span> Kelola Tanaman</a>
+                <a href="investments.html" class="nav-item"><span class="icon" aria-hidden="true">💰</span> Pengajuan Investasi</a>
             </nav>
 
             <div class="sidebar-user" style="display: flex; align-items: center; justify-content: space-between;">
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <div class="user-avatar">👤</div>
+                    <div class="user-avatar" aria-hidden="true">👤</div>
                     <div class="user-info">
-                        <h4 id="sidebar-user-name"></h4>
+                        <h4 id="sidebar-user-name">Memuat...</h4>
                         <p>Petani Moderen</p>
                     </div>
                 </div>
-                <a href="profile.html" title="Pengaturan Profil" style="font-size: 1.2rem; text-decoration: none;">⚙️</a>
+                <a href="profile.html" title="Pengaturan Profil" aria-label="Pengaturan Profil" style="font-size: 1.2rem; text-decoration: none;"><span aria-hidden="true">⚙️</span></a>
             </div>
         </aside>
 
         <!-- Main Content -->
-        <main class="main-content">
+        <main id="main-content" class="main-content">
             <header class="topbar">
                 <h1>Kelola Data Lahan Pertanian</h1>
                 <div class="topbar-right">
@@ -51,46 +54,75 @@
                     <input type="hidden" id="edit-land-id" value="">
 
                     <div class="form-group">
-                        <label for="land-name">Nama Lahan</label>
-                        <input type="text" id="land-name" placeholder="Masukkan nama lahan" autocomplete="off">
-                        <small class="error-text"></small>
+                        <label for="land-name">Nama Lahan *</label>
+                        <input
+                            type="text"
+                            id="land-name"
+                            placeholder="Masukkan nama lahan"
+                            autocomplete="off"
+                            aria-required="true"
+                            aria-describedby="land-name-error"
+                        >
+                        <small id="land-name-error" class="error-text" role="alert" aria-live="polite"></small>
                     </div>
 
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                         <div class="form-group">
-                            <label for="soil-type">Jenis Tanah</label>
+                            <label for="soil-type">Jenis Tanah *</label>
                             <div class="select-with-action">
-                                <select id="soil-type">
+                                <select id="soil-type" aria-required="true" aria-describedby="soil-type-field-error">
                                     <option value="">Memuat jenis tanah...</option>
                                 </select>
-                                <button type="button" id="btn-open-soil-modal" class="btn btn-outline btn-add-option" title="Tambah Jenis Tanah Baru">
+                                <button
+                                    type="button"
+                                    id="btn-open-soil-modal"
+                                    class="btn btn-outline btn-add-option"
+                                    title="Tambah Jenis Tanah Baru"
+                                    aria-label="Tambah jenis tanah baru"
+                                >
                                     + Tambah
                                 </button>
                             </div>
-                            <small class="error-text"></small>
+                            <small id="soil-type-field-error" class="error-text" role="alert" aria-live="polite"></small>
                         </div>
 
                         <div class="form-group">
-                            <label for="area-size">Luas Lahan (Hektar)</label>
-                            <input type="number" id="area-size" step="0.1" placeholder="Masukkan luas lahan" autocomplete="off">
-                            <small class="error-text"></small>
+                            <label for="area-size">Luas Lahan (Hektar) *</label>
+                            <input
+                                type="number"
+                                id="area-size"
+                                step="0.1"
+                                min="0.1"
+                                placeholder="Masukkan luas lahan"
+                                autocomplete="off"
+                                aria-required="true"
+                                aria-describedby="area-size-error"
+                            >
+                            <small id="area-size-error" class="error-text" role="alert" aria-live="polite"></small>
                         </div>
                     </div>
 
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                         <div class="form-group">
-                            <label for="land-status">Status Lahan</label>
-                            <select id="land-status">
+                            <label for="land-status">Status Lahan *</label>
+                            <select id="land-status" aria-required="true" aria-describedby="land-status-error">
                                 <option value="Aktif">Aktif</option>
                                 <option value="Butuh Perhatian">Butuh Perhatian</option>
                             </select>
-                            <small class="error-text"></small>
+                            <small id="land-status-error" class="error-text" role="alert" aria-live="polite"></small>
                         </div>
 
                         <div class="form-group">
-                            <label for="location">Lokasi Lahan</label>
-                            <input type="text" id="location" placeholder="Masukkan lokasi lahan" autocomplete="off">
-                            <small class="error-text"></small>
+                            <label for="location">Lokasi Lahan *</label>
+                            <input
+                                type="text"
+                                id="location"
+                                placeholder="Masukkan lokasi lahan"
+                                autocomplete="off"
+                                aria-required="true"
+                                aria-describedby="location-error"
+                            >
+                            <small id="location-error" class="error-text" role="alert" aria-live="polite"></small>
                         </div>
                     </div>
 
@@ -99,7 +131,7 @@
                         <button type="button" id="btn-cancel-edit" class="btn btn-outline" style="display: none;">Batal Edit</button>
                     </div>
                 </form>
-                <div id="form-feedback" class="feedback-msg"></div>
+                <div id="form-feedback" class="feedback-msg" role="alert" aria-live="polite"></div>
             </section>
 
             <!-- Daftar Lahan -->
@@ -114,25 +146,37 @@
         </main>
     </div>
 
-        <!-- Modal Tambah Jenis Tanah -->
+    <!-- Modal Tambah Jenis Tanah (Hardening WAI-ARIA Dialog) -->
     <div id="soil-type-modal" class="modal-overlay" aria-hidden="true">
-        <div class="modal-card">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="soil-modal-title">
             <div class="modal-header">
-                <h3>Tambah Jenis Tanah Baru</h3>
-                <button type="button" id="btn-close-soil-modal" class="btn-icon-close" aria-label="Tutup">&times;</button>
+                <h3 id="soil-modal-title">Tambah Jenis Tanah Baru</h3>
+                <button
+                    type="button"
+                    id="btn-close-soil-modal"
+                    class="btn-icon-close"
+                    aria-label="Tutup modal jenis tanah"
+                >&times;</button>
             </div>
             <form id="soil-type-form" novalidate autocomplete="off">
                 <div class="form-group">
-                    <label for="new-soil-type-name">Nama Jenis Tanah</label>
-                    <input type="text" id="new-soil-type-name" placeholder="Contoh: Gambut / Tanah Rawa" maxlength="50">
-                    <small class="error-text" id="soil-type-error"></small>
+                    <label for="new-soil-type-name">Nama Jenis Tanah *</label>
+                    <input
+                        type="text"
+                        id="new-soil-type-name"
+                        placeholder="Contoh: Gambut / Tanah Rawa"
+                        maxlength="50"
+                        aria-required="true"
+                        aria-describedby="soil-type-error"
+                    >
+                    <small class="error-text" id="soil-type-error" role="alert" aria-live="polite"></small>
                 </div>
                 <div class="modal-actions">
                     <button type="button" id="btn-cancel-soil-modal" class="btn btn-outline">Batal</button>
                     <button type="submit" id="btn-save-soil-type" class="btn btn-success">Simpan</button>
                 </div>
             </form>
-            <div id="soil-type-feedback" class="feedback-msg"></div>
+            <div id="soil-type-feedback" class="feedback-msg" role="alert" aria-live="polite"></div>
         </div>
     </div>
 

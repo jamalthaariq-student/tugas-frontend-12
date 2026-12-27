@@ -1,80 +1,170 @@
-#  MyTani — Aplikasi Manajemen Lahan & Tanaman Pertanian (Pertemuan 12)
+# 🌱 MyTani — Platform Kemitraan, Investasi & Manajemen Pertanian
 
-Aplikasi web manajemen lahan dan tanaman pertanian berbasis arsitektur **ES6+ Modular JavaScript**, **HTML5 Semantik**, dan **CSS3 Modular** yang terintegrasi dengan layanan REST API Python Flask (`http://127.0.0.1:5000/api/v1`).
+**MyTani** adalah aplikasi web frontend berbasis **HTML5 Semantik**, **CSS3 (Material You / Material Design 3)**, dan **ES6+ Modular JavaScript** yang terintegrasi dengan layanan **REST API Python Flask** (`http://127.0.0.1:5000/api/v1`).
 
-Pada **Pertemuan 12 (Dasar Pemrograman Frontend — KK112104)**, proyek ini ditingkatkan dengan tiga fitur utama:
-1. **Validasi Input Sisi Klien (*Client-Side Validation*)** sebagai lapisan pertahanan pertama sebelum mengirimkan permintaan HTTP `POST`/`PUT` ke server.
-2. **Persistensi State Aplikasi via Web Storage API (`localStorage`)** yang dilindungi blok `try-catch` agar kata kunci pencarian dan batas paginasi (`per_page`) tetap bertahan saat halaman dimuat ulang (*Refresh* `F5`).
-3. **Optimasi Pencarian Real-Time (*Debouncing* 400 ms)** menggunakan *Higher-Order Function* berbasis *closure* `setTimeout` dan `clearTimeout` untuk menekan lonjakan permintaan jaringan (*request flooding*).
+Platform ini menghubungkan **Pemilik Lahan (Admin)** dengan **Investor (Client)** secara transparan—mulai dari katalog lahan publik, pengajuan dan persetujuan investasi dengan koordinasi WhatsApp, hingga pengelolaan lahan dan tanaman (termasuk transaksi atomik).
+
+## 🌐 Live Demo
+* **URL Publik (Vercel):** `https://<nama-proyek>.vercel.app/` *(ganti dengan URL hasil deployment Vercel/Netlify kamu)*
+* **Backend API:** Python Flask REST API (`http://127.0.0.1:5000/api/v1`)
 
 ---
 
-##  Struktur Direktori Proyek
+## ✨ Fitur Utama
+
+### 1. Multi-Peran & Autentikasi JWT (`RBAC`)
+* **Landing Page Publik (`index.html`)**: Menampilkan ringkasan statistik lahan (total lahan, luas total, lahan aktif) dan katalog lahan yang terbuka untuk pendanaan.
+* **Registrasi Multi-Role (`register.html`)**: Pengguna dapat mendaftar sebagai **Client (Investor)** atau **Admin (Pemilik Lahan)** lengkap dengan validasi sisi klien (*username*, *email*, *nomor WhatsApp*, dan *password* minimal 8 karakter).
+* **Login & Sesi JWT (`login.html`)**: Autentikasi menggunakan *Bearer Token* (`mytani_access_token`) yang disimpan di `localStorage`, dilengkapi proteksi halaman (*RBAC Guard*) agar pengguna `user` otomatis diarahkan ke `investor.html` dan `admin` ke `dashboard.html`.
+
+### 2. Portal Pemilik Lahan / Admin
+* **Dashboard Monitoring (`dashboard.html`)**: Ringkasan metrik (Total Luas Lahan, Tanaman Aktif, Kesehatan Tanaman, Peta Lokasi) dengan pencarian *real-time*, filter status, dan paginasi untuk lahan serta tanaman.
+* **Kelola Lahan (`lands.html`)**: CRUD data lahan lengkap dengan fitur **Tambah Jenis Tanah Baru** melalui dialog modal interaktif.
+* **Kelola Tanaman (`plants.html`)**: Mendukung dua mode input:
+  * **Mode Reguler**: Menambah/mengubah tanaman pada lahan yang sudah ada.
+  * **Mode Atomik**: Membuka **Lahan Baru + Tanaman Pertama** sekaligus dalam satu transaksi atomik (`POST /api/v1/plants/atomic`).
+* **Manajemen Pengajuan Investasi (`investments.html`)**: Daftar pengajuan investasi masuk dari investor, tombol **ACC** (persetujuan via `PATCH /api/v1/investments/:id/approve`), dan tombol **Hubungi WA** yang langsung mengarah ke tautan WhatsApp dengan pesan otomatis.
+
+### 3. Portal Investor / Client (`investor.html`)
+* **Portofolio Investasi Saya**: Menampilkan total nominal investasi, jumlah transaksi, lahan yang disetujui, serta tabel status pengajuan dan komoditas yang ditanam.
+* **Katalog Lahan Siap Didanai**: Dilengkapi pencarian lahan, filter status (*Semua / Aktif / Nonaktif*), dan paginasi.
+* **Modal Pengajuan Investasi**: Mengajukan pendanaan lahan (minimal Rp 100.000) beserta catatan untuk pemilik lahan.
+
+### 4. Pengaturan Profil (`profile.html`)
+* Menampilkan informasi akun dan role pengguna.
+* Fitur **Edit Profil** (username, email, dan nomor WhatsApp/telepon) serta tombol kembali dinamis sesuai role.
+
+### 5. Optimasi UX, Performa, Aksesibilitas & Testing
+* **Client-Side Validation**: Mencegah pengiriman HTTP `POST`/`PUT` yang tidak valid dengan indikator visual `.input-invalid`, `aria-invalid="true"`, dan pemindahan fokus otomatis ke kolom error pertama.
+* **Persistensi State (`localStorage`)**: Menyimpan kata kunci pencarian dan batas paginasi (`per_page`) dengan perlindungan `try-catch` agar tetap bertahan saat halaman di-refresh (`F5`).
+* **Debouncing Pencarian (`400ms`)**: Menahan lonjakan permintaan jaringan (*request flooding*) saat pengguna mengetik cepat di kolom pencarian.
+* **UI States Lengkap**: Komponen *Loading State* (spinner & skeleton card untuk mencegah *Cumulative Layout Shift*), *Empty State*, dan *Error State* dengan tombol *Retry*.
+* **Standar Aksesibilitas (WAI-ARIA & WCAG 2.1 AA)**: HTML5 semantik, *Skip Link*, `aria-hidden="true"` pada ikon dekoratif, `scope="col"` pada header tabel, `role="dialog"` + `aria-modal="true"` pada modal, serta navigasi *keyboard-only*.
+* **Clean Code & Automated Testing**: Standarisasi kode dengan ESLint & Prettier serta pengujian unit otomatis menggunakan **Vitest**.
+
+---
+
+## 📁 Struktur Direktori Proyek
 
 ```text
-tugas-pertemuan-12/
+.
 ├── assets/
 │   ├── css/
-│   │   └── style.css                 # Styling layout, badge status, & highlight input invalid (.input-invalid)
+│   │   └── style.css                 # Tema Material Design 3, layout responsif, skeleton & modal
 │   └── js/
 │       ├── modules/
-│       │   ├── api_service.js        # Layanan Fetch API Envelope, JWT Bearer Header & Manajemen Sesi
-│       │   ├── dateTime_service.js   # Pemformatan tanggal & waktu real-time pada dashboard
-│       │   ├── land_service.js       # Layanan CRUD Lahan & referensi seluruh lahan (allLandsCache)
-│       │   ├── plant_service.js      # Layanan CRUD Tanaman & Transaksi Atomik Lahan + Tanaman
-│       │   ├── state_ui.js           # Manajemen UI States (Loading Spinner, Empty State & Error Retry)
-│       │   ├── storage_validator.js  # [BARU Pertemuan 12] Validasi Client-Side, Web Storage & Debounce Utility
-│       │   ├── ui_renderer.js        # Rendering kartu dashboard, metrik ringkasan & tabel CRUD
-│       │   └── validator.js          # Validasi formulir autentikasi (Login & Register)
-│       └── main.js                   # [UPDATE Pertemuan 12] Integrasi validasi form, persistensi state & debounce
-├── crud.html                         # Halaman antarmuka pengelolaan data terpadu
-├── dashboard.html                    # [UPDATE Pertemuan 12] Live Search (400ms), selector per_page & paginasi
-├── index.html                        # Halaman Login JWT
-├── lands.html                        # [UPDATE Pertemuan 12] Form CRUD Lahan dengan validasi client-side
-├── plants.html                       # [UPDATE Pertemuan 12] Form Tanaman Reguler & Atomik dengan validasi client-side
-├── profile.html                      # Halaman profil pengguna & edit profil
-├── register.html                     # Halaman registrasi akun (Role User / Admin)
-└── README.md                         # Dokumentasi proyek & bukti pengujian Browser DevTools
+│       │   ├── api_service.js        # Fetch API wrapper, JWT Bearer header & session guard
+│       │   ├── dateTime_service.js   # Pemformatan tanggal & hari real-time
+│       │   ├── investment_service.js # Logika Portal Investor, ACC Admin & integrasi WhatsApp
+│       │   ├── landing_service.js    # Fetch statistik & katalog lahan publik untuk index.html
+│       │   ├── land_service.js       # Layanan CRUD Lahan & cache referensi lahan
+│       │   ├── plant_service.js      # Layanan CRUD Tanaman & transaksi atomik
+│       │   ├── state_ui.js           # Komponen Loading, Empty & Error State
+│       │   ├── storage_validator.js  # Validasi client-side, localStorage & debounce (400ms)
+│       │   ├── ui_renderer.js        # Rendering metrik, kartu dashboard & kartu CRUD
+│       │   └── validator.js          # Validasi form Login & Register
+│       └── main.js                   # Entry point & orkestrasi event seluruh halaman
+├── tests/
+│   └── mytani_utils.test.js          # Suite unit test Vitest (validasi, role, luas, debounce)
+├── .eslintrc.json                    # Konfigurasi ESLint
+├── .prettierrc                       # Konfigurasi Prettier
+├── .gitignore                        # Pengecualian node_modules & dist
+├── package.json                      # Konfigurasi ES Module & script Vitest/Vite
+├── vercel.json                       # Konfigurasi routing MPA untuk deployment Vercel
+├── vite.config.js                    # Konfigurasi build Multi-Page App (Vite)
+├── crud.html                         # Halaman antarmuka CRUD lahan
+├── dashboard.html                    # Dashboard utama Admin (metrics, live search & paginasi)
+├── index.html                        # Landing page publik MyTani
+├── investments.html                  # Halaman manajemen pengajuan investasi (Admin)
+├── investor.html                     # Portal portofolio & pendanaan lahan (Investor)
+├── lands.html                        # Halaman kelola lahan & modal jenis tanah
+├── login.html                        # Halaman masuk (JWT Auth)
+├── plants.html                       # Halaman kelola tanaman (Mode Reguler & Atomik)
+├── profile.html                      # Halaman profil & edit akun
+├── register.html                     # Halaman registrasi akun (Client / Admin)
+└── README.md                         # Dokumentasi proyek
 ```
 
 ---
 
-##  Rincian Fitur Pertemuan 12 (`assets/js/modules/storage_validator.js`)
+## 🧪 Hasil Pengujian Unit (Vitest) — Modul 15
 
-### 1. Validasi Input Client-Side
-* **Formulir Kelola Lahan (`validateLandFormClient`)**: Memvalidasi nama lahan minimal 3 karakter (setelah `.trim()`), luas lahan berupa angka valid $> 0\text{ Ha}$, serta lokasi lahan minimal 3 karakter.
-* **Formulir Kelola Tanaman Reguler & Atomik (`validatePlantFormClient` & `validateAtomicFormClient`)**: Memastikan lahan induk dipilih, nama tanaman minimal 3 karakter, dan jumlah plot/batang berupa bilangan bulat valid $\ge 1$.
-* **Umpan Balik Visual & Aksesibilitas**: Menambahkan kelas `.input-invalid`, menyetel atribut `aria-invalid="true"`, menampilkan pesan galat di bawah kolom terkait, serta memindahkan fokus kursor otomatis ke kolom galat pertama.
+Pengujian otomatis dijalankan menggunakan perintah `npm test` (`vitest run v2.1.9`) pada berkas `tests/mytani_utils.test.js`:
 
-### 2. Persistensi Web Storage (`localStorage`)
-Menyimpan state pencarian dan paginasi menggunakan prefix khusus aplikasi MyTani di dalam blok `try-catch`:
-* `mytani_land_last_search` — Kata kunci pencarian terakhir pada daftar lahan.
-* `mytani_land_per_page` — Preferensi jumlah baris lahan per halaman (`5`, `10`, atau `20` item).
-* `mytani_plant_last_search` — Kata kunci pencarian terakhir pada daftar tanaman.
-* `mytani_plant_per_page` — Preferensi jumlah baris tanaman per halaman (`5`, `10`, atau `20` item).
+* **Test Files:** `1 passed (1)`
+* **Tests:** `6 passed (6)`
+* **Duration:** `757ms`
 
-### 3. Optimasi Pencarian Real-Time (`debounce`)
-* Menggunakan fungsi `debounce(callbackFn, 400)` pada event `input` kolom pencarian lahan dan tanaman di `dashboard.html`.
-* Selama pengguna mengetik cepat di bawah jeda $400\text{ ms}$, timer sebelumnya dibatalkan melalui `clearTimeout()` sehingga server backend hanya menerima **1 kali request `HTTP GET`** setelah pengguna selesai mengetik.
+| No | Skenario Pengujian | Status |
+| :-: | :--- | :---: |
+| 1 | Validasi menerima payload lahan yang valid dan memangkas spasi | ✅ PASS |
+| 2 | Validasi melempar error jika nama lahan kurang dari 3 karakter (*negative case*) | ✅ PASS |
+| 3 | Validasi melempar error jika luas lahan `<= 0` (*negative case*) | ✅ PASS |
+| 4 | `resolveUserRole` membedakan peran `admin` dan `investor` secara akurat | ✅ PASS |
+| 5 | `calculateTotalArea` menjumlahkan luas seluruh lahan dengan format 2 desimal | ✅ PASS |
+| 6 | `debounce` hanya mengeksekusi callback 1 kali setelah jeda `400ms` | ✅ PASS |
+
+> *(Letakkan screenshot terminal hasil `npm test` di folder `screenshots/vitest-pass.png` untuk melengkapi dokumentasi repo.)*
 
 ---
 
-##  Prosedur Pengujian & Bukti Inspeksi Browser DevTools
+## 🏗️ Hasil Production Build MPA (Vite)
 
-| No | Skenario Uji | Langkah Pengujian | Hasil yang Diharapkan |
-| :-: | :--- | :--- | :--- |
-| 1 | **Validasi Input Sisi Klien** | Kosongkan input atau masukkan luas `0` / nama `< 3` huruf pada form Lahan/Tanaman, lalu klik tombol **Simpan**. | Pesan error merah muncul tepat di bawah kolom input tidak valid; tab **Network** mencatat **0 request `POST`**. |
-| 2 | **Persistensi `localStorage`** | Ketik kata kunci pencarian (misal `Kopi`) dan pilih `10 Item` per halaman, lalu tekan **Refresh (`F5`)**. | Kolom pencarian tetap terisi `Kopi`, dropdown tetap `10 Item`, dan hasil filter langsung dimuat otomatis. |
-| 3 | **Efisiensi Debounce (`400ms`)** | Buka tab **Network (Fetch/XHR)**, ketik kata kunci pencarian secara cepat dalam satu tarikan ketikan. | Hanya terkirim **1 request `HTTP GET`** (`?search=...`) setelah jeda $400\text{ ms}$ berhenti mengetik. |
-| 4 | **Reset Filter & Storage** | Klik tombol **Reset Filter**, lalu tekan **Refresh (`F5`)**. | Key pencarian di `localStorage` dikosongkan (`""`) dan seluruh data kembali tampil utuh. |
+Uji *build* produksi dijalankan dengan perintah `npx vite build` (`vite v6.4.6`):
 
+* **Modules Transformed:** `23 modules`
+* **Build Time:** `294ms`
+* **Output Halaman HTML:** Seluruh 10 halaman (`login.html`, `investments.html`, `register.html`, `profile.html`, `crud.html`, `index.html`, `investor.html`, `dashboard.html`, `lands.html`, `plants.html`) berhasil dirakit ke folder `dist/` beserta aset terbundel (`main-*.css` & `main-*.js`).
 
-##  Cara Menjalankan Proyek
+> *(Letakkan screenshot terminal hasil `npx vite build` di folder `screenshots/vite-build.png` jika diperlukan.)*
 
-1. Pastikan server **Backend Flask MyTani** sudah berjalan pada `http://127.0.0.1:5000` dengan konfigurasi `ALLOWED_ORIGINS=http://127.0.0.1:5500,http://localhost:5500`.
-2. Buka folder `tugas-pertemuan-12/` menggunakan Visual Studio Code.
-3. Jalankan `index.html` melalui ekstensi **Live Server** pada port **`5500`** (`http://127.0.0.1:5500/index.html`).
-4. Login menggunakan akun terdaftar (`admin` atau `user`) untuk mengakses halaman Dashboard dan fitur pengelolaan data.
+---
+
+## 📊 Hasil Audit Google Lighthouse (Desktop — Incognito) — Modul 14
+
+Pengujian kualitas performa, aksesibilitas, praktik terbaik, dan SEO menggunakan **Google Lighthouse** menghasilkan skor tinggi (target $\ge 90$ pada seluruh kategori):
+
+| Halaman | Performance | Accessibility | Best Practices | SEO | Status |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `login.html` | **100** | **100** | **96** | **100** | ✅ Lulus |
+| `dashboard.html` | **100** | **98** | **96** | **100** | ✅ Lulus |
+
+> *(Letakkan screenshot bukti audit di folder `screenshots/lighthouse-login.png` dan `screenshots/lighthouse-dashboard.png`.)*
+
+---
+
+## 🚀 Instalasi, Pengujian & Menjalankan Proyek
+
+1. **Instalasi devDependencies:**
+   ```bash
+   npm install
+   ```
+2. **Menjalankan Unit Testing (Vitest):**
+   ```bash
+   npm test
+   ```
+3. **Menjalankan Uji Build Produksi (Vite):**
+   ```bash
+   npx vite build
+   ```
+4. **Menjalankan Aplikasi Secara Lokal:**
+   * Pastikan server **Backend Flask MyTani** sudah berjalan pada `http://127.0.0.1:5000` dengan konfigurasi CORS:
+     ```env
+     ALLOWED_ORIGINS=http://127.0.0.1:5500,http://localhost:5500
+     ```
+   * Jalankan `index.html` melalui ekstensi **Live Server** (`port 5500`) di VS Code / VSCodium, atau jalankan `npm run dev`.
+
+---
+
+## 🧪 Ringkasan Pengujian Fungsional
+
+| No | Skenario Uji | Hasil yang Diharapkan |
+| :-: | :--- | :--- |
+| 1 | **Validasi Input Sisi Klien** | Input tidak valid (kosong / luas `0` / nama `< 3` karakter) menampilkan pesan error merah di bawah kolom dan mencatat **0 request `POST`**. |
+| 2 | **Persistensi `localStorage`** | Kata kunci pencarian & jumlah item per halaman tetap tersimpan setelah halaman di-refresh (`F5`). |
+| 3 | **Efisiensi Debounce (`400ms`)** | Mengetik cepat di kolom pencarian hanya mengirim **1 request `HTTP GET`** setelah jeda $400\text{ ms}$. |
+| 4 | **Navigasi Keyboard & Modal** | Seluruh tombol, link, dan input dapat dijangkau dengan `Tab`, serta dialog modal memiliki manajemen fokus yang baik. |
+| 5 | **Integrasi Investasi & WA** | Admin dapat menyetujui (`ACC`) pengajuan investor lalu membuka tautan WhatsApp dengan pesan koordinasi otomatis. |
 
 ---
 

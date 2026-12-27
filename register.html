@@ -3,15 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daftar akun baru di MyTani sebagai Investor atau Admin Pemilik Lahan.">
     <title>Daftar Akun - MyTani</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="auth-body">
-    <main class="auth-container">
+    <a href="#main-content" class="skip-link">Langsung ke Konten Utama</a>
+
+    <main id="main-content" class="auth-container">
         <div class="auth-card">
             <a href="index.html" class="brand auth-brand">
-                <span class="brand-icon">🌱</span>
-                <h2>MyTani</h2>
+                <span class="brand-icon" aria-hidden="true">🌱</span>
+                <h1>MyTani</h1>
             </a>
 
             <!-- Segmented Button Role (Client vs Admin) -->
@@ -26,29 +29,57 @@
 
                 <div class="form-group">
                     <label for="reg-username">Username *</label>
-                    <input type="text" id="reg-username" placeholder="4–30 karakter (huruf, angka, underscore)" required>
-                    <small id="username-error" class="error-text" style="display:none;"></small>
+                    <input
+                        type="text"
+                        id="reg-username"
+                        placeholder="4–30 karakter (huruf, angka, underscore)"
+                        aria-required="true"
+                        aria-describedby="username-error"
+                        required
+                    >
+                    <small id="username-error" class="error-text" role="alert" aria-live="polite" style="display:none;"></small>
                 </div>
 
                 <div class="form-group">
                     <label for="reg-email">Alamat Email *</label>
-                    <input type="email" id="reg-email" placeholder="Masukkan alamat email aktif" required>
-                    <small id="email-error" class="error-text" style="display:none;"></small>
+                    <input
+                        type="email"
+                        id="reg-email"
+                        placeholder="Masukkan alamat email aktif"
+                        aria-required="true"
+                        aria-describedby="email-error"
+                        required
+                    >
+                    <small id="email-error" class="error-text" role="alert" aria-live="polite" style="display:none;"></small>
                 </div>
 
                 <div class="form-group">
                     <label for="reg-phone">Nomor WhatsApp / Telepon *</label>
-                    <input type="tel" id="reg-phone" placeholder="Contoh: 081234567890" required>
-                    <small id="phone-error" class="error-text" style="display:none;"></small>
+                    <input
+                        type="tel"
+                        id="reg-phone"
+                        placeholder="Contoh: 081234567890"
+                        aria-required="true"
+                        aria-describedby="phone-error"
+                        required
+                    >
+                    <small id="phone-error" class="error-text" role="alert" aria-live="polite" style="display:none;"></small>
                 </div>
 
                 <div class="form-group">
                     <label for="reg-password">Kata Sandi *</label>
-                    <input type="password" id="reg-password" placeholder="Minimal 8 karakter" required>
-                    <small id="password-error" class="error-text" style="display:none;"></small>
+                    <input
+                        type="password"
+                        id="reg-password"
+                        placeholder="Minimal 8 karakter"
+                        aria-required="true"
+                        aria-describedby="password-error"
+                        required
+                    >
+                    <small id="password-error" class="error-text" role="alert" aria-live="polite" style="display:none;"></small>
                 </div>
 
-                <div id="form-feedback" class="feedback-msg" style="display:none;"></div>
+                <div id="form-feedback" class="feedback-msg" role="alert" aria-live="polite" style="display:none;"></div>
 
                 <button type="submit" class="btn btn-success btn-block">Daftar Sekarang</button>
             </form>
