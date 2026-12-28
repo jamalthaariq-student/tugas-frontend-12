@@ -61,7 +61,10 @@ function renderPublicLands(lands, container) {
 
 async function fetchPublicLandsFromDB() {
     const token = getToken();
-    const headers = { 'Accept': 'application/json' };
+    const headers = {
+        'Accept': 'application/json',
+        'ngrok-skip-browser-warning': 'true'
+    };
     if (token) headers['Authorization'] = `Bearer ${token}`;
 
     // Coba endpoint publik dulu; jika belum tersedia, coba endpoint /lands
