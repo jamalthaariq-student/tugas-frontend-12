@@ -1,4 +1,4 @@
-export const API_BASE_URL = 'http://127.0.0.1:5000/api/v1';
+export const API_BASE_URL = 'https://guise-enforcer-cattail.ngrok-free.dev/api/v1';
 
 export const getToken = () => localStorage.getItem('mytani_access_token');
 
@@ -29,6 +29,7 @@ export async function apiRequest(endpoint, options = {}) {
     const token = getToken();
     const headers = {
         'Accept': 'application/json',
+        'ngrok-skip-browser-warning': 'true',
         ...(options.body ? { 'Content-Type': 'application/json' } : {}),
         ...(options.headers || {})
     };
