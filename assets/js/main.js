@@ -597,6 +597,22 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         };
 
+        // Event listener tombol & overlay modal jenis tanah
+        if (btnOpenSoilModal) {
+            btnOpenSoilModal.addEventListener('click', openSoilModal);
+        }
+        if (btnCloseSoilModal) {
+            btnCloseSoilModal.addEventListener('click', closeSoilModal);
+        }
+        if (btnCancelSoilModal) {
+            btnCancelSoilModal.addEventListener('click', closeSoilModal);
+        }
+        if (soilModal) {
+            soilModal.addEventListener('click', (e) => {
+                if (e.target === soilModal) closeSoilModal();
+            });
+        }
+
         if (soilTypeForm) {
             soilTypeForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
